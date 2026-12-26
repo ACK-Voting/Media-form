@@ -3,10 +3,10 @@ const router = express.Router();
 const Registration = require('../models/Registration');
 const Event = require('../models/Event');
 const User = require('../models/User');
-const auth = require('../middleware/auth');
+const requireAdmin = require('../middleware/requireAdmin');
 
 // GET /api/analytics/overview - Get comprehensive analytics overview
-router.get('/overview', auth, async (req, res) => {
+router.get('/overview', requireAdmin, async (req, res) => {
     try {
         // Get date 30 days ago for trends
         const thirtyDaysAgo = new Date();
@@ -186,7 +186,7 @@ router.get('/overview', auth, async (req, res) => {
 });
 
 // GET /api/analytics/events - Get event analytics
-router.get('/events', auth, async (req, res) => {
+router.get('/events', requireAdmin, async (req, res) => {
     try {
         // Event count by type
         const eventCountByType = await Event.aggregate([
@@ -273,7 +273,7 @@ router.get('/events', auth, async (req, res) => {
 });
 
 // GET /api/analytics/members - Get member analytics
-router.get('/members', auth, async (req, res) => {
+router.get('/members', requireAdmin, async (req, res) => {
     try {
         // Total active members
         const totalActive = await User.countDocuments({ isActive: true });

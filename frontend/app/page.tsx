@@ -12,6 +12,7 @@ import { useContactInfoStore } from '@/stores/cms/contactInfoStore';
 import { useHistoryStore } from '@/stores/cms/historyStore';
 import { usePrayerPageStore } from '@/stores/cms/prayerPageStore';
 import { isServiceLiveAt, useNowTick } from '@/lib/serviceLive';
+import { gradientFor, softGradientFor } from '@/lib/ministryTheme';
 
 // Service cards are themed by a colour *key* stored in the CMS, not by raw
 // class names. Tailwind only keeps classes it can find in source, so a class
@@ -584,8 +585,8 @@ export default function ACKCathedralMockup() {
 
                     <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
                         {featuredMinistries.map((ministry) => (
-                            <div key={ministry.slug} className={`group bg-gradient-to-br ${ministry.bgColor} rounded-2xl p-6 border border-gray-100 hover:shadow-2xl hover:scale-105 transition-all duration-300 cursor-pointer`}>
-                                <div className={`w-14 h-14 bg-gradient-to-br ${ministry.color} rounded-xl flex items-center justify-center mb-4 group-hover:rotate-12 transition-transform`}>
+                            <div key={ministry.slug} className={`group bg-gradient-to-br ${softGradientFor(ministry)} rounded-2xl p-6 border border-gray-100 hover:shadow-2xl hover:scale-105 transition-all duration-300 cursor-pointer`}>
+                                <div className={`w-14 h-14 bg-gradient-to-br ${gradientFor(ministry)} rounded-xl flex items-center justify-center mb-4 group-hover:rotate-12 transition-transform`}>
                                     <svg className="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={ministry.icon} />
                                     </svg>

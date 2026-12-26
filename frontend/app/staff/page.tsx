@@ -61,12 +61,24 @@ export default function StaffPage() {
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {members.map((member) => (
                   <div key={member.id} className="group bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all">
-                    <div className="h-64 bg-gradient-to-br from-blue-700 to-indigo-700 overflow-hidden">
-                      <img
-                        src={member.photo}
-                        alt={member.name}
-                        className="w-full h-full object-cover [object-position:center_25%] group-hover:scale-105 transition-transform duration-500"
-                      />
+                    {/* `photo` is typed as a required string but the CMS lets a
+                        member be saved without one, and an <img> with an empty
+                        src resolves to the page URL and draws a broken-image box
+                        over the gradient. The gradient plus an initial is the
+                        placeholder that was missing. */}
+                    <div className="h-64 bg-gradient-to-br from-blue-700 to-indigo-700 overflow-hidden flex items-center justify-center">
+                      {member.photo ? (
+                        <img
+                          src={member.photo}
+                          alt={member.name}
+                          loading="lazy"
+                          className="w-full h-full object-cover [object-position:center_25%] group-hover:scale-105 transition-transform duration-500"
+                        />
+                      ) : (
+                        <span className="text-5xl font-black text-white/40 select-none">
+                          {(member.name.trim()[0] || '?').toUpperCase()}
+                        </span>
+                      )}
                     </div>
                     <div className="p-5">
                       <p className="text-xs font-bold text-blue-600 uppercase tracking-wider mb-1">
@@ -109,12 +121,24 @@ export default function StaffPage() {
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {ungrouped.map((member) => (
                   <div key={member.id} className="group bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all">
-                    <div className="h-64 bg-gradient-to-br from-blue-700 to-indigo-700 overflow-hidden">
-                      <img
-                        src={member.photo}
-                        alt={member.name}
-                        className="w-full h-full object-cover [object-position:center_25%] group-hover:scale-105 transition-transform duration-500"
-                      />
+                    {/* `photo` is typed as a required string but the CMS lets a
+                        member be saved without one, and an <img> with an empty
+                        src resolves to the page URL and draws a broken-image box
+                        over the gradient. The gradient plus an initial is the
+                        placeholder that was missing. */}
+                    <div className="h-64 bg-gradient-to-br from-blue-700 to-indigo-700 overflow-hidden flex items-center justify-center">
+                      {member.photo ? (
+                        <img
+                          src={member.photo}
+                          alt={member.name}
+                          loading="lazy"
+                          className="w-full h-full object-cover [object-position:center_25%] group-hover:scale-105 transition-transform duration-500"
+                        />
+                      ) : (
+                        <span className="text-5xl font-black text-white/40 select-none">
+                          {(member.name.trim()[0] || '?').toUpperCase()}
+                        </span>
+                      )}
                     </div>
                     <div className="p-5">
                       <p className="text-xs font-bold text-blue-600 uppercase tracking-wider mb-1">{member.role}</p>

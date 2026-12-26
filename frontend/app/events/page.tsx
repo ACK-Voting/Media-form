@@ -4,9 +4,9 @@ import { useState, useMemo } from 'react';
 import Navbar from '../_components/Navbar';
 import Footer from '../_components/Footer';
 import { useEventsStore } from '@/stores/cms/eventsStore';
-import { useContactsStore } from '@/stores/cms/contactsStore';
 import { subscribe } from '@/stores/cms/contentApi';
 import type { ChurchEvent } from '../_data/contentTypes';
+import EventRegistrationModal from '../_components/EventRegistrationModal';
 
 const categoryColors: Record<ChurchEvent['category'], string> = {
   Worship: 'blue',
@@ -49,13 +49,7 @@ export default function EventsPage() {
   const [category, setCategory] = useState<ChurchEvent['category'] | 'All'>('All');
   const [registrationModal, setRegistrationModal] = useState<ChurchEvent | null>(null);
 
-  const addContact = useContactsStore((s) => s.addFromForm);
 
-  // Event registration
-  const [regForm, setRegForm] = useState({ name: '', phone: '', email: '', attendees: '1' });
-  const [regSending, setRegSending] = useState(false);
-  const [regDone, setRegDone] = useState(false);
-  const [regError, setRegError] = useState('');
 
   // Newsletter
   const [subEmail, setSubEmail] = useState('');
@@ -63,12 +57,6 @@ export default function EventsPage() {
   const [subDone, setSubDone] = useState(false);
   const [subError, setSubError] = useState('');
 
-  function openRegistration(event: ChurchEvent) {
-    setRegForm({ name: '', phone: '', email: '', attendees: '1' });
-    setRegDone(false);
-    setRegError('');
-    setRegistrationModal(event);
-  }
 
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -225,17 +213,21 @@ export default function EventsPage() {
                         </div>
                       )}
 
-                      {tab === 'upcoming' && (
+                      {/* Only drawn where it does something. This button used
+                          to read "Add to Calendar" for every event that did not
+                          need registration, and clicking it did nothing at all —
+                          the handler was gated on `registrationRequired`. */}
+                      {tab === 'upcoming' && event.registrationRequired && (
                         <button
-                          onClick={() => event.registrationRequired && openRegistration(event)}
+                          onClick={() => setRegistrationModal(event)}
                           className={`w-full py-2.5 rounded-xl text-sm font-semibold transition-all ${
                             event.spotsLeft === 0
                               ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                              : 'bg-blue-900 hover:bg-blue-800 text-white hover:shadow-md'
+                              : 'bg-blue-900 hover:bg-blue-800 text-white hover:shadow-md cursor-pointer'
                           }`}
                           disabled={event.spotsLeft === 0}
                         >
-                          {event.spotsLeft === 0 ? 'Event Full' : event.registrationRequired ? 'Register Now' : 'Add to Calendar'}
+                          {event.spotsLeft === 0 ? 'Event Full' : 'Register Now'}
                         </button>
                       )}
                     </div>
@@ -247,87 +239,7 @@ export default function EventsPage() {
         </div>
       </section>
 
-      {/* Registration Modal */}
-      {registrationModal && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={() => setRegistrationModal(null)}>
-          <div className="bg-white rounded-2xl max-w-md w-full p-8 shadow-2xl" onClick={e => e.stopPropagation()}>
-            <div className="flex justify-between items-start mb-6">
-              <div>
-                <h3 className="text-xl font-bold text-gray-900">{registrationModal.title}</h3>
-                <p className="text-sm text-gray-500 mt-1">{formatDate(registrationModal.date)} · {registrationModal.time}</p>
-              </div>
-              <button onClick={() => setRegistrationModal(null)} className="text-gray-400 hover:text-gray-600 transition-colors">
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
-            </div>
-            {regDone ? (
-              <div className="text-center py-6">
-                <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
-                  <svg className="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
-                </div>
-                <h4 className="font-bold text-gray-900 mb-1">Registration Received</h4>
-                <p className="text-sm text-gray-600">The Cathedral office will be in touch to confirm your place.</p>
-              </div>
-            ) : (
-            <form className="space-y-4" onSubmit={async e => {
-              e.preventDefault();
-              setRegSending(true);
-              setRegError('');
-              try {
-                // Registrations land in the CMS contact inbox with the event
-                // named in the subject, so staff see them alongside enquiries.
-                await addContact({
-                  name: regForm.name,
-                  email: regForm.email,
-                  phone: regForm.phone,
-                  subject: `Event registration — ${registrationModal.title}`,
-                  message: `${regForm.name} would like to attend "${registrationModal.title}" on ${formatDate(registrationModal.date)} at ${registrationModal.time}.\n\nNumber of attendees: ${regForm.attendees}\nPhone: ${regForm.phone}\nEmail: ${regForm.email || '—'}`,
-                });
-                setRegDone(true);
-              } catch (err) {
-                setRegError(err instanceof Error ? err.message : 'Could not submit your registration. Please try again.');
-              } finally {
-                setRegSending(false);
-              }
-            }}>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
-                <input type="text" required placeholder="Your full name" value={regForm.name}
-                  onChange={e => setRegForm(f => ({ ...f, name: e.target.value }))}
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
-                <input type="tel" required placeholder="+254 700 000 000" value={regForm.phone}
-                  onChange={e => setRegForm(f => ({ ...f, phone: e.target.value }))}
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
-                <input type="email" placeholder="your@email.com" value={regForm.email}
-                  onChange={e => setRegForm(f => ({ ...f, email: e.target.value }))}
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Number of Attendees</label>
-                <input type="number" min="1" max="10" value={regForm.attendees}
-                  onChange={e => setRegForm(f => ({ ...f, attendees: e.target.value }))}
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-              </div>
-              {regError && (
-                <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2.5">{regError}</p>
-              )}
-              <button type="submit" disabled={regSending}
-                className="w-full bg-blue-900 text-white py-3 rounded-xl font-semibold hover:bg-blue-800 transition-colors disabled:opacity-60 disabled:cursor-not-allowed">
-                {regSending ? 'Submitting…' : 'Confirm Registration'}
-              </button>
-            </form>
-            )}
-          </div>
-        </div>
-      )}
+      <EventRegistrationModal event={registrationModal} onClose={() => setRegistrationModal(null)} />
 
       {/* Newsletter CTA */}
       <section className="py-16 bg-blue-50 border-t border-blue-100">

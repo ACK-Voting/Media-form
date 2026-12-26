@@ -4,13 +4,13 @@ const MeetingMinutes = require('../models/MeetingMinutes');
 const User = require('../models/User');
 const path = require('path');
 const fs = require('fs');
-const auth = require('../middleware/auth');
+const requireAdmin = require('../middleware/requireAdmin');
 const { verifyUserToken, checkPermissions } = require('../middleware/roleAuth');
 const upload = require('../middleware/upload');
 const notificationService = require('../services/notificationService');
 
 // GET /api/meeting-minutes/admin/all - Get ALL minutes for admin (including unpublished)
-router.get('/admin/all', auth, async (req, res) => {
+router.get('/admin/all', requireAdmin, async (req, res) => {
     try {
         const page = parseInt(req.query.page) || 1;
         const limit = parseInt(req.query.limit) || 20;
@@ -47,7 +47,7 @@ router.get('/admin/all', auth, async (req, res) => {
 });
 
 // PATCH /api/meeting-minutes/:id/publish - Toggle publish status
-router.patch('/:id/publish', auth, async (req, res) => {
+router.patch('/:id/publish', requireAdmin, async (req, res) => {
     try {
         const minutes = await MeetingMinutes.findById(req.params.id);
         if (!minutes) return res.status(404).json({ success: false, message: 'Not found' });
@@ -143,7 +143,7 @@ router.get('/:id', verifyUserToken, async (req, res) => {
 });
 
 // POST /api/meeting-minutes - Upload meeting minutes (admin/secretary only)
-router.post('/', auth, upload.array('attachments', 5), async (req, res) => {
+router.post('/', requireAdmin, upload.array('attachments', 5), async (req, res) => {
     try {
         const { title, meetingDate, attendees, summary, content, isPublished } = req.body;
 
@@ -213,7 +213,7 @@ router.post('/', auth, upload.array('attachments', 5), async (req, res) => {
 });
 
 // PUT /api/meeting-minutes/:id - Update meeting minutes (admin/secretary only)
-router.put('/:id', auth, upload.array('attachments', 5), async (req, res) => {
+router.put('/:id', requireAdmin, upload.array('attachments', 5), async (req, res) => {
     try {
         const { title, meetingDate, attendees, summary, content, isPublished } = req.body;
 
@@ -264,7 +264,7 @@ router.put('/:id', auth, upload.array('attachments', 5), async (req, res) => {
 });
 
 // DELETE /api/meeting-minutes/:id - Delete meeting minutes (admin only)
-router.delete('/:id', auth, async (req, res) => {
+router.delete('/:id', requireAdmin, async (req, res) => {
     try {
         const minutes = await MeetingMinutes.findById(req.params.id);
 

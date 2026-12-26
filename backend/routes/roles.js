@@ -3,7 +3,7 @@ const router = express.Router();
 const Role = require('../models/Role');
 const UserRole = require('../models/UserRole');
 const User = require('../models/User');
-const auth = require('../middleware/auth');
+const requireAdmin = require('../middleware/requireAdmin');
 const { verifyUserToken, checkPermissions } = require('../middleware/roleAuth');
 const notificationService = require('../services/notificationService');
 const { sendRoleAssignmentEmail } = require('../utils/email');
@@ -53,7 +53,7 @@ router.get('/:id', async (req, res) => {
 });
 
 // POST /api/roles - Create new role (admin only)
-router.post('/', auth, async (req, res) => {
+router.post('/', requireAdmin, async (req, res) => {
     try {
         const { name, description, responsibilities, permissions } = req.body;
 
@@ -88,7 +88,7 @@ router.post('/', auth, async (req, res) => {
 });
 
 // PUT /api/roles/:id - Update role (admin only)
-router.put('/:id', auth, async (req, res) => {
+router.put('/:id', requireAdmin, async (req, res) => {
     try {
         const { name, description, responsibilities, permissions, isActive } = req.body;
 
@@ -124,7 +124,7 @@ router.put('/:id', auth, async (req, res) => {
 });
 
 // DELETE /api/roles/:id - Deactivate role (admin only)
-router.delete('/:id', auth, async (req, res) => {
+router.delete('/:id', requireAdmin, async (req, res) => {
     try {
         const role = await Role.findById(req.params.id);
 
@@ -195,7 +195,7 @@ router.get('/users/:userId/roles', verifyUserToken, async (req, res) => {
 });
 
 // POST /api/users/:userId/roles - Assign role to user (admin only)
-router.post('/users/:userId/roles', auth, async (req, res) => {
+router.post('/users/:userId/roles', requireAdmin, async (req, res) => {
     try {
         const { userId } = req.params;
         const { roleId, notes } = req.body;
@@ -278,7 +278,7 @@ router.post('/users/:userId/roles', auth, async (req, res) => {
 });
 
 // DELETE /api/users/:userId/roles/:roleId - Remove role from user (admin only)
-router.delete('/users/:userId/roles/:roleId', auth, async (req, res) => {
+router.delete('/users/:userId/roles/:roleId', requireAdmin, async (req, res) => {
     try {
         const { userId, roleId } = req.params;
 

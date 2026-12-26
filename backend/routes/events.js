@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const Event = require('../models/Event');
 const User = require('../models/User');
-const auth = require('../middleware/auth');
+const requireAdmin = require('../middleware/requireAdmin');
 const { verifyUserToken } = require('../middleware/roleAuth');
 const notificationService = require('../services/notificationService');
 const activityService = require('../services/activityService');
@@ -116,7 +116,7 @@ router.get('/:id', verifyUserToken, async (req, res) => {
 });
 
 // POST /api/events - Create event (admin only)
-router.post('/', auth, async (req, res) => {
+router.post('/', requireAdmin, async (req, res) => {
     try {
         const { title, description, eventDate, eventTime, location, eventType, attendees, isPublic, isOnline, meetingLink } = req.body;
 
@@ -188,7 +188,7 @@ router.post('/', auth, async (req, res) => {
 });
 
 // PUT /api/events/:id - Update event (admin only)
-router.put('/:id', auth, async (req, res) => {
+router.put('/:id', requireAdmin, async (req, res) => {
     try {
         const { title, description, eventDate, eventTime, location, eventType, attendees, isPublic, isOnline, meetingLink } = req.body;
 
@@ -251,7 +251,7 @@ router.put('/:id', auth, async (req, res) => {
 });
 
 // DELETE /api/events/:id - Delete event (admin only)
-router.delete('/:id', auth, async (req, res) => {
+router.delete('/:id', requireAdmin, async (req, res) => {
     try {
         const event = await Event.findByIdAndDelete(req.params.id);
 

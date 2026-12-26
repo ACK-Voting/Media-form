@@ -5,6 +5,7 @@ import Navbar from '../_components/Navbar';
 import Footer from '../_components/Footer';
 import type { GalleryItem } from '../_data/contentTypes';
 import { useGalleryStore } from '@/stores/cms/galleryStore';
+import { galleryGradient } from '@/lib/ministryTheme';
 
 const categories: (GalleryItem['category'] | 'All')[] = ['All', 'Worship', 'Events', 'Youth', 'Community', 'History'];
 
@@ -54,7 +55,7 @@ export default function GalleryPage() {
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             {filtered.map(item => (
               <div key={item.id}
-                className={`relative group cursor-pointer rounded-2xl overflow-hidden h-56 bg-gradient-to-br ${item.bgColor}`}
+                className={`relative group cursor-pointer rounded-2xl overflow-hidden h-56 bg-gradient-to-br ${galleryGradient(item.bgColor)}`}
                 onClick={() => setLightbox(item)}>
 
                 {/* Real photo */}
@@ -119,7 +120,7 @@ export default function GalleryPage() {
         <div className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4" onClick={() => setLightbox(null)}>
           <div className="max-w-2xl w-full" onClick={e => e.stopPropagation()}>
             {/* Image/Video Area */}
-            <div className={`w-full ${lightbox.aspectRatio === 'portrait' ? 'h-[32rem]' : 'h-72'} bg-gradient-to-br ${lightbox.bgColor} rounded-2xl overflow-hidden mb-4 relative`}>
+            <div className={`w-full ${lightbox.aspectRatio === 'portrait' ? 'h-[32rem]' : 'h-72'} bg-gradient-to-br ${galleryGradient(lightbox.bgColor)} rounded-2xl overflow-hidden mb-4 relative`}>
               {lightbox.photo ? (
                 <img src={lightbox.photo} alt={lightbox.caption} className="w-full h-full object-contain bg-black" />
               ) : lightbox.type === 'video' ? (

@@ -1,16 +1,19 @@
 'use client';
 
 import { uploadFile } from '@/lib/uploadToCloudinary';
-import { useState, useMemo, useRef } from 'react';
+import { useState, useMemo, useRef, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useMinistriesStore } from '@/stores/cms/ministriesStore';
+import { useMinistryContactsStore } from '@/stores/cms/ministryContactsStore';
 import { useMinistryPostsStore } from '@/stores/cms/ministryPostsStore';
 import { useGalleryStore } from '@/stores/cms/galleryStore';
 import { useEventsStore } from '@/stores/cms/eventsStore';
 import { useCMSPermissions } from '@/hooks/useCMSPermissions';
-import { MinistryPost, GalleryItem, ChurchEvent } from '@/app/_data/contentTypes';
+import { MinistryPost, GalleryItem, ChurchEvent, MinistryOfficial } from '@/app/_data/contentTypes';
 import { Select } from '@/components/ui/Select';
+import { MINISTRY_THEMES, gradientFor } from '@/lib/ministryTheme';
+import ImageUploadField from '@/components/cms/ImageUploadField';
 
 type Tab = 'info' | 'posts' | 'gallery' | 'events';
 
@@ -64,7 +67,7 @@ export default function MinistryHubPage() {
   const [infoSaved, setInfoSaved] = useState(false);
   const [postModal, setPostModal] = useState<'add' | 'edit' | null>(null);
   const [selectedPost, setSelectedPost] = useState<MinistryPost | null>(null);
-  const [postForm, setPostForm] = useState<Omit<MinistryPost, 'id'>>({ slug: '', title: '', content: '', excerpt: '', author: '', date: '', ministrySlug: slug, category: 'Update', published: false });
+  const [postForm, setPostForm] = useState<Omit<MinistryPost, 'id'>>({ slug: '', title: '', content: '', excerpt: '', author: '', date: '', ministrySlug: slug, category: 'Update', published: false, image: '' });
   const [galleryModal, setGalleryModal] = useState(false);
   const [galleryForm, setGalleryForm] = useState<Omit<GalleryItem, 'id'>>({ caption: '', category: 'Events', date: new Date().toISOString().split('T')[0], type: 'photo', aspectRatio: 'landscape', bgColor: 'from-blue-700 to-indigo-700', ministrySlug: slug });
   const [eventModal, setEventModal] = useState<'add' | 'edit' | null>(null);
@@ -73,10 +76,37 @@ export default function MinistryHubPage() {
   const [confirmDelete, setConfirmDelete] = useState<{ type: string; id: string } | null>(null);
   const [galleryUploading, setGalleryUploading] = useState(false);
   const galleryFileRef = useRef<HTMLInputElement>(null);
+  const [logoUploading, setLogoUploading] = useState(false);
+  const logoFileRef = useRef<HTMLInputElement>(null);
+
+  // Phone numbers live in a separate private section, so they have their own
+  // store and their own save. "Save Changes" writes both.
+  const { contacts, loaded: contactsLoaded, load: loadContacts, setFor: saveContacts } = useMinistryContactsStore();
+  const [phoneForm, setPhoneForm] = useState<{ leaderPhone: string; officialPhones: Record<string, string> } | null>(null);
+
+  useEffect(() => { if (!contactsLoaded) void loadContacts(); }, [contactsLoaded, loadContacts]);
 
   const ministryPosts = useMemo(() => posts.filter((p) => p.ministrySlug === slug), [posts, slug]);
   const ministryGallery = useMemo(() => gallery.filter((g) => g.ministrySlug === slug), [gallery, slug]);
   const ministryEvents = useMemo(() => events.filter((e) => e.ministrySlug === slug), [events, slug]);
+
+  // Logos go to their own Cloudinary folder so they are easy to find and are
+  // never mistaken for gallery photographs. The upload is staged into infoForm
+  // like every other field — nothing is stored until "Save Changes".
+  async function handleLogoUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setLogoUploading(true);
+    try {
+      const { url } = await uploadFile(file, 'ministry-logos');
+      setInfoForm((f) => ({ ...(f ?? (ministry as unknown as Record<string, string>)), logo: url }));
+    } catch (err) {
+      alert(err instanceof Error ? err.message : 'Upload failed.');
+    } finally {
+      setLogoUploading(false);
+      e.target.value = '';
+    }
+  }
 
   async function handleGalleryPhotoUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -117,8 +147,17 @@ export default function MinistryHubPage() {
     { id: 'events', label: 'Events & Schedule', count: ministryEvents.length },
   ];
 
-  function saveInfo() {
+  async function saveInfo() {
     if (infoForm) { updateMinistry(slug, infoForm as Record<string, string>); }
+    // The numbers go to the private section. Only written when they were
+    // actually touched, so opening and saving a ministry does not create an
+    // empty contacts record for every ministry in the cathedral.
+    if (phoneForm) {
+      await saveContacts(slug, {
+        leaderPhone: phoneForm.leaderPhone.trim(),
+        officialPhones: phoneForm.officialPhones,
+      });
+    }
     setInfoSaved(true);
     setTimeout(() => setInfoSaved(false), 2000);
   }
@@ -152,6 +191,19 @@ export default function MinistryHubPage() {
   }
 
   const info = infoForm ?? ministry;
+  const storedPhones = contacts.find((c) => c.id === slug);
+  const phones = phoneForm ?? {
+    leaderPhone: storedPhones?.leaderPhone ?? '',
+    officialPhones: storedPhones?.officialPhones ?? {},
+  };
+  const officials: MinistryOfficial[] = ((info as unknown as { officials?: MinistryOfficial[] }).officials) ?? [];
+
+  function patchOfficials(next: MinistryOfficial[]) {
+    setInfoForm((f) => ({
+      ...(f ?? (ministry as unknown as Record<string, string>)),
+      officials: next as unknown as string,
+    }));
+  }
 
   return (
     <div className="min-h-screen pb-12">
@@ -178,7 +230,7 @@ export default function MinistryHubPage() {
               </div>
 
               <div className="flex items-center gap-4">
-                <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${ministry.color} flex items-center justify-center text-white shadow-xl flex-shrink-0`}>
+                <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${gradientFor(ministry)} flex items-center justify-center text-white shadow-xl flex-shrink-0`}>
                   <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     {ministry.icon ? (
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={ministry.icon} />
@@ -189,8 +241,13 @@ export default function MinistryHubPage() {
                 </div>
                 <div>
                   <h1 className="text-2xl sm:text-3xl font-black tracking-tight">{ministry.name}</h1>
+                  {/* Same reason as the ministries list: an unset leader is
+                      shown as unset, not as 'Cathedral Clergy'. */}
                   <p className="text-sm text-slate-400 mt-0.5">
-                    Leader: <span className="text-slate-200 font-semibold">{ministry.leader || 'Cathedral Clergy'}</span> · {ministry.members || 'Active Members'}
+                    Leader: <span className={ministry.leader ? 'text-slate-200 font-semibold' : 'text-amber-300 font-semibold'}>
+                      {ministry.leader || 'not set'}
+                    </span>
+                    {ministry.members && <> · {ministry.members}</>}
                   </p>
                 </div>
               </div>
@@ -273,6 +330,33 @@ export default function MinistryHubPage() {
                   />
                 </div>
                 <div>
+                  <label className="block text-xs font-bold text-gray-700 mb-1 flex items-center gap-1.5">
+                    Leader Phone
+                    <span className="text-[10px] font-bold uppercase tracking-wide bg-amber-50 text-amber-700 border border-amber-200 px-1.5 py-0.5 rounded">
+                      Staff only
+                    </span>
+                  </label>
+                  <input
+                    className={inputCls}
+                    value={phones.leaderPhone}
+                    onChange={(e) => setPhoneForm({ ...phones, leaderPhone: e.target.value })}
+                    placeholder="e.g. 0716 781 760"
+                  />
+                  <p className="text-[11px] text-gray-400 mt-1">
+                    Never shown on the website. Visitors reach the leader through the enquiry form.
+                  </p>
+                </div>
+                <ImageUploadField
+                  label="Leader Photo"
+                  shape="avatar"
+                  folder="ministry-people"
+                  hint="Appears beside the leader's name in Ministry Details on the public page."
+                  value={(info as Record<string, string>).leaderPhoto}
+                  onChange={(url) => setInfoForm((f) => ({
+                    ...(f ?? ministry as unknown as Record<string, string>), leaderPhoto: url,
+                  }))}
+                />
+                <div>
                   <label className="block text-xs font-bold text-gray-700 mb-1">Leader Title / Role</label>
                   <input
                     className={inputCls}
@@ -341,6 +425,182 @@ export default function MinistryHubPage() {
                   </label>
                   <p className="text-[11px] text-gray-400 mt-1 pl-7">
                     Featured ministries appear prominently on the main website homepage.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Ministry Colour */}
+            <div className="bg-white rounded-3xl border border-gray-100 shadow-xs p-6">
+              <div className="border-b border-gray-100 pb-3 mb-4">
+                <h3 className="text-sm font-bold text-gray-900 flex items-center gap-2">
+                  <span>🎨</span> Ministry Colour
+                </h3>
+                <p className="text-[11px] text-gray-400 mt-1">
+                  Used for this ministry&apos;s card, its page header and its icon. Pick from the
+                  set below — a colour typed in by hand will not render.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-2.5">
+                {MINISTRY_THEMES.map((t) => {
+                  const active = gradientFor(info as unknown as { color?: string; slug?: string }) === t.gradient;
+                  return (
+                    <button
+                      key={t.gradient}
+                      type="button"
+                      title={t.label}
+                      aria-label={t.label}
+                      aria-pressed={active}
+                      onClick={() => setInfoForm((f) => ({
+                        ...(f ?? ministry as unknown as Record<string, string>),
+                        color: t.gradient,
+                      }))}
+                      className={`w-11 h-11 rounded-xl bg-gradient-to-br ${t.gradient} transition-transform cursor-pointer ${
+                        active
+                          ? 'ring-2 ring-offset-2 ring-gray-900 scale-110'
+                          : 'hover:scale-105 ring-1 ring-black/5'
+                      }`}
+                    />
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Committee */}
+            <div className="bg-white rounded-3xl border border-gray-100 shadow-xs p-6">
+              <div className="border-b border-gray-100 pb-3 mb-4">
+                <h3 className="text-sm font-bold text-gray-900 flex items-center gap-2">
+                  <span>👥</span> Committee
+                </h3>
+                <p className="text-[11px] text-gray-400 mt-1">
+                  Treasurer, secretary and any other office holders.
+                  <span className="font-semibold text-gray-500"> Names appear on the ministry page; phone numbers never leave the CMS.</span>
+                </p>
+              </div>
+
+              {officials.length > 0 && (
+                <div className="space-y-3 mb-4">
+                  <div className="hidden sm:grid sm:grid-cols-[auto_1fr_1.3fr_1fr_auto] gap-3 px-1">
+                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 w-20">Photo</span>
+                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400">Role</span>
+                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400">Name</span>
+                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-600">Phone · staff only</span>
+                    <span />
+                  </div>
+                  {officials.map((o, i) => (
+                    <div key={o.id} className="grid sm:grid-cols-[auto_1fr_1.3fr_1fr_auto] gap-3 items-center">
+                      <ImageUploadField
+                        shape="avatar"
+                        folder="ministry-people"
+                        value={o.photo}
+                        onChange={(url) => patchOfficials(officials.map((x, n) => (n === i ? { ...x, photo: url } : x)))}
+                        fallback={<span className="text-lg font-black text-gray-300">{(o.name.trim()[0] || '?').toUpperCase()}</span>}
+                      />
+                      <input
+                        className={inputCls}
+                        value={o.role}
+                        placeholder="Treasurer"
+                        onChange={(e) => patchOfficials(officials.map((x, n) => (n === i ? { ...x, role: e.target.value } : x)))}
+                      />
+                      <input
+                        className={inputCls}
+                        value={o.name}
+                        placeholder="Full name"
+                        onChange={(e) => patchOfficials(officials.map((x, n) => (n === i ? { ...x, name: e.target.value } : x)))}
+                      />
+                      <input
+                        className={`${inputCls} border-amber-200 bg-amber-50/40`}
+                        value={phones.officialPhones[o.id] ?? ''}
+                        placeholder="07xx xxx xxx"
+                        onChange={(e) => setPhoneForm({
+                          ...phones,
+                          officialPhones: { ...phones.officialPhones, [o.id]: e.target.value },
+                        })}
+                      />
+                      <button
+                        type="button"
+                        title="Remove committee member"
+                        onClick={() => {
+                          patchOfficials(officials.filter((_, n) => n !== i));
+                          const { [o.id]: _removed, ...rest } = phones.officialPhones;
+                          setPhoneForm({ ...phones, officialPhones: rest });
+                        }}
+                        className="text-xs font-bold text-gray-400 hover:text-red-600 px-2 cursor-pointer"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <button
+                type="button"
+                onClick={() => patchOfficials([
+                  ...officials,
+                  { id: globalThis.crypto?.randomUUID?.() ?? `o-${Date.now()}`, role: '', name: '' },
+                ])}
+                className="text-xs font-bold text-blue-700 hover:text-blue-900 cursor-pointer"
+              >
+                + Add committee member
+              </button>
+            </div>
+
+            {/* Ministry Logo */}
+            <div className="bg-white rounded-3xl border border-gray-100 shadow-xs p-6">
+              <h3 className="text-sm font-bold text-gray-900 border-b border-gray-100 pb-3 flex items-center gap-2 mb-4">
+                <span>🎯</span> Ministry Logo
+              </h3>
+
+              <div className="flex flex-col sm:flex-row sm:items-center gap-5">
+                <div className="w-24 h-24 rounded-2xl border border-gray-200 bg-gray-50 flex items-center justify-center flex-shrink-0 overflow-hidden">
+                  {(info as Record<string, string>).logo ? (
+                    <img
+                      src={(info as Record<string, string>).logo}
+                      alt={`${ministry.name} logo`}
+                      className="w-full h-full object-contain p-2"
+                    />
+                  ) : (
+                    /* The coloured icon medallion is what the site falls back
+                       to, so it is what the preview shows — an editor sees
+                       exactly what a visitor sees today. */
+                    <div className={`w-full h-full bg-gradient-to-br ${gradientFor(ministry)} text-white flex items-center justify-center`}>
+                      <svg className="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={ministry.icon || 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z'} />
+                      </svg>
+                    </div>
+                  )}
+                </div>
+
+                <div className="flex-1 min-w-0">
+                  <input ref={logoFileRef} type="file" accept="image/*" className="hidden" onChange={handleLogoUpload} />
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => logoFileRef.current?.click()}
+                      disabled={logoUploading}
+                      className="px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white transition-colors disabled:opacity-60 cursor-pointer"
+                    >
+                      {logoUploading ? 'Uploading…' : (info as Record<string, string>).logo ? 'Replace Logo' : 'Upload Logo'}
+                    </button>
+                    {(info as Record<string, string>).logo && (
+                      <button
+                        type="button"
+                        onClick={() => setInfoForm((f) => ({ ...(f ?? ministry as unknown as Record<string, string>), logo: '' }))}
+                        className="px-4 py-2 rounded-xl text-xs font-bold text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+                      >
+                        Remove
+                      </button>
+                    )}
+                  </div>
+                  <p className="text-[11px] text-gray-400 mt-2 leading-relaxed">
+                    Appears on the ministry directory, this ministry&apos;s card and its page header.
+                    A square PNG with a transparent background works best — it is shown on both light
+                    and dark backgrounds. Without a logo the coloured icon on the left is used instead.
+                  </p>
+                  <p className="text-[11px] text-amber-600 font-semibold mt-1">
+                    Remember to press &ldquo;Save Changes&rdquo; above.
                   </p>
                 </div>
               </div>
@@ -610,6 +870,14 @@ export default function MinistryHubPage() {
               <label className="block text-xs font-bold text-gray-700 mb-1">Excerpt Summary</label>
               <input className={inputCls} value={postForm.excerpt} onChange={(e) => setPostForm((f) => ({ ...f, excerpt: e.target.value }))} placeholder="Brief preview text" />
             </div>
+            <ImageUploadField
+              label="Header Image"
+              shape="wide"
+              folder="ministry-posts"
+              hint="Shown across the top of the post and as its thumbnail in the updates list. Optional."
+              value={postForm.image}
+              onChange={(url) => setPostForm((f) => ({ ...f, image: url }))}
+            />
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-bold text-gray-700 mb-1">Author</label>
@@ -746,10 +1014,27 @@ export default function MinistryHubPage() {
               <label className="block text-xs font-bold text-gray-700 mb-1">Description</label>
               <textarea className={`${inputCls} h-24 resize-none`} value={eventForm.description} onChange={(e) => setEventForm((f) => ({ ...f, description: e.target.value }))} placeholder="Event details..." />
             </div>
-            <label className="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" checked={eventForm.registrationRequired} onChange={(e) => setEventForm((f) => ({ ...f, registrationRequired: e.target.checked }))} className="w-4 h-4 rounded accent-blue-600" />
-              <span className="text-xs font-bold text-gray-800">Registration required</span>
-            </label>
+            <ImageUploadField
+              label="Event Poster"
+              shape="wide"
+              folder="event-posters"
+              hint="If the event has a poster, upload it here. It is shown on the event and opens full size when clicked."
+              value={eventForm.image}
+              onChange={(url) => setEventForm((f) => ({ ...f, image: url }))}
+            />
+            <div className="rounded-2xl border border-gray-200 bg-gray-50/60 p-4">
+              <label className="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" checked={eventForm.registrationRequired} onChange={(e) => setEventForm((f) => ({ ...f, registrationRequired: e.target.checked }))} className="w-4 h-4 rounded accent-blue-600" />
+                <span className="text-xs font-bold text-gray-800">Registration required</span>
+              </label>
+              {/* Spelling out what the tick actually does — it changes the
+                  button visitors see and opens a form that collects names. */}
+              <p className="text-[11px] text-gray-500 mt-1.5 pl-6 leading-relaxed">
+                {eventForm.registrationRequired
+                  ? 'Visitors see a "Register" button and fill in name, phone, email and number of attendees. Registrations arrive in Contact Submissions.'
+                  : 'Visitors see the event details only, with no sign-up form.'}
+              </p>
+            </div>
             <div className="flex gap-3 pt-3">
               <button onClick={() => setEventModal(null)} className="flex-1 py-2.5 border border-gray-200 rounded-xl text-xs font-bold text-gray-700 hover:bg-gray-50">Cancel</button>
               <button onClick={handleSaveEvent} className="flex-1 py-2.5 bg-blue-600 text-white rounded-xl text-xs font-bold hover:bg-blue-700 shadow-xs">

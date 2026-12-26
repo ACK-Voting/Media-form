@@ -4,6 +4,7 @@ import { useState, useMemo } from 'react';
 import { useEventsStore } from '@/stores/cms/eventsStore';
 import { ChurchEvent } from '@/app/_data/contentTypes';
 import { Select } from '@/components/ui/Select';
+import ImageUploadField from '@/components/cms/ImageUploadField';
 
 const CATEGORIES: ChurchEvent['category'][] = ['Worship', 'Fellowship', 'Outreach', 'Training', 'Music', 'Youth', 'Children', 'Special'];
 
@@ -233,12 +234,22 @@ export default function EventsPage() {
             <Field label="Description">
               <textarea className={`${inputCls} h-24 resize-none`} value={form.description} onChange={(e) => setField('description', e.target.value)} placeholder="Event details..." />
             </Field>
+            <ImageUploadField
+              label="Event Poster"
+              shape="wide"
+              folder="event-posters"
+              hint="If the event has a poster, upload it here. It appears on the event and opens full size when clicked."
+              value={form.image}
+              onChange={(url) => setField('image', url)}
+            />
             <div className="grid grid-cols-2 gap-3">
               <Field label="Spots Left">
                 <input type="number" className={inputCls} value={form.spotsLeft ?? ''} onChange={(e) => setField('spotsLeft', e.target.value ? Number(e.target.value) : undefined)} placeholder="Leave blank for unlimited" />
               </Field>
               <div className="flex items-end pb-1">
-                <label className="flex items-center gap-2 cursor-pointer">
+                <label className="flex items-center gap-2 cursor-pointer" title={form.registrationRequired
+                  ? 'Visitors get a Register button and a form collecting name, phone, email and number of attendees. Registrations arrive in Contact Submissions.'
+                  : 'Visitors see the event details only, with no sign-up form.'}>
                   <input type="checkbox" checked={form.registrationRequired} onChange={(e) => setField('registrationRequired', e.target.checked)} className="w-4 h-4 rounded accent-blue-600 cursor-pointer" />
                   <span className="text-xs font-bold text-gray-800">Registration required</span>
                 </label>

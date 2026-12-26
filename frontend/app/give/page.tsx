@@ -58,6 +58,10 @@ function GivePage() {
   const [stkState, setStkState] = useState<StkState>('idle');
   const [phoneError, setPhoneError] = useState('');
   const [checkoutRequestId, setCheckoutRequestId] = useState<string | null>(null);
+  // Optional, and only so a receipt can be addressed and sent. Giving stays
+  // possible without either — a donor who wants to give anonymously still can.
+  const [mpesaName, setMpesaName] = useState('');
+  const [mpesaEmail, setMpesaEmail] = useState('');
   const [mpesaReceipt, setMpesaReceipt] = useState<string | null>(null);
   const [waitSeconds, setWaitSeconds] = useState(0);
 
@@ -127,6 +131,12 @@ function GivePage() {
           amount: finalAmount,
           accountRef: categoryAccountMap[category] ?? 'Offering',
           description: 'ACK Donation',
+          // Recorded against the gift so the ledger line says what it was for
+          // and the receipt can be addressed and sent.
+          category,
+          categoryLabel: givingInfo.givingCategories.find((c) => c.id === category)?.label ?? category,
+          donorName: mpesaName.trim(),
+          donorEmail: mpesaEmail.trim(),
         }),
       });
       const ct = res.headers.get('content-type') ?? '';
@@ -368,6 +378,39 @@ function GivePage() {
                             />
                           </div>
                           {phoneError && <p className="text-red-500 text-xs mt-1">{phoneError}</p>}
+                        </div>
+
+                        {/* Needed for the receipt. The page promised donors one
+                            long before anything could send it, and with only a
+                            phone number there was nowhere to send it to. */}
+                        <div className="grid sm:grid-cols-2 gap-3">
+                          <div>
+                            <label className="block text-xs font-semibold text-gray-600 mb-1">
+                              Your Name <span className="font-normal text-gray-400">(optional)</span>
+                            </label>
+                            <input
+                              type="text"
+                              value={mpesaName}
+                              onChange={(e) => setMpesaName(e.target.value)}
+                              placeholder="For your receipt"
+                              className="w-full border-2 border-green-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-green-500 bg-white transition-colors"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-xs font-semibold text-gray-600 mb-1">
+                              Email <span className="font-normal text-gray-400">(optional)</span>
+                            </label>
+                            <input
+                              type="email"
+                              value={mpesaEmail}
+                              onChange={(e) => setMpesaEmail(e.target.value)}
+                              placeholder="your@email.com"
+                              className="w-full border-2 border-green-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-green-500 bg-white transition-colors"
+                            />
+                          </div>
+                          <p className="sm:col-span-2 text-[11px] text-gray-500 -mt-1">
+                            We use these only to send your receipt. Leave them blank to give anonymously.
+                          </p>
                         </div>
 
                         {finalAmount > 0 && (

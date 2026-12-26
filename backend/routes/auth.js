@@ -3,15 +3,8 @@ const router = express.Router();
 const jwt = require('jsonwebtoken');
 const { body, validationResult } = require('express-validator');
 const Admin = require('../models/Admin');
-const auth = require('../middleware/auth');
-
-// Middleware: only super_admin may proceed
-function superAdminOnly(req, res, next) {
-  if (req.admin?.role !== 'super_admin') {
-    return res.status(403).json({ success: false, message: 'Access denied — super admin only' });
-  }
-  next();
-}
+const requireAdmin = require('../middleware/requireAdmin');
+const { superAdminOnly } = requireAdmin;
 
 // POST /auth/login
 router.post('/login', [
@@ -60,7 +53,7 @@ router.post('/login', [
 });
 
 // POST /auth/register — super_admin only
-router.post('/register', auth, superAdminOnly, [
+router.post('/register', requireAdmin, superAdminOnly, [
   body('username').trim().notEmpty().withMessage('Username is required'),
   body('email').isEmail().normalizeEmail().withMessage('Valid email is required'),
   body('password').isLength({ min: 6 }).withMessage('Password must be at least 6 characters')
@@ -94,7 +87,7 @@ router.post('/register', auth, superAdminOnly, [
 });
 
 // GET /auth/verify
-router.get('/verify', auth, async (req, res) => {
+router.get('/verify', requireAdmin, async (req, res) => {
   try {
     const admin = await Admin.findById(req.admin.id).select('-password');
     res.json({ success: true, admin });
@@ -105,7 +98,7 @@ router.get('/verify', auth, async (req, res) => {
 });
 
 // GET /auth/admins — list all admins (super_admin only)
-router.get('/admins', auth, superAdminOnly, async (req, res) => {
+router.get('/admins', requireAdmin, superAdminOnly, async (req, res) => {
   try {
     const admins = await Admin.find().select('-password').sort({ createdAt: 1 });
     res.json({ success: true, data: admins });
@@ -115,7 +108,7 @@ router.get('/admins', auth, superAdminOnly, async (req, res) => {
 });
 
 // DELETE /auth/admins/:id — remove an admin (super_admin only, cannot remove yourself)
-router.delete('/admins/:id', auth, superAdminOnly, async (req, res) => {
+router.delete('/admins/:id', requireAdmin, superAdminOnly, async (req, res) => {
   try {
     if (req.params.id === req.admin.id) {
       return res.status(400).json({ success: false, message: 'You cannot remove your own account' });

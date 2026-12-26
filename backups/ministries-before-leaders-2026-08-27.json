@@ -1,0 +1,460 @@
+[
+  {
+    "_id": "6a799905c93706e364a93bd4",
+    "section": "ministries",
+    "itemId": "children",
+    "ministrySlug": null,
+    "order": 0,
+    "published": true,
+    "data": {
+      "slug": "children",
+      "name": "Children's Ministry",
+      "leader": "",
+      "leaderTitle": "",
+      "description": "Nurturing the faith of the next generation through age-appropriate Bible teaching, creative activities, and worship.",
+      "longDescription": "The Children's Ministry at ACK Mombasa Memorial Cathedral is dedicated to nurturing the faith of the next generation. We run Sunday School during the 9 AM and 11 AM services, providing age-appropriate Bible teaching, creative activities, and worship for children aged 2–12. Our team of trained volunteers creates a safe, fun, and spiritually enriching environment where children can encounter God. We also run Vacation Bible School (VBS) during school holidays and host special events throughout the year to engage families in the life of the cathedral.",
+      "schedule": "Sundays 9 AM & 11 AM | Holidays: VBS & Camps",
+      "location": "Sunday School Rooms (Lower Level)",
+      "members": "",
+      "contact": "",
+      "color": "from-pink-500 to-rose-500",
+      "bgColor": "from-pink-50 to-rose-50",
+      "category": "Core",
+      "tags": [
+        "Sunday School",
+        "VBS",
+        "Kids Worship"
+      ],
+      "featured": true,
+      "icon": "M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+    },
+    "version": 0,
+    "updatedBy": {
+      "id": null,
+      "name": "seed"
+    },
+    "createdAt": "2026-08-10T09:25:25.148Z",
+    "updatedAt": "2026-08-11T14:02:03.156Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a799905c93706e364a93bd7",
+    "section": "ministries",
+    "itemId": "kayo",
+    "ministrySlug": null,
+    "order": 1,
+    "published": true,
+    "data": {
+      "slug": "kayo",
+      "name": "Youth Ministry (KAYO)",
+      "leader": "",
+      "leaderTitle": "",
+      "description": "Kenya Anglican Youth Organization (KAYO) is a vibrant community for young people — rooted in faith, equipped for life, and sent to serve.",
+      "longDescription": "Kenya Anglican Youth Organization (KAYO) at ACK Mombasa Memorial Cathedral is a dynamic community for young people rooted in Scripture and fired by the Holy Spirit. Led by Rev. Heri Ryanga, KAYO meets regularly for worship, Bible study, fellowship, and community outreach. We run mentorship programs, annual camps, leadership training, and sports activities that help young people grow in their faith and discover their God-given purpose. KAYO is the place for young people to belong, to be discipled, and to make a difference in the world.",
+      "schedule": "Fridays 6:00 PM – 8:30 PM",
+      "location": "Cathedral Youth Hall",
+      "members": "",
+      "contact": "",
+      "color": "from-blue-500 to-indigo-500",
+      "bgColor": "from-blue-50 to-indigo-50",
+      "category": "Core",
+      "tags": [
+        "Bible Study",
+        "Leadership",
+        "Camps",
+        "Outreach"
+      ],
+      "featured": true,
+      "icon": "M13 10V3L4 14h7v7l9-11h-7z",
+      "logo": "https://res.cloudinary.com/dcuymhwnp/image/upload/f_auto,q_auto,w_1600/v1787814408/ack/ministry-logos/xfz51kfymb3nws88w68e.png"
+    },
+    "version": 0,
+    "updatedBy": {
+      "id": "6a314685244e1632a5765935",
+      "name": "Hillary Okello"
+    },
+    "createdAt": "2026-08-10T09:25:25.362Z",
+    "updatedAt": "2026-08-27T07:06:55.838Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a799905c93706e364a93bda",
+    "section": "ministries",
+    "itemId": "awf",
+    "ministrySlug": null,
+    "order": 2,
+    "published": true,
+    "data": {
+      "slug": "awf",
+      "name": "Anglican Women's Fellowship (AWF)",
+      "leader": "",
+      "leaderTitle": "",
+      "description": "Anglican Women's Fellowship (AWF) brings together women of all ages for prayer, Bible study, fellowship, and community service.",
+      "longDescription": "The Anglican Women's Fellowship (AWF) at ACK Mombasa Memorial Cathedral is a sisterhood of women united by faith and a commitment to serve. AWF meets regularly for prayer, Bible study, and fellowship, creating a supportive community where women can grow spiritually and support one another. Our members are involved in community outreach, visiting the sick and bereaved, supporting vulnerable families, and running programmes that empower women spiritually and socially. AWF is open to all women of the congregation — come as you are and find your place among sisters in faith.",
+      "schedule": "Thursdays 2:00 PM – 4:00 PM",
+      "location": "Cathedral Hall",
+      "members": "",
+      "contact": "",
+      "color": "from-purple-500 to-pink-500",
+      "bgColor": "from-purple-50 to-pink-50",
+      "category": "Fellowship",
+      "tags": [
+        "Prayer",
+        "Fellowship",
+        "Community Service"
+      ],
+      "featured": true,
+      "icon": "M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+    },
+    "version": 0,
+    "updatedBy": {
+      "id": null,
+      "name": "seed"
+    },
+    "createdAt": "2026-08-10T09:25:25.570Z",
+    "updatedAt": "2026-08-11T14:02:03.590Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a799905c93706e364a93bdd",
+    "section": "ministries",
+    "itemId": "mothers-union",
+    "ministrySlug": null,
+    "order": 3,
+    "published": true,
+    "data": {
+      "slug": "mothers-union",
+      "name": "Mother's Union",
+      "leader": "",
+      "leaderTitle": "",
+      "description": "Mother's Union is a global Christian movement that strengthens families, supports marriages, and stands for the vulnerable in our community.",
+      "longDescription": "The Mother's Union at ACK Mombasa Memorial Cathedral is part of a global Anglican movement with over 4 million members worldwide, dedicated to supporting families and communities. At ACK Mombasa, Mother's Union runs programmes focused on strengthening marriages and family life, supporting vulnerable women and children, advocating for social justice, and providing literacy and parenting skills training. Our members visit prisons, hospitals, and homes, bringing the love of Christ to those in need. We believe strong families build strong communities, and we are committed to making that vision a reality on the Kenya coast.",
+      "schedule": "Thursdays 2:00 PM – 4:00 PM",
+      "location": "Cathedral Hall (Room B)",
+      "members": "",
+      "contact": "",
+      "color": "from-rose-500 to-pink-500",
+      "bgColor": "from-rose-50 to-pink-50",
+      "category": "Fellowship",
+      "tags": [
+        "Family Support",
+        "Marriage",
+        "Community"
+      ],
+      "featured": false,
+      "icon": "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+    },
+    "version": 0,
+    "updatedBy": {
+      "id": null,
+      "name": "seed"
+    },
+    "createdAt": "2026-08-10T09:25:25.765Z",
+    "updatedAt": "2026-08-11T14:02:03.802Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a799905c93706e364a93be0",
+    "section": "ministries",
+    "itemId": "amf",
+    "ministrySlug": null,
+    "order": 4,
+    "published": true,
+    "data": {
+      "slug": "amf",
+      "name": "Anglican Men's Fellowship (AMF)",
+      "leader": "",
+      "leaderTitle": "",
+      "description": "Anglican Men's Fellowship (AMF) is a brotherhood of men committed to spiritual growth, godly character, and service to family and community.",
+      "longDescription": "The Anglican Men's Fellowship (AMF) at ACK Mombasa Memorial Cathedral is a brotherhood where men are challenged to grow as disciples of Jesus Christ and servant-leaders in their homes, church, and community. AMF meets for Bible study, prayer, and fellowship, and engages in outreach and community development projects. We believe that when men are rooted in God's Word and held accountable by brothers in faith, families and communities are transformed. AMF is open to all men of the congregation — come and be part of a brotherhood that builds men of faith.",
+      "schedule": "Saturdays 7:00 AM – 9:00 AM",
+      "location": "Cathedral Hall",
+      "members": "",
+      "contact": "",
+      "color": "from-green-500 to-emerald-500",
+      "bgColor": "from-green-50 to-emerald-50",
+      "category": "Fellowship",
+      "tags": [
+        "Discipleship",
+        "Bible Study",
+        "Brotherhood"
+      ],
+      "featured": true,
+      "icon": "M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+    },
+    "version": 0,
+    "updatedBy": {
+      "id": null,
+      "name": "seed"
+    },
+    "createdAt": "2026-08-10T09:25:25.981Z",
+    "updatedAt": "2026-08-11T14:02:04.014Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a799906c93706e364a93be3",
+    "section": "ministries",
+    "itemId": "kama",
+    "ministrySlug": null,
+    "order": 5,
+    "published": true,
+    "data": {
+      "slug": "kama",
+      "name": "KAMA – Kenya Anglican Men's Association",
+      "leader": "",
+      "leaderTitle": "",
+      "description": "Kenya Anglican Men's Association (KAMA) is a brotherhood committed to discipleship, accountability, mentorship, and service in the community.",
+      "longDescription": "Kenya Anglican Men's Association (KAMA) at ACK Mombasa Memorial Cathedral is a movement of men who take seriously the call to be salt and light in their generation. KAMA is committed to discipleship, accountability, and mentoring younger men in the faith. We meet every Saturday morning for fellowship and Bible study, and we run community outreach and mentorship programmes that impact families and young people across Mombasa. KAMA challenges men to live with integrity, serve sacrificially, and lead their families with love. All men are welcome to join this brotherhood of purpose.",
+      "schedule": "Saturdays 7:00 AM – 9:00 AM",
+      "location": "Cathedral Vestry",
+      "members": "",
+      "contact": "",
+      "color": "from-teal-500 to-green-600",
+      "bgColor": "from-teal-50 to-green-50",
+      "category": "Fellowship",
+      "tags": [
+        "Discipleship",
+        "Mentorship",
+        "Brotherhood"
+      ],
+      "featured": false,
+      "icon": "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+    },
+    "version": 0,
+    "updatedBy": {
+      "id": null,
+      "name": "seed"
+    },
+    "createdAt": "2026-08-10T09:25:26.198Z",
+    "updatedAt": "2026-08-11T14:02:04.218Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a799906c93706e364a93be6",
+    "section": "ministries",
+    "itemId": "choir",
+    "ministrySlug": null,
+    "order": 6,
+    "published": true,
+    "data": {
+      "slug": "choir",
+      "name": "Choir & Music Ministry",
+      "leader": "",
+      "leaderTitle": "",
+      "description": "ACK Cathedral Mombasa is renowned for its choral tradition spanning over 70 years, leading worship across all services and special events.",
+      "longDescription": "The Choir and Music Ministry at ACK Mombasa Memorial Cathedral is the heartbeat of our corporate worship. With a choral tradition spanning over 70 years, the cathedral choir leads worship across all Sunday services and performs at special concerts, diocesan events, and national celebrations. We also have a contemporary praise and worship team for the 11 AM service, and a hand-bell choir that adds a unique dimension to our musical life. Whether you are a trained musician or a passionate worshipper, the Music Ministry has a place for you. Rehearsals are held every Wednesday evening and Saturday morning.",
+      "schedule": "Rehearsals: Wednesdays 6 PM & Saturdays 10 AM",
+      "location": "Cathedral Music Room",
+      "members": "",
+      "contact": "",
+      "color": "from-amber-500 to-orange-500",
+      "bgColor": "from-amber-50 to-orange-50",
+      "category": "Worship",
+      "tags": [
+        "Choir",
+        "Praise & Worship",
+        "Concerts"
+      ],
+      "featured": false,
+      "icon": "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+    },
+    "version": 0,
+    "updatedBy": {
+      "id": null,
+      "name": "seed"
+    },
+    "createdAt": "2026-08-10T09:25:26.400Z",
+    "updatedAt": "2026-08-11T14:02:04.430Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a799906c93706e364a93be9",
+    "section": "ministries",
+    "itemId": "prayer",
+    "ministrySlug": null,
+    "order": 7,
+    "published": true,
+    "data": {
+      "slug": "prayer",
+      "name": "Prayer Ministry",
+      "leader": "",
+      "leaderTitle": "",
+      "description": "The heartbeat of ACK Mombasa is prayer — coordinating intercession, prayer chains, and cell groups across the congregation.",
+      "longDescription": "The Prayer Ministry is the engine room of ACK Mombasa Memorial Cathedral. We believe that nothing of eternal significance happens apart from prayer. Our prayer ministry coordinates early morning prayer (5:30 AM weekdays), intercessory prayer teams for each Sunday service, and 24-hour prayer chains during special seasons such as Lent and Advent. We also facilitate prayer cell groups that meet across the city, bringing the congregation together in intercession for the church, the city, and the nation. All members are warmly invited to join a prayer cell group or attend our weekly prayer night on Wednesdays.",
+      "schedule": "Weekday mornings 5:30 AM | Wednesdays 6 PM (Prayer Night)",
+      "location": "Cathedral Chapel",
+      "members": "",
+      "contact": "",
+      "color": "from-cyan-500 to-teal-500",
+      "bgColor": "from-cyan-50 to-teal-50",
+      "category": "Worship",
+      "tags": [
+        "Intercession",
+        "Prayer Chains",
+        "Cell Groups"
+      ],
+      "featured": false,
+      "icon": "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+    },
+    "version": 0,
+    "updatedBy": {
+      "id": null,
+      "name": "seed"
+    },
+    "createdAt": "2026-08-10T09:25:26.609Z",
+    "updatedAt": "2026-08-11T14:02:04.630Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a799906c93706e364a93bec",
+    "section": "ministries",
+    "itemId": "missions",
+    "ministrySlug": null,
+    "order": 8,
+    "published": true,
+    "data": {
+      "slug": "missions",
+      "name": "Missions & Outreach",
+      "leader": "",
+      "leaderTitle": "",
+      "description": "Fulfilling the Great Commission through street outreach, prison ministry, hospital visitation, and community development across Mombasa.",
+      "longDescription": "Fulfilling the Great Commission is at the heart of who we are as ACK Mombasa Memorial Cathedral. Led by Rev. Beatrice Kanyanga, our Missions and Outreach ministry runs weekly street outreach, prison ministry at Shimo La Tewa, hospital visitation, and supports missionaries in rural Kenya. We partner with local organisations for food distribution, community health outreach, and development programmes in underserved areas of Mombasa County. We believe every member is called to be a missionary in their neighbourhood, workplace, and family — and we equip and mobilise the congregation to live that out.",
+      "schedule": "Saturdays 2:00 PM (Community Outreach)",
+      "location": "Meets at Main Gate",
+      "members": "",
+      "contact": "",
+      "color": "from-red-500 to-rose-500",
+      "bgColor": "from-red-50 to-rose-50",
+      "category": "Service",
+      "tags": [
+        "Evangelism",
+        "Prison Ministry",
+        "Food Distribution"
+      ],
+      "featured": false,
+      "icon": "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+    },
+    "version": 0,
+    "updatedBy": {
+      "id": null,
+      "name": "seed"
+    },
+    "createdAt": "2026-08-10T09:25:26.829Z",
+    "updatedAt": "2026-08-11T14:02:05.246Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a799907c93706e364a93bef",
+    "section": "ministries",
+    "itemId": "media",
+    "ministrySlug": null,
+    "order": 9,
+    "published": true,
+    "data": {
+      "slug": "media",
+      "name": "Media & Technology Team",
+      "leader": "",
+      "leaderTitle": "",
+      "description": "Handling audio-visual production, live streaming, and the cathedral's digital presence — bringing worship to the world.",
+      "longDescription": "The Media and Technology Team at ACK Mombasa Memorial Cathedral handles all audio-visual production for services and events, manages live streaming on YouTube and social media, and maintains the cathedral's digital presence. We are a team of passionate volunteers with skills in sound engineering, video production, photography, graphic design, and digital marketing. If you have technical skills and a heart to serve, the media team is a fantastic way to use your gifts for God's kingdom. We welcome new volunteers — training is provided for those who are willing to learn.",
+      "schedule": "All Sundays | Wednesdays for training",
+      "location": "Media Booth (Main Sanctuary)",
+      "members": "",
+      "contact": "",
+      "color": "from-slate-500 to-gray-500",
+      "bgColor": "from-slate-50 to-gray-50",
+      "category": "Service",
+      "tags": [
+        "Live Stream",
+        "Photography",
+        "Audio/Visual"
+      ],
+      "featured": false,
+      "icon": "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+    },
+    "version": 0,
+    "updatedBy": {
+      "id": null,
+      "name": "seed"
+    },
+    "createdAt": "2026-08-10T09:25:27.034Z",
+    "updatedAt": "2026-08-11T14:02:05.479Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a799907c93706e364a93bf2",
+    "section": "ministries",
+    "itemId": "ushers",
+    "ministrySlug": null,
+    "order": 10,
+    "published": true,
+    "data": {
+      "slug": "ushers",
+      "name": "Ushers & Hospitality",
+      "leader": "",
+      "leaderTitle": "",
+      "description": "The welcoming face of ACK Mombasa — ensuring every visitor and member feels seen, welcomed, and cared for.",
+      "longDescription": "The Ushers and Hospitality team is the welcoming face of ACK Mombasa Memorial Cathedral. Our dedicated team of over 60 ushers serves with joy and intentionality at every Sunday service, ensuring that every visitor and member feels seen, welcomed, and well cared for. From guiding people to their seats and distributing bulletins, to assisting with special needs and managing the offering, our ushers serve behind the scenes so that worship can flow without distraction. If you love people and have a heart for serving the body of Christ, come and join our team — the Ushers Ministry is one of the most impactful ways to serve the congregation.",
+      "schedule": "All Sunday services",
+      "location": "Main Entrance & Sanctuary",
+      "members": "",
+      "contact": "",
+      "color": "from-yellow-500 to-amber-500",
+      "bgColor": "from-yellow-50 to-amber-50",
+      "category": "Service",
+      "tags": [
+        "Welcome",
+        "Guest Services",
+        "Hospitality"
+      ],
+      "featured": false,
+      "icon": "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+    },
+    "version": 0,
+    "updatedBy": {
+      "id": null,
+      "name": "seed"
+    },
+    "createdAt": "2026-08-10T09:25:27.246Z",
+    "updatedAt": "2026-08-11T14:02:05.689Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a799907c93706e364a93bf5",
+    "section": "ministries",
+    "itemId": "counseling",
+    "ministrySlug": null,
+    "order": 11,
+    "published": true,
+    "data": {
+      "slug": "counseling",
+      "name": "Counseling & Pastoral Care",
+      "leader": "",
+      "leaderTitle": "",
+      "description": "Providing confidential pastoral care, marriage preparation, grief support, and crisis counseling to the congregation and community.",
+      "longDescription": "The Counseling and Pastoral Care ministry at ACK Mombasa Memorial Cathedral provides a safe, confidential, and compassionate space for individuals and families walking through life's challenges. Our trained pastoral care team offers pre-marital counseling, marriage enrichment, grief support, crisis counseling, and general pastoral care. All sessions are by appointment and are treated with the strictest confidentiality. We also run monthly Care Groups for people going through significant life transitions. No issue is too big or too small — we are here to walk with you through every season of life, pointing you to the hope and healing found in Jesus Christ.",
+      "schedule": "By appointment | Care Groups: 1st Saturday monthly",
+      "location": "Cathedral Counseling Office",
+      "members": "",
+      "contact": "",
+      "color": "from-violet-500 to-purple-500",
+      "bgColor": "from-violet-50 to-purple-50",
+      "category": "Service",
+      "tags": [
+        "Counseling",
+        "Marriage Prep",
+        "Grief Support"
+      ],
+      "featured": false,
+      "icon": "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+    },
+    "version": 0,
+    "updatedBy": {
+      "id": null,
+      "name": "seed"
+    },
+    "createdAt": "2026-08-10T09:25:27.453Z",
+    "updatedAt": "2026-08-11T14:02:05.894Z",
+    "__v": 0
+  }
+]

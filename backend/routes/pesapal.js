@@ -1,6 +1,52 @@
 const express = require('express');
 const router = express.Router();
 
+const Donation = require('../models/Donation');
+const { newReference, markCompleted, markFailed } = require('../utils/donations');
+
+/**
+ * Asks Pesapal what actually happened, and records it.
+ *
+ * The IPN is not trusted as evidence — it is only a nudge to come and look.
+ * Pesapal notifies by GET with an id in the query string, so anyone could fire
+ * one; the truth comes from GetTransactionStatus called with our own
+ * credentials. That makes a forged notification harmless: it triggers a lookup
+ * that either finds nothing or confirms what Pesapal already knows.
+ *
+ * Shared by the IPN and the browser's status poll, so whichever arrives first
+ * settles the gift and the other becomes a no-op.
+ */
+async function reconcile(trackingId) {
+  const token = await getAccessToken();
+  const statusRes = await fetch(
+    `${BASE_URL}/api/Transactions/GetTransactionStatus?orderTrackingId=${encodeURIComponent(trackingId)}`,
+    { headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' } }
+  );
+  const data = await statusRes.json();
+
+  // 0 = INVALID, 1 = COMPLETED, 2 = FAILED, 3 = REVERSED
+  const code = String(data.status_code ?? '');
+  const description = data.payment_status_description || data.description || '';
+
+  if (code === '1' || /^completed$/i.test(description)) {
+    await markCompleted({ orderTrackingId: trackingId }, {
+      receipt: data.confirmation_code ?? null,
+      resultCode: code,
+      resultDesc: description || 'Completed',
+      raw: data,
+    });
+  } else if (code === '2' || code === '3' || /failed|reversed|invalid/i.test(description)) {
+    await markFailed({ orderTrackingId: trackingId }, {
+      resultCode: code,
+      resultDesc: description || 'Payment was not completed',
+      raw: data,
+    });
+  }
+  // Anything else is still in flight; the record stays pending.
+
+  return data;
+}
+
 const BASE_URL =
   process.env.PESAPAL_ENVIRONMENT === 'production'
     ? 'https://pay.pesapal.com/v3'
@@ -46,10 +92,14 @@ router.post('/create-order', async (req, res) => {
     return res.status(503).json({ error: 'Pesapal API keys not configured' });
   }
 
+  if (!amount || Number(amount) < 1) {
+    return res.status(400).json({ error: 'Enter an amount of at least KES 1.' });
+  }
+
   try {
     const token = await getAccessToken();
     const ipnId = await getOrRegisterIpnId(token);
-    const merchantReference = `ACK-${Date.now()}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
+    const merchantReference = newReference('CD');
 
     // CHURCH_URL, not FRONTEND_URL: FRONTEND_URL is a comma-separated CORS
     // allowlist, so concatenating a path onto it yields a malformed return URL
@@ -87,6 +137,21 @@ router.post('/create-order', async (req, res) => {
       return res.status(400).json({ error: orderData.message || 'No redirect URL returned' });
     }
 
+    // Recorded before the donor leaves for Pesapal's page, so a card payment
+    // abandoned at the bank is visible rather than invisible.
+    await Donation.create({
+      provider: 'pesapal',
+      reference: merchantReference,
+      orderTrackingId: orderData.order_tracking_id,
+      amount: Math.round(amount),
+      category: category || '',
+      categoryLabel: category || '',
+      donorName: [firstName, lastName].filter(Boolean).join(' '),
+      donorPhone: phone || '',
+      donorEmail: email || '',
+      status: 'pending',
+    });
+
     res.json({
       redirectUrl: orderData.redirect_url,
       orderTrackingId: orderData.order_tracking_id,
@@ -103,19 +168,7 @@ router.get('/status', async (req, res) => {
   if (!trackingId) return res.status(400).json({ error: 'Missing trackingId' });
 
   try {
-    const token = await getAccessToken();
-
-    const statusRes = await fetch(
-      `${BASE_URL}/api/Transactions/GetTransactionStatus?orderTrackingId=${encodeURIComponent(trackingId)}`,
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          Accept: 'application/json',
-        },
-      }
-    );
-
-    const data = await statusRes.json();
+    const data = await reconcile(trackingId);
 
     res.json({
       status: data.payment_status_description ?? null,
@@ -132,7 +185,18 @@ router.get('/status', async (req, res) => {
 // GET /api/pesapal/ipn  (Pesapal notifies here)
 router.get('/ipn', async (req, res) => {
   const { orderTrackingId, orderMerchantReference, orderNotificationType } = req.query;
-  console.log(`Pesapal IPN — ref: ${orderMerchantReference}, tracking: ${orderTrackingId}, type: ${orderNotificationType}`);
+
+  try {
+    if (orderTrackingId) {
+      const data = await reconcile(orderTrackingId);
+      console.log(`Pesapal IPN — ${orderMerchantReference}: ${data.payment_status_description ?? 'unknown'}`);
+    }
+  } catch (err) {
+    // Answering 200 regardless: Pesapal retries on anything else, and a retry
+    // cannot fix a fault at this end. The gift stays pending and visible.
+    console.error('Pesapal IPN processing failed:', err.message);
+  }
+
   res.json({ orderNotificationType, orderTrackingId, orderMerchantReference, status: '200' });
 });
 

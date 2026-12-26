@@ -1,10 +1,10 @@
 const express = require('express');
 const router = express.Router();
 const activityService = require('../services/activityService');
-const auth = require('../middleware/auth');
+const requireAdmin = require('../middleware/requireAdmin');
 
 // GET /api/activity - Get recent activities (paginated)
-router.get('/', auth, async (req, res) => {
+router.get('/', requireAdmin, async (req, res) => {
     try {
         const {
             page = 1,
@@ -32,7 +32,7 @@ router.get('/', auth, async (req, res) => {
 });
 
 // GET /api/activity/stats - Get activity statistics
-router.get('/stats', auth, async (req, res) => {
+router.get('/stats', requireAdmin, async (req, res) => {
     try {
         const result = await activityService.getActivityStats();
         res.json(result);
@@ -47,7 +47,7 @@ router.get('/stats', auth, async (req, res) => {
 });
 
 // GET /api/activity/admin/:adminId - Get activities by admin
-router.get('/admin/:adminId', auth, async (req, res) => {
+router.get('/admin/:adminId', requireAdmin, async (req, res) => {
     try {
         const { limit = 20 } = req.query;
         const activities = await activityService.getActivityByAdmin(

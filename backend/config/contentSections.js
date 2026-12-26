@@ -16,6 +16,18 @@ const SECTIONS = {
   announcements:    { kind: 'list',      public: true,  scopable: false },
   ministries:       { kind: 'list',      public: true,  scopable: true  },
   ministryPosts:    { kind: 'list',      public: true,  scopable: true  },
+
+  // Ministry leaders' and committee members' personal mobile numbers, one
+  // document per ministry keyed by its slug.
+  //
+  // Deliberately NOT part of the `ministries` section, even though it is the
+  // same subject. `ministries` is public, so a phone number stored there would
+  // be served by the unauthenticated content API and embedded in the HTML of
+  // every page, whether or not any component rendered it. Keeping the numbers
+  // in a section that is never published is the only version of "staff can see
+  // it, visitors cannot" that actually holds. Names stay on the public record;
+  // only the numbers live here.
+  ministryContacts: { kind: 'list',      public: false, scopable: true  },
   leadership:       { kind: 'list',      public: true,  scopable: false },
   resources:        { kind: 'list',      public: true,  scopable: false },
   staff:            { kind: 'list',      public: true,  scopable: false },
@@ -30,6 +42,20 @@ const SECTIONS = {
   // in app/prayer/page.tsx. Note this is the prayer *page copy* — the requests
   // themselves are inbox records and are never public.
   prayerPage:       { kind: 'singleton', public: true,  scopable: false },
+  // The words on /ministries that are not a ministry: the hero, the three
+  // section intros and the "How to Get Involved" steps. Those steps assert how
+  // joining actually works — "just show up on their scheduled meeting day",
+  // "fill out a quick interest form" — which is a claim about the cathedral
+  // that belonged in the office's hands, not in a component.
+  ministriesPage:   { kind: 'singleton', public: true,  scopable: false },
+
+  // The Sunday service leaflet and the notices sheet the secretary prints each
+  // week. Deliberately NOT public: the leaflet carries each service's collection
+  // figures and the personal mobile numbers of ~20 cell-group coordinators.
+  // One document per Sunday; `programmeStanding` holds the parts that rarely
+  // change (activity schedule, cell-group zones, vision/mission, office details).
+  programmes:        { kind: 'list',      public: false, scopable: false },
+  programmeStanding: { kind: 'singleton', public: false, scopable: false },
 };
 
 const PUBLIC_SECTIONS = Object.keys(SECTIONS).filter((s) => SECTIONS[s].public);

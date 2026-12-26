@@ -44,8 +44,11 @@ const SECTION_TITLES: Record<string, { title: string; subtitle: string }> = {
   '/cms/get-involved': { title: 'Get Involved Submissions', subtitle: 'Manage volunteer and membership applications' },
   '/cms/contact-info': { title: 'Church Contact Info', subtitle: 'Update cathedral address, phone, email, and hours' },
   '/cms/history': { title: 'Cathedral History', subtitle: 'Manage historical timeline and heritage content' },
+  '/cms/ministries-page': { title: 'Ministries Page Copy', subtitle: 'Wording around the ministry list on the public page' },
   '/cms/users': { title: 'CMS User Management', subtitle: 'Configure admin access and role permissions' },
   '/cms/finance': { title: 'Financial Ledger', subtitle: 'Record cathedral income and expenditure' },
+  '/cms/programme': { title: 'Sunday Programme', subtitle: 'Prepare and print the service leaflet and notices' },
+  '/cms/programme/standing': { title: 'Standing Content', subtitle: 'The parts of the leaflet that rarely change' },
 };
 
 function CMSSidebar({ mobileOpen, setMobileOpen }: { mobileOpen: boolean; setMobileOpen: (open: boolean) => void }) {
@@ -143,6 +146,7 @@ function CMSSidebar({ mobileOpen, setMobileOpen }: { mobileOpen: boolean; setMob
               {can('prayer-requests') && navItem('/cms/prayer-requests', 'M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z', 'Prayer Requests', counts.prayers ? String(counts.prayers) : undefined)}
               {can('prayerPage') && navItem('/cms/prayer-page', 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253', 'Prayer Page')}
               {can('bulletins') && navItem('/cms/bulletins', 'M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z', 'Bulletins')}
+              {can('programmes') && navItem('/cms/programme', 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z', 'Sunday Programme')}
               {can('contacts') && navItem('/cms/contacts', 'M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z', 'Contact Forms', counts.contacts ? String(counts.contacts) : undefined)}
               {can('get-involved') && navItem('/cms/get-involved', 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z', 'Get Involved', counts.applications + counts.submissions ? String(counts.applications + counts.submissions) : undefined)}
               {can('contact-info') && navItem('/cms/contact-info', 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4', 'Church Info')}
@@ -154,6 +158,9 @@ function CMSSidebar({ mobileOpen, setMobileOpen }: { mobileOpen: boolean; setMob
           <div className="pt-4 pb-1.5 px-3">
             <p className="text-[10px] font-extrabold text-slate-500 uppercase tracking-widest">Ministries</p>
           </div>
+          {/* The page's own wording, as opposed to any one ministry. Hidden
+              from ministry admins, who only manage their own group. */}
+          {can('ministriesPage') && navItem('/cms/ministries-page', 'M4 6h16M4 12h16M4 18h7', 'Page Copy')}
           {accessibleMinistries.map((m) =>
             canMinistry(m.slug)
               ? navItem(`/cms/ministries/${m.slug}`, 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z', m.name)

@@ -3,11 +3,17 @@ const mongoose = require('mongoose');
 /**
  * A single line in the Cathedral's manual financial record.
  *
- * Deliberately manual and deliberately separate from the M-Pesa and Pesapal
- * code: this is a book the treasurer keeps, not a transaction log. Payments
- * that arrive through the website are not written here automatically, because a
- * ledger that half-reconciles itself is harder to trust than one that does not
- * pretend to.
+ * Cash, cheques and bank transfers are entered by hand — this is a book the
+ * treasurer keeps, not a transaction log.
+ *
+ * Gifts given through the website DO post automatically, via
+ * utils/donations.js. This comment previously said they deliberately did not,
+ * on the grounds that a ledger which half-reconciles itself is harder to trust
+ * than one that does not pretend to. That objection was about catching *some*
+ * online gifts; every completed one now posts, each carrying its M-Pesa receipt
+ * number as `reference`, so the online channel reconciles fully rather than
+ * partially. Lines written that way carry `recordedBy.name = 'Online giving'`,
+ * so the two sources stay tellable apart.
  *
  * There is NO TTL index here. CmsActivity expires by design; financial records
  * do not. This is the one place that convention is intentionally not copied.

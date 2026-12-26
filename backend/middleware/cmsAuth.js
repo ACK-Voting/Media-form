@@ -12,10 +12,15 @@ const CHURCH_ADMIN_SECTIONS = [
   'giving', 'resources', 'prayer-requests', 'contacts', 'get-involved',
   'contact-info', 'ministries', 'home', 'history', 'staffDepartments',
   'ministryPosts', 'opportunities', 'footer', 'prayerPage', 'bulletins',
+  'ministriesPage',
+  // The secretary produces these weekly; church_admin is the right level.
+  'programmes', 'programmeStanding',
+  // Ministry leaders' phone numbers — private, see contentSections.js.
+  'ministryContacts',
 ];
 
 // Sections a ministry_admin may touch, limited to their own ministries.
-const MINISTRY_SCOPED_SECTIONS = ['ministries', 'ministryPosts', 'gallery', 'events'];
+const MINISTRY_SCOPED_SECTIONS = ['ministries', 'ministryPosts', 'gallery', 'events', 'ministryContacts'];
 
 function readToken(req) {
   const header = req.headers.authorization;

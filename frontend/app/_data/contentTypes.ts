@@ -22,6 +22,7 @@ export type ChurchEvent = {
   location: string;
   category: 'Worship' | 'Fellowship' | 'Outreach' | 'Training' | 'Music' | 'Youth' | 'Children' | 'Special';
   description: string;
+  /** Poster or promotional image for the event. */
   image?: string;
   registrationRequired: boolean;
   spotsLeft?: number;
@@ -48,6 +49,42 @@ export type Ministry = {
   featured?: boolean;
   /** Heroicons outline `d` path, drawn in the home page card. */
   icon?: string;
+  /** Uploaded ministry logo. Replaces the `icon` medallion wherever one is set. */
+  logo?: string;
+  /** Portrait of the person named in `leader`. */
+  leaderPhoto?: string;
+  /**
+   * Committee members besides the leader — treasurer, secretary and so on.
+   * Names only. Their phone numbers live in the private `ministryContacts`
+   * section, never here: this record is served by the public content API.
+   */
+  officials?: MinistryOfficial[];
+};
+
+export type MinistryOfficial = {
+  id: string;
+  role: string;
+  name: string;
+  /** Portrait. Optional — a committee member with no photo shows an initial. */
+  photo?: string;
+};
+
+/**
+ * Phone numbers for a ministry's leader and committee, one record per ministry
+ * with the ministry's slug as its id.
+ *
+ * Split out of `Ministry` on purpose. These are volunteers' personal mobiles,
+ * and `ministries` is a public section — a number stored there would be in the
+ * unauthenticated API response and in the HTML of every page, regardless of
+ * whether any component rendered it. `ministryContacts` is never published, so
+ * the numbers are reachable only with a CMS token.
+ */
+export type MinistryContacts = {
+  id: string;
+  /** Phone for the person named in `Ministry.leader`. */
+  leaderPhone?: string;
+  /** Keyed by `MinistryOfficial.id`. */
+  officialPhones?: Record<string, string>;
 };
 
 export type Leader = {
@@ -100,7 +137,8 @@ export type MinistryPost = {
   date: string;
   ministrySlug: string;
   category: 'Update' | 'Event' | 'Announcement' | 'Devotional';
-  images?: string[];
+  /** Header image, shown on the post and as its thumbnail in the list. */
+  image?: string;
   published: boolean;
 };
 

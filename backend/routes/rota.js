@@ -5,17 +5,9 @@ const Availability = require('../models/Availability');
 const User = require('../models/User');
 const { verifyUserToken } = require('../middleware/roleAuth');
 
-// Admin token middleware (reuse admin JWT check from auth route pattern)
-const jwt = require('jsonwebtoken');
-const verifyAdminToken = (req, res, next) => {
-    const token = req.headers.authorization?.split(' ')[1];
-    if (!token) return res.status(401).json({ success: false, message: 'No token provided' });
-    jwt.verify(token, process.env.JWT_SECRET, (err, decoded) => {
-        if (err) return res.status(401).json({ success: false, message: 'Invalid or expired token' });
-        req.admin = decoded;
-        next();
-    });
-};
+// Managing the rota is for super admins; members only see published rotas.
+const requireAdmin = require('../middleware/requireAdmin');
+const manageRota = [requireAdmin, requireAdmin.superAdminOnly];
 
 // ─── Default service role templates ─────────────────────────────────────────
 const DEFAULT_SERVICE_ROLES = {
@@ -26,7 +18,7 @@ const DEFAULT_SERVICE_ROLES = {
 };
 
 // ─── GET /api/rota  — list all rotas (admin) ─────────────────────────────────
-router.get('/', verifyAdminToken, async (req, res) => {
+router.get('/', manageRota, async (req, res) => {
     try {
         const rotas = await Rota.find()
             .sort({ sundayDate: -1 })
@@ -40,7 +32,7 @@ router.get('/', verifyAdminToken, async (req, res) => {
 });
 
 // ─── GET /api/rota/available/:date — who is available on a given Sunday ──────
-router.get('/available/:date', verifyAdminToken, async (req, res) => {
+router.get('/available/:date', manageRota, async (req, res) => {
     try {
         const date = new Date(req.params.date);
         if (isNaN(date.getTime())) {
@@ -88,7 +80,7 @@ router.get('/available/:date', verifyAdminToken, async (req, res) => {
 });
 
 // ─── GET /api/rota/:date — get or scaffold rota for a Sunday ─────────────────
-router.get('/:date', verifyAdminToken, async (req, res) => {
+router.get('/:date', manageRota, async (req, res) => {
     try {
         const date = new Date(req.params.date);
         if (isNaN(date.getTime())) {
@@ -122,7 +114,7 @@ router.get('/:date', verifyAdminToken, async (req, res) => {
 });
 
 // ─── PUT /api/rota/:date — save/update rota for a Sunday ─────────────────────
-router.put('/:date', verifyAdminToken, async (req, res) => {
+router.put('/:date', manageRota, async (req, res) => {
     try {
         const date = new Date(req.params.date);
         if (isNaN(date.getTime())) {
@@ -134,7 +126,7 @@ router.put('/:date', verifyAdminToken, async (req, res) => {
 
         const update = {
             sundayDate: date,
-            createdBy: req.admin._id,
+            createdBy: req.admin.id,
         };
         if (Array.isArray(services)) update.services = services;
         if (typeof closingMessage === 'string') update.closingMessage = closingMessage;
@@ -157,7 +149,7 @@ router.put('/:date', verifyAdminToken, async (req, res) => {
 });
 
 // ─── GET /api/rota/:date/text — generate the WhatsApp-style text ─────────────
-router.get('/:date/text', verifyAdminToken, async (req, res) => {
+router.get('/:date/text', manageRota, async (req, res) => {
     try {
         const date = new Date(req.params.date);
         if (isNaN(date.getTime())) {
@@ -196,7 +188,7 @@ router.get('/:date/text', verifyAdminToken, async (req, res) => {
 });
 
 // ─── DELETE /api/rota/:date — delete a rota ──────────────────────────────────
-router.delete('/:date', verifyAdminToken, async (req, res) => {
+router.delete('/:date', manageRota, async (req, res) => {
     try {
         const date = new Date(req.params.date);
         date.setHours(0, 0, 0, 0);

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useLedgerStore, type LedgerEntry, type LedgerDraft, type LedgerType, type LedgerMethod } from '@/stores/cms/ledgerStore';
 import { useCMSPermissions } from '@/hooks/useCMSPermissions';
 import { exportDataToCSV } from '@/lib/csv';
+import OnlineGifts from './OnlineGifts';
 
 const inputCls =
   'w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500';
@@ -352,6 +353,11 @@ export default function FinanceCMSPage() {
       )}
 
       {/* Entries */}
+      {/* The provider's record of online giving, kept beside the treasurer's
+          book rather than merged into it — a disagreement between the two is
+          something to look at, not something to hide. */}
+      <OnlineGifts />
+
       <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
         {!loaded && loading ? (
           <p className="text-center text-sm text-gray-400 py-16">Loading…</p>

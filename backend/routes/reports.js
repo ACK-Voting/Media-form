@@ -4,10 +4,10 @@ const Registration = require('../models/Registration');
 const User = require('../models/User');
 const Event = require('../models/Event');
 const UserRole = require('../models/UserRole');
-const auth = require('../middleware/auth');
+const requireAdmin = require('../middleware/requireAdmin');
 
 // GET /api/reports/applications - Generate applications report
-router.get('/applications', auth, async (req, res) => {
+router.get('/applications', requireAdmin, async (req, res) => {
     try {
         const { startDate, endDate, status } = req.query;
 
@@ -88,7 +88,7 @@ router.get('/applications', auth, async (req, res) => {
 });
 
 // GET /api/reports/members - Generate members report
-router.get('/members', auth, async (req, res) => {
+router.get('/members', requireAdmin, async (req, res) => {
     try {
         // Get all users
         const members = await User.find()
@@ -164,7 +164,7 @@ router.get('/members', auth, async (req, res) => {
 });
 
 // GET /api/reports/events - Generate events report
-router.get('/events', auth, async (req, res) => {
+router.get('/events', requireAdmin, async (req, res) => {
     try {
         const { startDate, endDate } = req.query;
 

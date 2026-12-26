@@ -11,15 +11,17 @@ type Section =
   | 'prayer-requests'
   | 'prayerPage'
   | 'bulletins'
+  | 'programmes'
   | 'contacts'
   | 'get-involved'
   | 'contact-info'
   | 'ministries'
+  | 'ministriesPage'
   | 'users';
 
 const CHURCH_ADMIN_SECTIONS: Section[] = [
   'events', 'gallery', 'announcements',
-  'leadership', 'staff', 'giving', 'resources', 'prayer-requests', 'prayerPage', 'bulletins', 'contacts', 'get-involved', 'contact-info', 'ministries',
+  'leadership', 'staff', 'giving', 'resources', 'prayer-requests', 'prayerPage', 'bulletins', 'programmes', 'contacts', 'get-involved', 'contact-info', 'ministries', 'ministriesPage',
 ];
 
 export function useCMSPermissions() {

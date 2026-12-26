@@ -3,10 +3,10 @@ const router = express.Router();
 const User = require('../models/User');
 const UserRole = require('../models/UserRole');
 const Registration = require('../models/Registration');
-const auth = require('../middleware/auth');
+const requireAdmin = require('../middleware/requireAdmin');
 
 // GET /api/users - List all users with filters
-router.get('/', auth, async (req, res) => {
+router.get('/', requireAdmin, async (req, res) => {
     try {
         const {
             page = 1,
@@ -81,7 +81,7 @@ router.get('/', auth, async (req, res) => {
 });
 
 // GET /api/users/stats - Get user statistics
-router.get('/stats', auth, async (req, res) => {
+router.get('/stats', requireAdmin, async (req, res) => {
     try {
         // Total users
         const total = await User.countDocuments();
@@ -189,7 +189,7 @@ router.get('/stats', auth, async (req, res) => {
 });
 
 // GET /api/users/:id - Get single user with full details
-router.get('/:id', auth, async (req, res) => {
+router.get('/:id', requireAdmin, async (req, res) => {
     try {
         const user = await User.findById(req.params.id)
             .populate('registrationId')
@@ -227,7 +227,7 @@ router.get('/:id', auth, async (req, res) => {
 });
 
 // PATCH /api/users/:id/status - Toggle user active status
-router.patch('/:id/status', auth, async (req, res) => {
+router.patch('/:id/status', requireAdmin, async (req, res) => {
     try {
         const user = await User.findById(req.params.id);
 

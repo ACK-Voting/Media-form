@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const { body, validationResult } = require('express-validator');
 const Registration = require('../models/Registration');
-const auth = require('../middleware/auth');
+const requireAdmin = require('../middleware/requireAdmin');
 const { sendConfirmationEmail, sendAdminNotification, sendStatusUpdateEmail } = require('../utils/email');
 const activityService = require('../services/activityService');
 
@@ -64,7 +64,7 @@ router.post('/', registrationValidation, async (req, res) => {
 });
 
 // GET - Retrieve all registrations (protected, admin only)
-router.get('/', auth, async (req, res) => {
+router.get('/', requireAdmin, async (req, res) => {
     try {
         const { page = 1, limit = 10, search = '', status = '', sortBy = 'submittedAt', sortOrder = 'desc' } = req.query;
 
@@ -115,7 +115,7 @@ router.get('/', auth, async (req, res) => {
 });
 
 // GET - Retrieve single registration by ID (protected, admin only)
-router.get('/:id', auth, async (req, res) => {
+router.get('/:id', requireAdmin, async (req, res) => {
     try {
         const registration = await Registration.findById(req.params.id);
 
@@ -141,7 +141,7 @@ router.get('/:id', auth, async (req, res) => {
 });
 
 // PATCH - Approve registration and create user account (protected, admin only)
-router.patch('/:id/approve', auth, async (req, res) => {
+router.patch('/:id/approve', requireAdmin, async (req, res) => {
     try {
         const registration = await Registration.findById(req.params.id);
 
@@ -229,7 +229,7 @@ router.patch('/:id/approve', auth, async (req, res) => {
 });
 
 // PATCH - Reject registration (protected, admin only)
-router.patch('/:id/reject', auth, async (req, res) => {
+router.patch('/:id/reject', requireAdmin, async (req, res) => {
     try {
         const { reason } = req.body;
 
@@ -291,7 +291,7 @@ router.patch('/:id/reject', auth, async (req, res) => {
 });
 
 // PATCH - Update registration status (legacy endpoint for backward compatibility)
-router.patch('/:id/status', auth, async (req, res) => {
+router.patch('/:id/status', requireAdmin, async (req, res) => {
     try {
         const { status } = req.body;
 
@@ -332,7 +332,7 @@ router.patch('/:id/status', auth, async (req, res) => {
 
 
 // DELETE - Delete registration (protected, admin only)
-router.delete('/:id', auth, async (req, res) => {
+router.delete('/:id', requireAdmin, async (req, res) => {
     try {
         const registration = await Registration.findByIdAndDelete(req.params.id);
 
@@ -371,7 +371,7 @@ router.delete('/:id', auth, async (req, res) => {
 });
 
 // GET - Statistics (protected, admin only)
-router.get('/stats/overview', auth, async (req, res) => {
+router.get('/stats/overview', requireAdmin, async (req, res) => {
     try {
         const total = await Registration.countDocuments();
         const pending = await Registration.countDocuments({ status: 'pending' });

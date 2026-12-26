@@ -60,20 +60,34 @@ router.get('/', async (req, res) => {
   }
 });
 
-// GET /api/content/:section
-router.get('/:section', sectionParam, async (req, res) => {
+async function sendSection(req, res, { cacheable }) {
   const { section } = req.params;
-  if (!SECTIONS[section].public) {
-    return res.status(404).json({ success: false, message: 'Unknown content section' });
-  }
   try {
     const docs = await ContentItem.find({ section }).sort({ order: 1, createdAt: 1 });
-    res.set('Cache-Control', PUBLIC_CACHE);
+    // Private sections must never be cached by a CDN or a shared proxy: the
+    // Sunday leaflet carries collection figures and coordinators' mobile numbers.
+    res.set('Cache-Control', cacheable ? PUBLIC_CACHE : 'private, no-store');
     res.json({ success: true, section, items: shape(docs, section) });
   } catch (err) {
     console.error('Content fetch error:', err);
     res.status(500).json({ success: false, message: 'Failed to load content.' });
   }
+}
+
+// GET /api/content/:section
+//
+// Public sections are open. Private ones (the Sunday programme and its standing
+// content) are readable only by a signed-in editor who holds that section —
+// they used to 404 for everyone, which meant the CMS could not read its own
+// data.
+router.get('/:section', sectionParam, (req, res) => {
+  const { section } = req.params;
+  if (SECTIONS[section].public) {
+    return sendSection(req, res, { cacheable: true });
+  }
+  requireCMSUser(req, res, () => {
+    requireSection(section)(req, res, () => sendSection(req, res, { cacheable: false }));
+  });
 });
 
 /* ----------------------------------------------------------------- write -- */

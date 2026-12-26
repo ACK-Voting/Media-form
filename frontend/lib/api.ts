@@ -14,7 +14,8 @@ const api = axios.create({
 
 // Add token to requests if it exists
 api.interceptors.request.use((config) => {
-    if (typeof window !== 'undefined') {
+    // Calls that name their own token (see adminAuth) keep it.
+    if (typeof window !== 'undefined' && !config.headers.Authorization) {
         const userToken = localStorage.getItem('userToken');
         const adminToken = localStorage.getItem('adminToken');
         const token = userToken || adminToken;
@@ -25,6 +26,12 @@ api.interceptors.request.use((config) => {
     return config;
 });
 
+// Headers for admin-only endpoints. The interceptor prefers the member token, so
+// someone signed in as both would otherwise be refused as a non-admin.
+const adminAuth = (): Record<string, string> => {
+    const token = typeof window !== 'undefined' ? localStorage.getItem('adminToken') : null;
+    return token ? { Authorization: `Bearer ${token}` } : {};
+};
 
 // Auth API
 export const authAPI = {
@@ -34,7 +41,7 @@ export const authAPI = {
     },
 
     verify: async (): Promise<ApiResponse<any>> => {
-        const response = await api.get<ApiResponse<any>>('/auth/verify');
+        const response = await api.get<ApiResponse<any>>('/auth/verify', { headers: adminAuth() });
         return response.data;
     },
 };
@@ -48,38 +55,39 @@ export const submissionsAPI = {
 
     getAll: async (page = 1, limit = 10, search = '', status = '', sortBy = 'submittedAt', sortOrder = 'desc'): Promise<PaginatedResponse<Registration>> => {
         const response = await api.get<PaginatedResponse<Registration>>('/submissions', {
+            headers: adminAuth(),
             params: { page, limit, search, status, sortBy, sortOrder },
         });
         return response.data;
     },
 
     getOne: async (id: string): Promise<ApiResponse<Registration>> => {
-        const response = await api.get<ApiResponse<Registration>>(`/submissions/${id}`);
+        const response = await api.get<ApiResponse<Registration>>(`/submissions/${id}`, { headers: adminAuth() });
         return response.data;
     },
 
     updateStatus: async (id: string, status: 'approved' | 'rejected'): Promise<ApiResponse<Registration>> => {
-        const response = await api.patch<ApiResponse<Registration>>(`/submissions/${id}/status`, { status });
+        const response = await api.patch<ApiResponse<Registration>>(`/submissions/${id}/status`, { status }, { headers: adminAuth() });
         return response.data;
     },
 
     approve: async (id: string): Promise<ApiResponse<any>> => {
-        const response = await api.patch<ApiResponse<any>>(`/submissions/${id}/approve`);
+        const response = await api.patch<ApiResponse<any>>(`/submissions/${id}/approve`, undefined, { headers: adminAuth() });
         return response.data;
     },
 
     reject: async (id: string, reason?: string): Promise<ApiResponse<any>> => {
-        const response = await api.patch<ApiResponse<any>>(`/submissions/${id}/reject`, { reason });
+        const response = await api.patch<ApiResponse<any>>(`/submissions/${id}/reject`, { reason }, { headers: adminAuth() });
         return response.data;
     },
 
     delete: async (id: string): Promise<ApiResponse<any>> => {
-        const response = await api.delete<ApiResponse<any>>(`/submissions/${id}`);
+        const response = await api.delete<ApiResponse<any>>(`/submissions/${id}`, { headers: adminAuth() });
         return response.data;
     },
 
     getStats: async (): Promise<ApiResponse<Stats>> => {
-        const response = await api.get<ApiResponse<Stats>>('/submissions/stats/overview');
+        const response = await api.get<ApiResponse<Stats>>('/submissions/stats/overview', { headers: adminAuth() });
         return response.data;
     },
 };
@@ -135,12 +143,12 @@ export const rolesAPI = {
     },
 
     assignRole: async (userId: string, roleId: string, notes?: string): Promise<any> => {
-        const response = await api.post(`/roles/users/${userId}/roles`, { roleId, notes });
+        const response = await api.post(`/roles/users/${userId}/roles`, { roleId, notes }, { headers: adminAuth() });
         return response.data;
     },
 
     removeRole: async (userId: string, roleId: string): Promise<any> => {
-        const response = await api.delete(`/roles/users/${userId}/roles/${roleId}`);
+        const response = await api.delete(`/roles/users/${userId}/roles/${roleId}`, { headers: adminAuth() });
         return response.data;
     },
 };
@@ -193,17 +201,17 @@ export const eventsAPI = {
     },
 
     create: async (data: any): Promise<any> => {
-        const response = await api.post('/events', data);
+        const response = await api.post('/events', data, { headers: adminAuth() });
         return response.data;
     },
 
     update: async (id: string, data: any): Promise<any> => {
-        const response = await api.put(`/events/${id}`, data);
+        const response = await api.put(`/events/${id}`, data, { headers: adminAuth() });
         return response.data;
     },
 
     delete: async (id: string): Promise<any> => {
-        const response = await api.delete(`/events/${id}`);
+        const response = await api.delete(`/events/${id}`, { headers: adminAuth() });
         return response.data;
     },
 };
@@ -224,20 +232,20 @@ export const meetingMinutesAPI = {
 
     create: async (formData: FormData): Promise<any> => {
         const response = await api.post('/meeting-minutes', formData, {
-            headers: { 'Content-Type': 'multipart/form-data' },
+            headers: { 'Content-Type': 'multipart/form-data', ...adminAuth() },
         });
         return response.data;
     },
 
     update: async (id: string, formData: FormData): Promise<any> => {
         const response = await api.put(`/meeting-minutes/${id}`, formData, {
-            headers: { 'Content-Type': 'multipart/form-data' },
+            headers: { 'Content-Type': 'multipart/form-data', ...adminAuth() },
         });
         return response.data;
     },
 
     delete: async (id: string): Promise<any> => {
-        const response = await api.delete(`/meeting-minutes/${id}`);
+        const response = await api.delete(`/meeting-minutes/${id}`, { headers: adminAuth() });
         return response.data;
     },
 
@@ -261,13 +269,14 @@ export const meetingMinutesAPI = {
 
     adminGetAll: async (page = 1, limit = 20, search = ''): Promise<any> => {
         const response = await api.get('/meeting-minutes/admin/all', {
+            headers: adminAuth(),
             params: { page, limit, search },
         });
         return response.data;
     },
 
     togglePublish: async (id: string): Promise<any> => {
-        const response = await api.patch(`/meeting-minutes/${id}/publish`);
+        const response = await api.patch(`/meeting-minutes/${id}/publish`, undefined, { headers: adminAuth() });
         return response.data;
     },
 };
@@ -276,23 +285,24 @@ export const meetingMinutesAPI = {
 export const usersAPI = {
     getAll: async (page = 1, limit = 50, search = '', isActive?: boolean): Promise<any> => {
         const response = await api.get('/users', {
+            headers: adminAuth(),
             params: { page, limit, search, isActive },
         });
         return response.data;
     },
 
     getStats: async (): Promise<any> => {
-        const response = await api.get('/users/stats');
+        const response = await api.get('/users/stats', { headers: adminAuth() });
         return response.data;
     },
 
     getOne: async (id: string): Promise<any> => {
-        const response = await api.get(`/users/${id}`);
+        const response = await api.get(`/users/${id}`, { headers: adminAuth() });
         return response.data;
     },
 
     toggleStatus: async (id: string): Promise<any> => {
-        const response = await api.patch(`/users/${id}/status`);
+        const response = await api.patch(`/users/${id}/status`, undefined, { headers: adminAuth() });
         return response.data;
     },
 };
@@ -301,18 +311,20 @@ export const usersAPI = {
 export const activityAPI = {
     getRecent: async (page = 1, limit = 20, action?: string, adminId?: string): Promise<any> => {
         const response = await api.get('/activity', {
+            headers: adminAuth(),
             params: { page, limit, action, adminId },
         });
         return response.data;
     },
 
     getStats: async (): Promise<any> => {
-        const response = await api.get('/activity/stats');
+        const response = await api.get('/activity/stats', { headers: adminAuth() });
         return response.data;
     },
 
     getByAdmin: async (adminId: string, limit = 20): Promise<any> => {
         const response = await api.get(`/activity/admin/${adminId}`, {
+            headers: adminAuth(),
             params: { limit },
         });
         return response.data;
@@ -322,17 +334,17 @@ export const activityAPI = {
 // Analytics API
 export const analyticsAPI = {
     getOverview: async (): Promise<any> => {
-        const response = await api.get('/analytics/overview');
+        const response = await api.get('/analytics/overview', { headers: adminAuth() });
         return response.data;
     },
 
     getEvents: async (): Promise<any> => {
-        const response = await api.get('/analytics/events');
+        const response = await api.get('/analytics/events', { headers: adminAuth() });
         return response.data;
     },
 
     getMembers: async (): Promise<any> => {
-        const response = await api.get('/analytics/members');
+        const response = await api.get('/analytics/members', { headers: adminAuth() });
         return response.data;
     },
 };
@@ -341,18 +353,20 @@ export const analyticsAPI = {
 export const reportsAPI = {
     getApplications: async (startDate?: string, endDate?: string, status?: string): Promise<any> => {
         const response = await api.get('/reports/applications', {
+            headers: adminAuth(),
             params: { startDate, endDate, status },
         });
         return response.data;
     },
 
     getMembers: async (): Promise<any> => {
-        const response = await api.get('/reports/members');
+        const response = await api.get('/reports/members', { headers: adminAuth() });
         return response.data;
     },
 
     getEvents: async (startDate?: string, endDate?: string): Promise<any> => {
         const response = await api.get('/reports/events', {
+            headers: adminAuth(),
             params: { startDate, endDate },
         });
         return response.data;
@@ -362,17 +376,17 @@ export const reportsAPI = {
 // Rota API
 export const rotaAPI = {
     list: async (): Promise<any> => {
-        const response = await api.get('/rota');
+        const response = await api.get('/rota', { headers: adminAuth() });
         return response.data;
     },
 
     getByDate: async (date: string): Promise<any> => {
-        const response = await api.get(`/rota/${date}`);
+        const response = await api.get(`/rota/${date}`, { headers: adminAuth() });
         return response.data;
     },
 
     getAvailableMembers: async (date: string): Promise<any> => {
-        const response = await api.get(`/rota/available/${date}`);
+        const response = await api.get(`/rota/available/${date}`, { headers: adminAuth() });
         return response.data;
     },
 
@@ -384,12 +398,12 @@ export const rotaAPI = {
         closingMessage?: string;
         published?: boolean;
     }): Promise<any> => {
-        const response = await api.put(`/rota/${date}`, data);
+        const response = await api.put(`/rota/${date}`, data, { headers: adminAuth() });
         return response.data;
     },
 
     generateText: async (date: string): Promise<any> => {
-        const response = await api.get(`/rota/${date}/text`);
+        const response = await api.get(`/rota/${date}/text`, { headers: adminAuth() });
         return response.data;
     },
 
@@ -399,7 +413,7 @@ export const rotaAPI = {
     },
 
     delete: async (date: string): Promise<any> => {
-        const response = await api.delete(`/rota/${date}`);
+        const response = await api.delete(`/rota/${date}`, { headers: adminAuth() });
         return response.data;
     },
 };
@@ -440,17 +454,17 @@ export const availabilityAPI = {
 // Admin Users API (super_admin only)
 export const adminUsersAPI = {
     list: async (): Promise<any> => {
-        const response = await api.get('/auth/admins');
+        const response = await api.get('/auth/admins', { headers: adminAuth() });
         return response.data;
     },
 
     create: async (username: string, email: string, password: string): Promise<any> => {
-        const response = await api.post('/auth/register', { username, email, password });
+        const response = await api.post('/auth/register', { username, email, password }, { headers: adminAuth() });
         return response.data;
     },
 
     remove: async (id: string): Promise<any> => {
-        const response = await api.delete(`/auth/admins/${id}`);
+        const response = await api.delete(`/auth/admins/${id}`, { headers: adminAuth() });
         return response.data;
     },
 };
