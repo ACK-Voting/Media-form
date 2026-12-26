@@ -5,11 +5,15 @@ import Link from 'next/link';
 import { useMinistriesStore } from '@/stores/cms/ministriesStore';
 import { useCMSPermissions } from '@/hooks/useCMSPermissions';
 import { gradientFor } from '@/lib/ministryTheme';
+import AddMinistryModal from '@/components/cms/AddMinistryModal';
 
 export default function CMSMinistriesListPage() {
   const ministries = useMinistriesStore((s) => s.ministries);
-  const { canMinistry } = useCMSPermissions();
+  const { canMinistry, isSuperAdmin, isChurchAdmin } = useCMSPermissions();
   const [search, setSearch] = useState('');
+  const [adding, setAdding] = useState(false);
+  // The server enforces the same rule: ministry admins may edit, not create.
+  const canAdd = isSuperAdmin || isChurchAdmin;
 
   const accessible = ministries.filter((m) => canMinistry(m.slug));
   // leader and description are blank on the ministries created from the
@@ -36,6 +40,7 @@ export default function CMSMinistriesListPage() {
           <p className="text-sm text-gray-500 mt-0.5">Select a ministry to update content, publish posts, manage photos & events</p>
         </div>
 
+        <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
         {/* Search Bar */}
         <div className="w-full sm:w-72 relative">
           <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400">
@@ -51,7 +56,16 @@ export default function CMSMinistriesListPage() {
             className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all"
           />
         </div>
+        {canAdd && (
+          <button type="button" onClick={() => setAdding(true)}
+            className="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded-xl whitespace-nowrap transition-colors cursor-pointer">
+            Add ministry
+          </button>
+        )}
+        </div>
       </div>
+
+      {adding && <AddMinistryModal onClose={() => setAdding(false)} />}
 
       {/* Grid of Ministries */}
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">

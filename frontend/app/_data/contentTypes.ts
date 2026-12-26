@@ -29,6 +29,8 @@ export type ChurchEvent = {
   ministrySlug?: string;
 };
 
+export const MINISTRY_CATEGORIES = ['Core', 'Fellowship', 'Worship', 'Service'] as const;
+
 export type Ministry = {
   id: string;
   slug: string;
@@ -43,7 +45,7 @@ export type Ministry = {
   contact: string;
   color: string;
   bgColor: string;
-  category: 'Core' | 'Fellowship' | 'Service' | 'Worship';
+  category: (typeof MINISTRY_CATEGORIES)[number];
   tags: string[];
   /** Show this ministry in the four-card grid on the home page. */
   featured?: boolean;

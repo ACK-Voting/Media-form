@@ -36,16 +36,20 @@ body {
   }
 }
 
-/* Ensure input text is always clearly visible */
-input,
-textarea,
-select {
-  color: #111827;
-}
+/* Default text colours for form fields. These must stay in the base layer:
+   unlayered rules beat every Tailwind utility, so outside it a field on a dark
+   background with `text-white` still got near-black text and could not be read. */
+@layer base {
+  input,
+  textarea,
+  select {
+    color: #111827;
+  }
 
-input::placeholder,
-textarea::placeholder {
-  color: #9ca3af;
+  input::placeholder,
+  textarea::placeholder {
+    color: #6b7280;
+  }
 }
 
 /* Toast animations */

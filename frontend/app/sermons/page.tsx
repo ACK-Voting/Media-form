@@ -51,7 +51,7 @@ export default function SermonsPage() {
                 placeholder="Search services by title…"
                 value={search}
                 onChange={e => setSearch(e.target.value)}
-                className="w-full bg-white/10 border border-white/20 text-white placeholder-blue-300 rounded-xl pl-12 pr-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent"
+                className="w-full bg-white/10 border border-white/20 text-white placeholder-blue-200 rounded-xl pl-12 pr-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent"
               />
             </div>
           </div>

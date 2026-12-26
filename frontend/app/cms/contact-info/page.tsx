@@ -209,12 +209,12 @@ export default function ContactInfoPage() {
             <div className="grid sm:grid-cols-2 gap-4 mb-4">
               <div>
                 <label className="block text-sm text-blue-200 mb-1">Phone</label>
-                <input className="w-full bg-blue-800 border border-blue-700 rounded-lg px-3 py-2 text-sm text-white placeholder-blue-400 focus:outline-none focus:border-blue-400"
+                <input className="w-full bg-blue-800 border border-blue-700 rounded-lg px-3 py-2 text-sm text-white placeholder-blue-200 focus:outline-none focus:border-blue-400"
                   value={bkPhone} onChange={e => setBkPhone(e.target.value)} placeholder="+254 722 000 006" />
               </div>
               <div>
                 <label className="block text-sm text-blue-200 mb-1">Email</label>
-                <input type="email" className="w-full bg-blue-800 border border-blue-700 rounded-lg px-3 py-2 text-sm text-white placeholder-blue-400 focus:outline-none focus:border-blue-400"
+                <input type="email" className="w-full bg-blue-800 border border-blue-700 rounded-lg px-3 py-2 text-sm text-white placeholder-blue-200 focus:outline-none focus:border-blue-400"
                   value={bkEmail} onChange={e => setBkEmail(e.target.value)} placeholder="events@ackmmc.com" />
               </div>
             </div>

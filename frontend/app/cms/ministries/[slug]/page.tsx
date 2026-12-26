@@ -10,7 +10,7 @@ import { useMinistryPostsStore } from '@/stores/cms/ministryPostsStore';
 import { useGalleryStore } from '@/stores/cms/galleryStore';
 import { useEventsStore } from '@/stores/cms/eventsStore';
 import { useCMSPermissions } from '@/hooks/useCMSPermissions';
-import { MinistryPost, GalleryItem, ChurchEvent, MinistryOfficial } from '@/app/_data/contentTypes';
+import { MINISTRY_CATEGORIES, MinistryPost, GalleryItem, ChurchEvent, MinistryOfficial } from '@/app/_data/contentTypes';
 import { Select } from '@/components/ui/Select';
 import { MINISTRY_THEMES, gradientFor } from '@/lib/ministryTheme';
 import ImageUploadField from '@/components/cms/ImageUploadField';
@@ -53,7 +53,7 @@ function Modal({ title, onClose, children }: { title: string; onClose: () => voi
 export default function MinistryHubPage() {
   const { slug } = useParams<{ slug: string }>();
   const router = useRouter();
-  const { canMinistry } = useCMSPermissions();
+  const { canMinistry, isMinistryOnly } = useCMSPermissions();
 
   const ministry = useMinistriesStore((s) => s.ministries.find((m) => m.slug === slug));
   const updateMinistry = useMinistriesStore((s) => s.update);
@@ -313,6 +313,31 @@ export default function MinistryHubPage() {
                 {infoSaved ? '✓ Saved Successfully' : 'Save Changes'}
               </button>
             </div>
+
+            {!isMinistryOnly && (
+              <div className="bg-white rounded-3xl border border-gray-100 shadow-xs p-6 grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="ministry-name" className="block text-xs font-bold text-gray-700 mb-1">Ministry Name</label>
+                  <input
+                    id="ministry-name"
+                    className={inputCls}
+                    value={(info as Record<string, string>).name ?? ''}
+                    onChange={(e) => setInfoForm((f) => ({ ...(f ?? ministry as unknown as Record<string, string>), name: e.target.value }))}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="ministry-category" className="block text-xs font-bold text-gray-700 mb-1">Category</label>
+                  <Select
+                    id="ministry-category"
+                    className={inputCls}
+                    value={(info as Record<string, string>).category ?? ''}
+                    onChange={(e) => setInfoForm((f) => ({ ...(f ?? ministry as unknown as Record<string, string>), category: e.target.value }))}
+                  >
+                    {MINISTRY_CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
+                  </Select>
+                </div>
+              </div>
+            )}
 
             <div className="grid md:grid-cols-2 gap-6">
               {/* Leader & Contact Details */}

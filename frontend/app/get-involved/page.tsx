@@ -4,18 +4,15 @@ import { useState } from 'react';
 import Navbar from '../_components/Navbar';
 import Footer from '../_components/Footer';
 import { useGetInvolvedStore } from '@/stores/cms/getInvolvedStore';
+import { useMinistriesStore } from '@/stores/cms/ministriesStore';
 import { Select } from '@/components/ui/Select';
 import { apiUrl } from '@/lib/apiBase';
 import { uploadApplicationCV } from '@/lib/uploadToCloudinary';
 
-const ministryOptions = [
-  "Children's Ministry", "Youth Ministry (KAYO)", "Anglican Women's Fellowship (AWF)",
-  "Mother's Union", "Anglican Men's Fellowship (AMF)", "KAMA",
-  "Choir & Music", "Prayer Ministry", "Missions & Outreach",
-  "Ushers & Hospitality", "Media Team", "Counseling",
-];
-
 export default function GetInvolvedPage() {
+  // From the CMS, so a ministry added there can be chosen here straight away.
+  const ministries = useMinistriesStore((s) => s.ministries);
+  const ministryOptions = ministries.map((m) => m.name);
   const { opportunities, addSubmission, addApplication } = useGetInvolvedStore();
   const [applyModal, setApplyModal] = useState<{ id: string; role: string; dept: string } | null>(null);
   const [applyForm, setApplyForm] = useState({ firstName: '', lastName: '', email: '', phone: '', coverLetter: '' });

@@ -156,7 +156,7 @@ export function listOps<T extends WithId>(section: string, deps: ListDeps<T>) {
   }
 
   return {
-    async add(item: Omit<T, 'id'> & { id?: string }, extra?: { ministrySlug?: string }) {
+    async add(item: Omit<T, 'id'> & { id?: string }, extra?: { ministrySlug?: string; order?: number }) {
       const tempId = item.id || (globalThis.crypto?.randomUUID?.() ?? `tmp-${Date.now()}`);
       const optimistic = { ...item, id: tempId } as T;
       const { data, top } = split(item as Record<string, unknown>);
