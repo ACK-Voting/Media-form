@@ -1,5 +1,12 @@
 # Taking real money
 
+> **Online giving is switched off.** The giving page shows the paybill (220086,
+> account `Offering` or `Tithe`) instead of STK push and card. Once the steps
+> below are done, set both of these to turn it on, then rebuild the website:
+>
+> - backend: `ONLINE_GIVING_ENABLED=true`
+> - frontend: `NEXT_PUBLIC_ONLINE_GIVING_ENABLED=true`
+
 The giving page is wired end to end, but it is pointed at **test sandboxes**.
 Until the values below are replaced, nothing reaches the Cathedral.
 

@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 
 const Donation = require('../models/Donation');
+const requireOnlineGiving = require('../middleware/onlineGiving');
 const { newReference, markCompleted, markFailed } = require('../utils/donations');
 
 /**
@@ -85,7 +86,7 @@ async function getOrRegisterIpnId(token) {
 }
 
 // POST /api/pesapal/create-order
-router.post('/create-order', async (req, res) => {
+router.post('/create-order', requireOnlineGiving, async (req, res) => {
   const { amount, category, firstName, lastName, email, phone, recurring } = req.body;
 
   if (!process.env.PESAPAL_CONSUMER_KEY || !process.env.PESAPAL_CONSUMER_SECRET) {

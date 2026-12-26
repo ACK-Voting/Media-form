@@ -6,6 +6,11 @@ import Navbar from '../_components/Navbar';
 import Footer from '../_components/Footer';
 import { useGivingStore } from '@/stores/cms/givingStore';
 import EnquiryModal from '../_components/EnquiryModal';
+import PaybillGiving from './PaybillGiving';
+
+// STK push and card checkout stay hidden until the live M-Pesa and Pesapal
+// accounts are ready. To switch them on, see backend/PAYMENTS.md.
+const ONLINE_GIVING_ENABLED = process.env.NEXT_PUBLIC_ONLINE_GIVING_ENABLED === 'true';
 
 const amounts = [500, 1000, 2000, 5000, 10000];
 
@@ -257,6 +262,10 @@ function GivePage() {
             <div className="lg:col-span-3">
               <div className="bg-white rounded-2xl shadow-md border border-gray-100 p-8">
                 <h2 className="text-2xl font-bold text-gray-900 mb-6">Make a Gift</h2>
+
+                {!ONLINE_GIVING_ENABLED ? (
+                  <PaybillGiving paybill={givingInfo.mpesa.paybill} />
+                ) : (<>
 
                 {/* Giving Category */}
                 <div className="mb-6">
@@ -743,6 +752,7 @@ function GivePage() {
                     )}
                   </div>
                 )}
+                </>)}
               </div>
             </div>
 

@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 
 const Donation = require('../models/Donation');
+const requireOnlineGiving = require('../middleware/onlineGiving');
 const { newReference, markCompleted, markFailed } = require('../utils/donations');
 
 /**
@@ -73,7 +74,7 @@ async function getAccessToken() {
 }
 
 // POST /api/mpesa/stk-push
-router.post('/stk-push', async (req, res) => {
+router.post('/stk-push', requireOnlineGiving, async (req, res) => {
   const { phone, amount, accountRef, description, category, categoryLabel, donorName, donorEmail } = req.body;
   const shortcode = process.env.MPESA_SHORTCODE;
   const passkey = process.env.MPESA_PASSKEY;
