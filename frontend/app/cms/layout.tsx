@@ -44,12 +44,17 @@ const SECTION_TITLES: Record<string, { title: string; subtitle: string }> = {
   '/cms/get-involved': { title: 'Get Involved Submissions', subtitle: 'Manage volunteer and membership applications' },
   '/cms/contact-info': { title: 'Church Contact Info', subtitle: 'Update cathedral address, phone, email, and hours' },
   '/cms/history': { title: 'Cathedral History', subtitle: 'Manage historical timeline and heritage content' },
+  '/cms/ministries': { title: 'Ministries', subtitle: 'Add, edit and remove ministries' },
   '/cms/ministries-page': { title: 'Ministries Page Copy', subtitle: 'Wording around the ministry list on the public page' },
   '/cms/users': { title: 'CMS User Management', subtitle: 'Configure admin access and role permissions' },
   '/cms/finance': { title: 'Financial Ledger', subtitle: 'Record cathedral income and expenditure' },
   '/cms/programme': { title: 'Sunday Programme', subtitle: 'Prepare and print the service leaflet and notices' },
   '/cms/programme/standing': { title: 'Standing Content', subtitle: 'The parts of the leaflet that rarely change' },
 };
+
+// Highlighted only on the page itself: each of these is also the start of other
+// sidebar links' addresses, which would otherwise light up two items at once.
+const EXACT_MATCH = new Set(['/cms', '/cms/ministries']);
 
 function CMSSidebar({ mobileOpen, setMobileOpen }: { mobileOpen: boolean; setMobileOpen: (open: boolean) => void }) {
   const pathname = usePathname();
@@ -63,7 +68,7 @@ function CMSSidebar({ mobileOpen, setMobileOpen }: { mobileOpen: boolean; setMob
   const isLogin = pathname === '/cms/login';
   if (isLogin) return null;
 
-  const isActive = (href: string) => pathname === href || (href !== '/cms' && pathname.startsWith(href));
+  const isActive = (href: string) => pathname === href || (!EXACT_MATCH.has(href) && pathname.startsWith(href));
 
   const navItem = (href: string, icon: string, label: string, badge?: string) => (
     <Link key={href} href={href} onClick={() => setMobileOpen(false)}>
@@ -158,6 +163,7 @@ function CMSSidebar({ mobileOpen, setMobileOpen }: { mobileOpen: boolean; setMob
           <div className="pt-4 pb-1.5 px-3">
             <p className="text-[10px] font-extrabold text-slate-500 uppercase tracking-widest">Ministries</p>
           </div>
+          {navItem('/cms/ministries', 'M12 4v16m8-8H4', isMinistryOnly ? 'My Ministries' : 'Add / Manage Ministries')}
           {/* The page's own wording, as opposed to any one ministry. Hidden
               from ministry admins, who only manage their own group. */}
           {can('ministriesPage') && navItem('/cms/ministries-page', 'M4 6h16M4 12h16M4 18h7', 'Page Copy')}

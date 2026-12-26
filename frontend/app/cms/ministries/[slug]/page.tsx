@@ -14,6 +14,7 @@ import { MINISTRY_CATEGORIES, MinistryPost, GalleryItem, ChurchEvent, MinistryOf
 import { Select } from '@/components/ui/Select';
 import { MINISTRY_THEMES, gradientFor } from '@/lib/ministryTheme';
 import ImageUploadField from '@/components/cms/ImageUploadField';
+import DeleteMinistry from '@/components/cms/DeleteMinistry';
 
 type Tab = 'info' | 'posts' | 'gallery' | 'events';
 
@@ -57,6 +58,8 @@ export default function MinistryHubPage() {
 
   const ministry = useMinistriesStore((s) => s.ministries.find((m) => m.slug === slug));
   const updateMinistry = useMinistriesStore((s) => s.update);
+  const removeMinistry = useMinistriesStore((s) => s.remove);
+  const [deleted, setDeleted] = useState(false);
 
   const { posts, add: addPost, update: updatePost, remove: removePost, togglePublish } = useMinistryPostsStore();
   const { items: gallery, add: addGallery, remove: removeGallery } = useGalleryStore();
@@ -121,6 +124,20 @@ export default function MinistryHubPage() {
       setGalleryUploading(false);
       e.target.value = '';
     }
+  }
+
+  async function handleDeleteMinistry() {
+    setDeleted(true);
+    const failed = await removeMinistry(slug);
+    if (failed) { setDeleted(false); return failed; }
+    router.push('/cms/ministries');
+    return null;
+  }
+
+  // Between the delete finishing and the list opening there is no ministry to
+  // show, and "Access Restricted" would be the wrong thing to say about that.
+  if (!ministry && deleted) {
+    return <p role="status" className="p-12 text-center text-sm text-gray-600">Ministry deleted. Returning to the list…</p>;
   }
 
   if (!ministry || !canMinistry(slug)) {
@@ -653,6 +670,16 @@ export default function MinistryHubPage() {
                 />
               </div>
             </div>
+
+            {!isMinistryOnly && (
+              <DeleteMinistry
+                name={ministry.name}
+                posts={ministryPosts.length}
+                photos={ministryGallery.length}
+                events={ministryEvents.length}
+                onDelete={handleDeleteMinistry}
+              />
+            )}
           </div>
         )}
 

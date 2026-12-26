@@ -193,6 +193,12 @@ router.delete('/:section/:itemId?', sectionParam, requireCMSUser, (req, res, nex
     return res.status(400).json({ success: false, message: 'No item id supplied.' });
   }
 
+  // checkItemScope lets a ministry_admin through for a ministry they administer,
+  // which is right for editing it but not for deleting it.
+  if (section === 'ministries' && req.cmsUser.role === 'ministry_admin') {
+    return res.status(403).json({ success: false, message: 'Only church admins can delete a ministry' });
+  }
+
   try {
     const docs = await ContentItem.find({ section, itemId: { $in: ids } });
     for (const doc of docs) {
@@ -200,6 +206,11 @@ router.delete('/:section/:itemId?', sectionParam, requireCMSUser, (req, res, nex
       if (!scope.ok) return res.status(403).json({ success: false, message: scope.message });
     }
     const result = await ContentItem.deleteMany({ section, itemId: { $in: ids } });
+    // Leaders' personal phone numbers live in their own private section, where
+    // nobody could find or remove them once the ministry itself was gone.
+    if (section === 'ministries') {
+      await ContentItem.deleteMany({ section: 'ministryContacts', itemId: { $in: ids } });
+    }
     // Labels are read before deletion — afterwards there is nothing to name.
     for (const doc of docs) {
       logActivity({

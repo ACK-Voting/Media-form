@@ -118,6 +118,15 @@ export async function replyToInbox<T>(kind: InboxKind, id: string, body: string)
 
 /* ------------------------------------------------------------------ lists -- */
 
+/**
+ * Deletes one item and waits for the server, unlike the optimistic `remove`
+ * below. For deletions where the page being looked at is the thing going away,
+ * so it must not vanish until the server has agreed.
+ */
+export async function deleteContentItem(section: string, id: string) {
+  await request(`/content/${section}/${encodeURIComponent(id)}`, { method: 'DELETE' });
+}
+
 interface ListDeps<T> {
   get: () => T[];
   setList: (items: T[]) => void;
