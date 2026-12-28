@@ -24,6 +24,8 @@ export type PrayerMeeting = {
   name: string;
   time: string;
   location: string;
+  /** Where to join online. Blank until there is one; the site then shows no button. */
+  link?: string;
 };
 
 export type PrayerPage = {

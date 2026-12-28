@@ -7,6 +7,7 @@ import { Select } from '@/components/ui/Select';
 import { usePrayerStore } from '@/stores/cms/prayerStore';
 import { usePrayerPageStore } from '@/stores/cms/prayerPageStore';
 import EnquiryModal from '@/app/_components/EnquiryModal';
+import { joinLink } from '@/lib/joinLink';
 
 const todayIndex = new Date().getDay(); // 0=Sunday, 1=Monday, etc.
 
@@ -233,6 +234,13 @@ export default function PrayerPage() {
                       <p className="text-blue-300 text-xs mt-0.5">{meeting.time}</p>
                       {(meeting.location ?? '').trim().length > 1 && (
                         <p className="text-blue-200 text-xs">{meeting.location}</p>
+                      )}
+                      {joinLink(meeting.link) && (
+                        <a href={joinLink(meeting.link)!} target="_blank" rel="noopener noreferrer"
+                          aria-label={`Join ${meeting.name} online`}
+                          className="inline-block mt-2.5 bg-white text-blue-900 text-xs font-bold px-3.5 py-2 rounded-lg hover:bg-blue-50 transition-colors">
+                          Join online
+                        </a>
                       )}
                     </div>
                   ))}

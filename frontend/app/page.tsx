@@ -13,6 +13,7 @@ import { useHistoryStore } from '@/stores/cms/historyStore';
 import { usePrayerPageStore } from '@/stores/cms/prayerPageStore';
 import { getNextService, isServiceLiveAt, useNowTick } from '@/lib/serviceLive';
 import { gradientFor, softGradientFor } from '@/lib/ministryTheme';
+import { joinLink } from '@/lib/joinLink';
 
 // Service cards are themed by a colour *key* stored in the CMS, not by raw
 // class names. Tailwind only keeps classes it can find in source, so a class
@@ -495,6 +496,13 @@ export default function ACKCathedralMockup() {
                                             <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
                                             {session.location}
                                         </div>
+                                    )}
+                                    {joinLink(session.link) && (
+                                        <a href={joinLink(session.link)!} target="_blank" rel="noopener noreferrer"
+                                            aria-label={`Join ${session.name} online`}
+                                            className="inline-block mt-3 bg-white text-blue-900 text-xs font-bold px-3.5 py-2 rounded-lg hover:bg-blue-50 transition-colors">
+                                            Join online
+                                        </a>
                                     )}
                                 </div>
                             ))}
