@@ -9,7 +9,7 @@ const inputCls =
 const labelCls = 'block text-xs font-semibold text-gray-600 mb-1';
 
 /**
- * A pasted Zoom invitation carries meeting IDs and passcodes around the address.
+ * A pasted Google Meet invitation carries phone numbers and PINs around the address.
  * Page content is public, so keep the address and drop the rest before saving.
  */
 function onlyTheLink(pasted: string): string {
@@ -131,7 +131,7 @@ export default function PrayerPageCMS() {
                   <label className="block">
                     <span className={labelCls}>Link to join online (optional)</span>
                     <input className={inputCls} type="text" inputMode="url" value={m.link ?? ''}
-                      placeholder="Paste the Zoom, Google Meet or YouTube link here"
+                      placeholder="Paste the Google Meet link here"
                       onChange={(e) => updateMeeting(m.id, { link: onlyTheLink(e.target.value) })} />
                   </label>
                   <LinkStatus value={m.link} />
