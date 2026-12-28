@@ -39,7 +39,7 @@ export type ServiceBlock = {
   leader: string;
   celebrant: string;
   lines: ServiceLine[];
-  /** Theme printed in italics beneath the order. */
+  /** Only when this service differs; otherwise the Sunday's own theme prints. */
   theme: string;
   collection: CollectionRow[];
 };
@@ -153,9 +153,22 @@ export type CellZone = {
   phone: string;
 };
 
+/**
+ * An officer printed at the foot of the masthead who is not on the public
+ * Leadership page (music director, verger, choir director). Kept here, in a
+ * private section, so their numbers are not published on the website.
+ */
+export type Officer = {
+  id: string;
+  role: string;
+  name: string;
+  phone: string;
+};
+
 export type ProgrammeStanding = {
   schedule: ScheduleDay[];
   zones: CellZone[];
+  officers: Officer[];
   visionTitle: string;
   vision: string;
   visionRef: string;

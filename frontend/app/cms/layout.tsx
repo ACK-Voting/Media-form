@@ -233,7 +233,9 @@ function CMSTopHeader({ mobileOpen, setMobileOpen }: { mobileOpen: boolean; setM
   if (isLogin) return null;
 
   // Find info for current section
-  const section = SECTION_TITLES[pathname] ?? {
+  const section = SECTION_TITLES[pathname]
+    // A programme's address ends in an id, which means nothing to a reader.
+    ?? (pathname.startsWith('/cms/programme/') ? SECTION_TITLES['/cms/programme'] : undefined) ?? {
     title: pathname.split('/').filter(Boolean).pop()?.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) || 'CMS Control Panel',
     subtitle: 'ACK Mombasa Memorial Cathedral Website CMS'
   };

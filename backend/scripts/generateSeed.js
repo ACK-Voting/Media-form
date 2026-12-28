@@ -81,7 +81,7 @@ function singleton(data) {
 const VERIFIED_SERVICE_TIMES = [
   { id: 'st1', name: 'English Service', time: '7:00 AM',  lang: 'English',           description: 'Traditional Anglican liturgy in English', duration: '1 hour',      liveStreamed: true,  color: 'blue' },
   { id: 'st2', name: 'Swahili Service', time: '9:00 AM',  lang: 'Kiswahili',         description: 'Ibada ya Kiswahili',                      duration: '1 hr 30 min', liveStreamed: true,  color: 'green' },
-  { id: 'st3', name: 'Main Service',    time: '11:00 AM', lang: 'English + Swahili', description: 'Our main bilingual family service',        duration: '2 hours',     liveStreamed: true,  color: 'purple' },
+  { id: 'st3', name: 'Main Service',    time: '11:00 AM', lang: 'English',           description: 'Our main family service',                  duration: '2 hours',     liveStreamed: true,  color: 'purple' },
   { id: 'st4', name: 'Evensong',        time: '6:00 PM',  lang: 'English',           description: 'Choral Evening Prayer',                   duration: '1 hour',      liveStreamed: false, color: 'amber' },
 ];
 

@@ -64,9 +64,8 @@ const seed: PrayerPage = {
     { id: 'pf6', day: 'Saturday',  theme: 'Our Youth & Children',  scripture: 'Proverbs 22:6',     verse: '"Train up a child in the way he should go; even when he is old he will not depart from it."' },
   ],
   meetings: [
-    { id: 'pm1', name: 'Early Morning Prayer',      time: 'Weekdays — 5:30 AM',   location: 'Cathedral Chapel' },
-    { id: 'pm2', name: 'Wednesday Night Prayer',    time: 'Wednesdays — 6:00 PM', location: 'Main Sanctuary' },
-    { id: 'pm3', name: 'Sunday Intercessory Team',  time: 'Before each service',  location: 'Prayer Room' },
+    { id: 'pm1', name: 'Morning Bible Study', time: 'Weekdays — 5:00 AM', location: 'Online' },
+    { id: 'pm2', name: 'Daily Office',        time: 'Weekdays — 7:00 AM', location: '' },
   ],
 };
 

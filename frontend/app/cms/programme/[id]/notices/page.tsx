@@ -42,7 +42,7 @@ export default function NoticesPrintPage() {
     <>
       <PrintStyles size="A4 portrait" margin="18mm 16mm" />
 
-      <div className="no-print sticky top-0 z-10 bg-white border-b border-gray-200 px-6 py-3 flex items-center gap-3">
+      <div className="no-print sticky top-16 z-10 bg-white border-b border-gray-200 px-6 py-3 flex items-center gap-3">
         <button onClick={() => router.push(`/cms/programme/${id}`)}
           className="px-4 py-2 rounded-xl text-sm font-bold bg-gray-100 text-gray-700 hover:bg-gray-200 cursor-pointer">
           ← Back to editing
@@ -55,7 +55,7 @@ export default function NoticesPrintPage() {
       </div>
 
       <div className="print-root">
-        <section className="sheet-page notices-sheet mx-auto bg-white text-black"
+        <div className="sheet-page notices-sheet mx-auto bg-white text-black"
           style={{ width: '178mm', fontSize: '11pt', lineHeight: 1.45 }}>
           <div className="text-center">
             <p className="font-bold">ACK MOMBASA MEMORIAL CATHEDRAL</p>
@@ -86,7 +86,7 @@ export default function NoticesPrintPage() {
           <div style={{ height: '22mm' }} />
           <p className="font-bold">{p.signatoryName}</p>
           <p className="font-bold underline">{p.signatoryRole}</p>
-        </section>
+        </div>
       </div>
     </>
   );

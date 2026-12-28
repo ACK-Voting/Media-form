@@ -62,10 +62,10 @@ export default function PrayerPage() {
               </svg>
             </div>
             <div>
-              <p className="text-xs font-bold text-amber-600 uppercase tracking-widest mb-1">Today&apos;s Prayer Focus — {todayFocus.day}</p>
+              <p className="text-xs font-bold text-amber-700 uppercase tracking-widest mb-1">Today&apos;s Prayer Focus — {todayFocus.day}</p>
               <h2 className="text-xl font-bold text-gray-900 mb-1">Praying for: {todayFocus.theme}</h2>
               <p className="text-sm text-amber-800 italic mb-1">{todayFocus.verse}</p>
-              <p className="text-xs text-amber-600 font-semibold">— {todayFocus.scripture}</p>
+              <p className="text-xs text-amber-700 font-semibold">— {todayFocus.scripture}</p>
             </div>
           </div>
         </div>
@@ -116,24 +116,24 @@ export default function PrayerPage() {
                 }} className="space-y-5 bg-white rounded-2xl border border-gray-100 shadow-sm p-8">
                   <div className="grid sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">
-                        Your Name <span className="text-gray-400 font-normal">(or Anonymous)</span>
+                      <label htmlFor="prayer-your-name" className="block text-sm font-medium text-gray-700 mb-1">
+                        Your Name <span className="text-gray-600 font-normal">(or Anonymous)</span>
                       </label>
-                      <input type="text" placeholder="Your name or &quot;Anonymous&quot;"
+                      <input id="prayer-your-name" type="text" placeholder="Your name or &quot;Anonymous&quot;"
                         value={formData.name} onChange={e => setFormData(s => ({ ...s, name: e.target.value }))}
                         className="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all" />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">Email Address <span className="text-gray-400 font-normal">(optional)</span></label>
-                      <input type="email" placeholder="your@email.com"
+                      <label htmlFor="prayer-email-address" className="block text-sm font-medium text-gray-700 mb-1">Email Address <span className="text-gray-600 font-normal">(optional)</span></label>
+                      <input id="prayer-email-address" type="email" placeholder="your@email.com"
                         value={formData.email} onChange={e => setFormData(s => ({ ...s, email: e.target.value }))}
                         className="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all" />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Prayer Category</label>
-                    <Select value={formData.category} onChange={e => setFormData(s => ({ ...s, category: e.target.value }))}
+                    <label htmlFor="prayer-prayer-category" className="block text-sm font-medium text-gray-700 mb-1">Prayer Category</label>
+                    <Select id="prayer-prayer-category" value={formData.category} onChange={e => setFormData(s => ({ ...s, category: e.target.value }))}
                       className="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white transition-all">
                       {['General', 'Healing', 'Provision', 'Relationships', 'Employment', 'Wisdom', 'Salvation', 'Protection', 'Thanksgiving', 'Other'].map(c => (
                         <option key={c} value={c}>{c}</option>
@@ -142,8 +142,8 @@ export default function PrayerPage() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Your Prayer Request *</label>
-                    <textarea required rows={6}
+                    <label htmlFor="prayer-your-prayer-request" className="block text-sm font-medium text-gray-700 mb-1">Your Prayer Request *</label>
+                    <textarea id="prayer-your-prayer-request" required rows={6}
                       placeholder="Share your prayer need here. Be as specific as you feel comfortable being. Our team handles all requests with complete confidentiality."
                       value={formData.request} onChange={e => setFormData(s => ({ ...s, request: e.target.value }))}
                       className="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all resize-none" />
@@ -172,7 +172,7 @@ export default function PrayerPage() {
                       </div>
                       <div>
                         <p className="text-sm font-medium text-gray-900">I&apos;d like a follow-up from the pastoral team</p>
-                        <p className="text-xs text-gray-500">Requires an email address above.</p>
+                        <p className="text-xs text-gray-600">Requires an email address above.</p>
                       </div>
                     </label>
                   </div>
@@ -210,14 +210,14 @@ export default function PrayerPage() {
                   {prayerFocus.map((focus, i) => (
                     <div key={focus.day}
                       className={`flex items-center gap-3 p-3 rounded-xl text-sm transition-colors ${i === todayIndex ? 'bg-amber-50 border border-amber-200' : 'hover:bg-gray-50'}`}>
-                      <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-xs font-bold ${i === todayIndex ? 'bg-amber-500 text-white' : 'bg-gray-100 text-gray-500'}`}>
+                      <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-xs font-bold ${i === todayIndex ? 'bg-amber-700 text-white' : 'bg-gray-100 text-gray-600'}`}>
                         {focus.day.slice(0, 2)}
                       </div>
                       <div>
                         <p className={`font-semibold ${i === todayIndex ? 'text-amber-800' : 'text-gray-700'}`}>{focus.theme}</p>
-                        <p className="text-xs text-gray-400">{focus.scripture}</p>
+                        <p className="text-xs text-gray-600">{focus.scripture}</p>
                       </div>
-                      {i === todayIndex && <span className="ml-auto text-xs font-bold text-amber-600">Today</span>}
+                      {i === todayIndex && <span className="ml-auto text-xs font-bold text-amber-700">Today</span>}
                     </div>
                   ))}
                 </div>
@@ -231,7 +231,9 @@ export default function PrayerPage() {
                     <div key={meeting.id} className="border-b border-white/10 pb-4 last:border-0">
                       <p className="font-semibold text-white text-sm">{meeting.name}</p>
                       <p className="text-blue-300 text-xs mt-0.5">{meeting.time}</p>
-                      <p className="text-blue-400 text-xs">{meeting.location}</p>
+                      {(meeting.location ?? '').trim().length > 1 && (
+                        <p className="text-blue-200 text-xs">{meeting.location}</p>
+                      )}
                     </div>
                   ))}
                 </div>

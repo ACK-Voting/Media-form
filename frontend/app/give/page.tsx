@@ -275,7 +275,7 @@ function GivePage() {
                       <button key={cat.id} onClick={() => setCategory(cat.id)}
                         className={`text-left p-3 rounded-xl border-2 transition-all text-sm ${category === cat.id ? 'border-amber-500 bg-amber-50' : 'border-gray-200 hover:border-gray-300'}`}>
                         <p className="font-semibold text-gray-900">{cat.label}</p>
-                        <p className="text-xs text-gray-500 mt-0.5 line-clamp-1">{cat.description}</p>
+                        <p className="text-xs text-gray-600 mt-0.5 line-clamp-1">{cat.description}</p>
                       </button>
                     ))}
                   </div>
@@ -283,7 +283,7 @@ function GivePage() {
 
                 {/* Amount */}
                 <div className="mb-6">
-                  <label className="block text-sm font-semibold text-gray-700 mb-3">Amount (KES)</label>
+                  <label htmlFor="give-amount-kes" className="block text-sm font-semibold text-gray-700 mb-3">Amount (KES)</label>
                   <div className="flex flex-wrap gap-2 mb-3">
                     {amounts.map(a => (
                       <button key={a} onClick={() => { setAmount(a); setCustomAmount(''); }}
@@ -293,8 +293,8 @@ function GivePage() {
                     ))}
                   </div>
                   <div className="relative">
-                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 font-medium">KES</span>
-                    <input
+                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-600 font-medium">KES</span>
+                    <input id="give-amount-kes"
                       type="number"
                       placeholder="Enter custom amount"
                       value={customAmount}
@@ -319,7 +319,7 @@ function GivePage() {
                     </div>
                     <div className="text-left">
                       <p className="text-sm font-semibold text-gray-900">Make this a recurring gift</p>
-                      <p className="text-xs text-gray-500">Monthly automatic deduction — requires a card</p>
+                      <p className="text-xs text-gray-600">Monthly automatic deduction — requires a card</p>
                     </div>
                     {recurring && (
                       <span className="ml-auto text-xs bg-blue-100 text-blue-700 font-semibold px-2 py-1 rounded-full flex-shrink-0">Card only</span>
@@ -375,10 +375,10 @@ function GivePage() {
                         </div>
 
                         <div>
-                          <label className="block text-sm font-semibold text-green-900 mb-1.5">Safaricom Phone Number</label>
+                          <label htmlFor="give-safaricom-phone-number" className="block text-sm font-semibold text-green-900 mb-1.5">Safaricom Phone Number</label>
                           <div className="relative">
                             <span className="absolute left-3 top-1/2 -translate-y-1/2 text-green-700 font-semibold text-sm">🇰🇪</span>
-                            <input
+                            <input id="give-safaricom-phone-number"
                               type="tel"
                               placeholder="07XX XXX XXX"
                               value={phone}
@@ -394,10 +394,10 @@ function GivePage() {
                             phone number there was nowhere to send it to. */}
                         <div className="grid sm:grid-cols-2 gap-3">
                           <div>
-                            <label className="block text-xs font-semibold text-gray-600 mb-1">
-                              Your Name <span className="font-normal text-gray-400">(optional)</span>
+                            <label htmlFor="give-your-name" className="block text-xs font-semibold text-gray-600 mb-1">
+                              Your Name <span className="font-normal text-gray-600">(optional)</span>
                             </label>
-                            <input
+                            <input id="give-your-name"
                               type="text"
                               value={mpesaName}
                               onChange={(e) => setMpesaName(e.target.value)}
@@ -406,10 +406,10 @@ function GivePage() {
                             />
                           </div>
                           <div>
-                            <label className="block text-xs font-semibold text-gray-600 mb-1">
-                              Email <span className="font-normal text-gray-400">(optional)</span>
+                            <label htmlFor="give-email" className="block text-xs font-semibold text-gray-600 mb-1">
+                              Email <span className="font-normal text-gray-600">(optional)</span>
                             </label>
-                            <input
+                            <input id="give-email"
                               type="email"
                               value={mpesaEmail}
                               onChange={(e) => setMpesaEmail(e.target.value)}
@@ -417,7 +417,7 @@ function GivePage() {
                               className="w-full border-2 border-green-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-green-500 bg-white transition-colors"
                             />
                           </div>
-                          <p className="sm:col-span-2 text-[11px] text-gray-500 -mt-1">
+                          <p className="sm:col-span-2 text-[11px] text-gray-600 -mt-1">
                             We use these only to send your receipt. Leave them blank to give anonymously.
                           </p>
                         </div>
@@ -540,14 +540,14 @@ function GivePage() {
                             { label: 'Status', value: 'Confirmed' },
                           ].map(row => (
                             <div key={row.label} className="flex justify-between border-b border-gray-100 pb-2 last:border-0">
-                              <span className="text-gray-500">{row.label}</span>
+                              <span className="text-gray-600">{row.label}</span>
                               <span className={`font-semibold ${row.label === 'Status' ? 'text-green-600' : 'text-gray-900'}`}>{row.value}</span>
                             </div>
                           ))}
                         </div>
 
                         <div className="px-5 pb-5 space-y-2">
-                          <p className="text-xs text-center text-gray-500">A confirmation SMS has been sent to your phone.</p>
+                          <p className="text-xs text-center text-gray-600">A confirmation SMS has been sent to your phone.</p>
                           <button onClick={resetStk}
                             className="w-full border-2 border-green-500 text-green-700 py-2.5 rounded-xl text-sm font-semibold hover:bg-green-50 transition-colors">
                             Give Again
@@ -595,16 +595,16 @@ function GivePage() {
                         <div className="p-5 space-y-3 text-sm">
                           {pesapalConfirmation && (
                             <div className="flex justify-between border-b border-gray-100 pb-2">
-                              <span className="text-gray-500">Confirmation Code</span>
+                              <span className="text-gray-600">Confirmation Code</span>
                               <span className="font-semibold text-gray-900">{pesapalConfirmation}</span>
                             </div>
                           )}
                           <div className="flex justify-between border-b border-gray-100 pb-2">
-                            <span className="text-gray-500">Date</span>
+                            <span className="text-gray-600">Date</span>
                             <span className="font-semibold text-gray-900">{new Date().toLocaleDateString('en-KE', { dateStyle: 'long' })}</span>
                           </div>
                           <div className="flex justify-between">
-                            <span className="text-gray-500">Status</span>
+                            <span className="text-gray-600">Status</span>
                             <span className="font-semibold text-green-600">Confirmed</span>
                           </div>
                         </div>
@@ -652,7 +652,7 @@ function GivePage() {
                               <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                               <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                             </svg>
-                            <p className="text-sm text-gray-500">Loading secure checkout…</p>
+                            <p className="text-sm text-gray-600">Loading secure checkout…</p>
                           </div>
                         )}
                         <iframe
@@ -664,13 +664,13 @@ function GivePage() {
                           allow="payment"
                         />
                         <div className="bg-gray-50 border-t border-gray-100 px-4 py-2 flex items-center justify-between">
-                          <p className="text-xs text-gray-400 flex items-center gap-1.5">
+                          <p className="text-xs text-gray-600 flex items-center gap-1.5">
                             <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                             </svg>
                             Secured by Pesapal · 256-bit SSL
                           </p>
-                          <button onClick={() => { setIframeUrl(null); setIframeLoaded(false); }} className="text-xs text-gray-400 hover:text-gray-600 transition-colors">
+                          <button onClick={() => { setIframeUrl(null); setIframeLoaded(false); }} className="text-xs text-gray-500 hover:text-gray-800 transition-colors">
                             Cancel
                           </button>
                         </div>
@@ -691,20 +691,20 @@ function GivePage() {
 
                           <div className="grid grid-cols-2 gap-3">
                             <div>
-                              <label className="block text-xs font-semibold text-gray-700 mb-1">First Name</label>
-                              <input type="text" value={cardFirstName} onChange={e => setCardFirstName(e.target.value)} placeholder="John"
+                              <label htmlFor="give-first-name" className="block text-xs font-semibold text-gray-700 mb-1">First Name</label>
+                              <input id="give-first-name" type="text" value={cardFirstName} onChange={e => setCardFirstName(e.target.value)} placeholder="John"
                                 className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-500" />
                             </div>
                             <div>
-                              <label className="block text-xs font-semibold text-gray-700 mb-1">Last Name</label>
-                              <input type="text" value={cardLastName} onChange={e => setCardLastName(e.target.value)} placeholder="Doe"
+                              <label htmlFor="give-last-name" className="block text-xs font-semibold text-gray-700 mb-1">Last Name</label>
+                              <input id="give-last-name" type="text" value={cardLastName} onChange={e => setCardLastName(e.target.value)} placeholder="Doe"
                                 className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-500" />
                             </div>
                           </div>
 
                           <div>
-                            <label className="block text-xs font-semibold text-gray-700 mb-1">Email Address</label>
-                            <input type="email" value={cardEmail} onChange={e => setCardEmail(e.target.value)} placeholder="you@example.com"
+                            <label htmlFor="give-email-address" className="block text-xs font-semibold text-gray-700 mb-1">Email Address</label>
+                            <input id="give-email-address" type="email" value={cardEmail} onChange={e => setCardEmail(e.target.value)} placeholder="you@example.com"
                               className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-500" />
                           </div>
 

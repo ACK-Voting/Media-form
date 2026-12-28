@@ -11,7 +11,7 @@ import { useMinistriesStore } from '@/stores/cms/ministriesStore';
 import { useContactInfoStore } from '@/stores/cms/contactInfoStore';
 import { useHistoryStore } from '@/stores/cms/historyStore';
 import { usePrayerPageStore } from '@/stores/cms/prayerPageStore';
-import { isServiceLiveAt, useNowTick } from '@/lib/serviceLive';
+import { getNextService, isServiceLiveAt, useNowTick } from '@/lib/serviceLive';
 import { gradientFor, softGradientFor } from '@/lib/ministryTheme';
 
 // Service cards are themed by a colour *key* stored in the CMS, not by raw
@@ -27,7 +27,7 @@ const SERVICE_THEMES: Record<string, { card: string; icon: string; time: string;
     },
     green: {
         card: 'from-green-50 to-emerald-50', icon: 'from-green-600 to-emerald-600',
-        time: 'text-green-900', accent: 'text-green-600', border: 'border-green-200',
+        time: 'text-green-900', accent: 'text-green-700', border: 'border-green-200',
         // open book — the Word
         glyph: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253',
     },
@@ -39,7 +39,7 @@ const SERVICE_THEMES: Record<string, { card: string; icon: string; time: string;
     },
     amber: {
         card: 'from-amber-50 to-orange-50', icon: 'from-amber-600 to-orange-600',
-        time: 'text-amber-900', accent: 'text-amber-600', border: 'border-amber-200',
+        time: 'text-amber-900', accent: 'text-amber-700', border: 'border-amber-200',
         // musical notes — choral evensong
         glyph: 'M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3',
     },
@@ -107,19 +107,19 @@ function PrayerRequestForm() {
         <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1">Your Name</label>
-                    <input value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
+                    <label htmlFor="home-prayer-your-name" className="block text-sm font-semibold text-gray-700 mb-1">Your Name</label>
+                    <input id="home-prayer-your-name" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
                         className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Your full name" />
                 </div>
                 <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1">Email (optional)</label>
-                    <input type="email" value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
+                    <label htmlFor="home-prayer-email-optional" className="block text-sm font-semibold text-gray-700 mb-1">Email (optional)</label>
+                    <input id="home-prayer-email-optional" type="email" value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
                         className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="jane@example.com" />
                 </div>
             </div>
             <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1">Your Prayer Request *</label>
-                <textarea required rows={5} value={form.request} onChange={e => setForm(f => ({ ...f, request: e.target.value }))}
+                <label htmlFor="home-prayer-your-prayer-request" className="block text-sm font-semibold text-gray-700 mb-1">Your Prayer Request *</label>
+                <textarea id="home-prayer-your-prayer-request" required rows={5} value={form.request} onChange={e => setForm(f => ({ ...f, request: e.target.value }))}
                     className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
                     placeholder="Share what you would like our prayer team to pray about..." />
             </div>
@@ -201,21 +201,13 @@ export default function ACKCathedralMockup() {
 
     // The prayer meeting times shown here are the same records /prayer shows.
     // They used to be hardcoded as Monday/Wednesday/Friday 6–7 AM, which
-    // contradicted the CMS outright: the actual entries are weekday 5:30 AM
-    // and Wednesday *evening*. A visitor reading this page turned up on the
-    // wrong day at the wrong time.
+    // contradicted the CMS outright: a visitor reading this page turned up on
+    // the wrong day at the wrong time.
     const prayerMeetings = usePrayerPageStore((s) => s.meetings);
 
     // Named after the CMS entry rather than a hardcoded label: the office
     // designates which desks exist, not this page.
     const weekdayHours = officeHours[0];
-
-    // The service the live banner points at. Prefers one named "Main", else the
-    // last of the day, so it degrades sensibly if the Cathedral renames things.
-    const mainService = useMemo(
-        () => serviceTimes.find((s) => /main/i.test(s.name)) ?? serviceTimes[serviceTimes.length - 1],
-        [serviceTimes]
-    );
 
     // Services with a Sunday School alongside them, taken from the CMS list
     // rather than the hardcoded "9 AM & 11 AM".
@@ -228,6 +220,10 @@ export default function ACKCathedralMockup() {
     // Null until mounted — the server cannot know when the visitor arrives, and
     // a live badge rendered during SSR would be wrong and get cached.
     const now = useNowTick();
+
+    // What the red banner announces. It used to name the main service whatever
+    // the time, so it still said "Next Service: 11:00 AM" on a Sunday evening.
+    const nextService = useMemo(() => getNextService(serviceTimes, now), [serviceTimes, now]);
 
     // Slow the hero background video down for a calmer feel
     useEffect(() => {
@@ -327,11 +323,17 @@ export default function ACKCathedralMockup() {
                                     service time in /cms/contact-info cannot leave this
                                     banner advertising one that no longer runs. */}
                                 <p className="font-bold text-lg">
-                                    {mainService
-                                        ? `Next Service: Sunday ${mainService.time} (${mainService.name})`
-                                        : 'Join us for worship this Sunday'}
+                                    {!nextService
+                                        ? 'Join us for worship this Sunday'
+                                        : nextService.status === 'now'
+                                            ? `Happening Now: ${nextService.service.name} (from ${nextService.service.time})`
+                                            : `Next Service: ${nextService.status === 'today' ? 'Today' : 'Sunday'} ${nextService.service.time} (${nextService.service.name})`}
                                 </p>
-                                <p className="text-sm text-red-100">Join us live or watch online</p>
+                                <p className="text-sm text-white">
+                                    {nextService && !nextService.service.liveStreamed
+                                        ? 'Join us at the Cathedral'
+                                        : 'Join us at the Cathedral or watch online'}
+                                </p>
                             </div>
                         </div>
                         <a href={CATHEDRAL_LIVE_URL} target="_blank" rel="noopener noreferrer" className="bg-white text-red-600 px-6 py-2.5 rounded-lg font-semibold hover:shadow-lg transition-all inline-flex items-center gap-2">
@@ -395,7 +397,7 @@ export default function ACKCathedralMockup() {
                                                 {service.duration}
                                             </div>
                                         )}
-                                        <div className="flex items-center gap-2 text-sm text-gray-500 font-medium">
+                                        <div className="flex items-center gap-2 text-sm text-gray-600 font-medium">
                                             <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
                                             </svg>
@@ -476,19 +478,19 @@ export default function ACKCathedralMockup() {
                             </div>
                             <h2 className="text-2xl sm:text-3xl font-bold mb-3">Join Us in Prayer</h2>
                             <p className="text-blue-200 text-sm leading-relaxed">
-                                Morning prayers are held throughout the week. All are welcome — in person or online via our prayer link.
+                                Bible study and morning prayers are held throughout the week. All are welcome — in person or online.
                             </p>
                             <a href="/prayer" className="inline-flex items-center gap-2 mt-5 bg-white text-indigo-900 font-semibold text-sm px-5 py-2.5 rounded-xl hover:bg-blue-50 transition-colors">
                                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" /></svg>
                                 Submit a Prayer Request
                             </a>
                         </div>
-                        <div className="grid sm:grid-cols-3 gap-4 flex-1">
+                        <div className={`grid gap-4 flex-1 ${prayerMeetings.length > 2 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
                             {prayerMeetings.map(session => (
                                 <div key={session.id} className="bg-white/10 border border-white/20 rounded-2xl p-5 hover:bg-white/20 transition-colors">
                                     <div className="text-xs font-bold text-blue-300 uppercase tracking-wider mb-1">{session.name}</div>
                                     <div className="text-lg font-bold text-white mb-1">{session.time}</div>
-                                    {session.location && (
+                                    {(session.location ?? '').trim().length > 1 && (
                                         <div className="flex items-center gap-1 text-xs text-blue-300 mt-2">
                                             <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
                                             {session.location}
@@ -737,7 +739,7 @@ export default function ACKCathedralMockup() {
                                                 {event.title}
                                             </h3>
                                             <p className="text-sm text-gray-600 line-clamp-2 mb-4">{event.description}</p>
-                                            <div className="space-y-1.5 text-xs text-gray-500">
+                                            <div className="space-y-1.5 text-xs text-gray-600">
                                                 <p className="flex items-center gap-2">
                                                     <svg className="w-4 h-4 text-blue-700 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />

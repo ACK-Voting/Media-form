@@ -87,7 +87,7 @@ export default function StaffPage() {
                       <h3 className="text-lg font-bold text-gray-900 mb-1">
                         {displayName(member.title, member.name)}
                       </h3>
-                      <p className="text-xs text-gray-400 mb-3">{getDeptName(member.departmentId)}</p>
+                      <p className="text-xs text-gray-600 mb-3">{getDeptName(member.departmentId)}</p>
                       {member.bio && (
                         <p className="text-sm text-gray-600 leading-relaxed mb-3">{member.bio}</p>
                       )}

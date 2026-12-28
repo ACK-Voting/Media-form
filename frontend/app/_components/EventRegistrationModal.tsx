@@ -83,12 +83,12 @@ export default function EventRegistrationModal({
         <div className="flex justify-between items-start mb-6 gap-4">
           <div>
             <h3 className="text-xl font-bold text-gray-900">{event.title}</h3>
-            <p className="text-sm text-gray-500 mt-1">
+            <p className="text-sm text-gray-600 mt-1">
               {[formatDate(event.date), event.time].filter(Boolean).join(' · ')}
             </p>
-            {event.location && <p className="text-sm text-gray-500">📍 {event.location}</p>}
+            {event.location && <p className="text-sm text-gray-600">📍 {event.location}</p>}
           </div>
-          <button onClick={onClose} aria-label="Close" className="text-gray-400 hover:text-gray-600 transition-colors cursor-pointer flex-shrink-0">
+          <button onClick={onClose} aria-label="Close" className="text-gray-500 hover:text-gray-800 transition-colors cursor-pointer flex-shrink-0">
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
@@ -149,23 +149,23 @@ export default function EventRegistrationModal({
             )}
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
-              <input type="text" required placeholder="Your full name" value={form.name}
+              <label htmlFor="event-reg-full-name" className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+              <input id="event-reg-full-name" type="text" required placeholder="Your full name" value={form.name}
                 onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} className={inputCls} />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
-              <input type="tel" required placeholder="+254 700 000 000" value={form.phone}
+              <label htmlFor="event-reg-phone-number" className="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+              <input id="event-reg-phone-number" type="tel" required placeholder="+254 700 000 000" value={form.phone}
                 onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))} className={inputCls} />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
-              <input type="email" placeholder="your@email.com" value={form.email}
+              <label htmlFor="event-reg-email-address" className="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+              <input id="event-reg-email-address" type="email" placeholder="your@email.com" value={form.email}
                 onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))} className={inputCls} />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Number of Attendees</label>
-              <input type="number" min="1" max="10" value={form.attendees}
+              <label htmlFor="event-reg-number-of-attendees" className="block text-sm font-medium text-gray-700 mb-1">Number of Attendees</label>
+              <input id="event-reg-number-of-attendees" type="number" min="1" max="10" value={form.attendees}
                 onChange={(e) => setForm((f) => ({ ...f, attendees: e.target.value }))} className={inputCls} />
             </div>
 

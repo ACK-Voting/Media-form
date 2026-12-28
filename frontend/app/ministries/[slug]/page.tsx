@@ -13,6 +13,7 @@ import type { MinistryPost, ChurchEvent } from '../../_data/contentTypes';
 import EnquiryModal from '@/app/_components/EnquiryModal';
 import { gradientFor } from '@/lib/ministryTheme';
 import EventRegistrationModal from '@/app/_components/EventRegistrationModal';
+import { formatDate } from '@/lib/formatDate';
 
 type Tab = 'about' | 'updates' | 'gallery' | 'events';
 
@@ -22,16 +23,6 @@ const postCategoryColors: Record<MinistryPost['category'], string> = {
   Announcement: 'bg-amber-100 text-amber-700 border border-amber-200',
   Devotional: 'bg-purple-100 text-purple-700 border border-purple-200',
 };
-
-// Gallery dates in the CMS are free text — seeded records carry "April 2026"
-// while the editor writes ISO. Anything Date cannot parse is shown as typed
-// rather than as "Invalid Date".
-function formatDate(d: string) {
-  if (!d) return '';
-  const parsed = new Date(d);
-  if (Number.isNaN(parsed.getTime())) return d;
-  return parsed.toLocaleDateString('en-KE', { day: 'numeric', month: 'long', year: 'numeric' });
-}
 
 export default function MinistryDetailPage() {
   const [enquiryOpen, setEnquiryOpen] = useState(false);
@@ -190,7 +181,7 @@ export default function MinistryDetailPage() {
             </svg>
           </div>
           <h1 className="text-3xl font-black text-slate-900 mb-2">Ministry Not Found</h1>
-          <p className="text-slate-500 mb-8 max-w-md">The ministry group you are searching for does not exist or may have been updated.</p>
+          <p className="text-slate-600 mb-8 max-w-md">The ministry group you are searching for does not exist or may have been updated.</p>
           <Link href="/ministries" className="bg-slate-900 text-white px-6 py-3.5 rounded-2xl font-bold text-sm hover:bg-slate-800 transition-colors shadow-md">
             ← Explore All Cathedral Ministries
           </Link>
@@ -433,7 +424,7 @@ export default function MinistryDetailPage() {
                     ))}
                   </div>
                 ) : (
-                  <p className="text-slate-500 text-sm leading-relaxed">
+                  <p className="text-slate-600 text-sm leading-relaxed">
                     A full description of {ministry.name} is on its way.
                     {ministry.leader ? ` In the meantime, ${ministry.leader} can tell you more — ` : ' In the meantime, '}
                     send us a message and we will put you in touch.
@@ -492,9 +483,9 @@ export default function MinistryDetailPage() {
                         </div>
                       )}
                       <div>
-                        <p className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">{label}</p>
+                        <p className="text-[10px] font-extrabold text-slate-600 uppercase tracking-wider">{label}</p>
                         <p className="text-slate-900 font-bold text-xs mt-0.5">{value}</p>
-                        {sub && <p className="text-slate-500 text-[11px] font-medium">{sub}</p>}
+                        {sub && <p className="text-slate-600 text-[11px] font-medium">{sub}</p>}
                       </div>
                     </div>
                   ))}
@@ -509,12 +500,12 @@ export default function MinistryDetailPage() {
                         <img src={o.photo} alt={o.name}
                           className="w-9 h-9 rounded-full object-cover flex-shrink-0 mt-0.5 ring-1 ring-slate-200" />
                       ) : (
-                        <div className="w-9 h-9 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center flex-shrink-0 mt-0.5 text-xs font-black">
+                        <div className="w-9 h-9 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center flex-shrink-0 mt-0.5 text-xs font-black">
                           {(o.name.trim()[0] || '?').toUpperCase()}
                         </div>
                       )}
                       <div>
-                        <p className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">{o.role || 'Committee'}</p>
+                        <p className="text-[10px] font-extrabold text-slate-600 uppercase tracking-wider">{o.role || 'Committee'}</p>
                         <p className="text-slate-900 font-bold text-xs mt-0.5">{o.name}</p>
                       </div>
                     </div>
@@ -528,7 +519,7 @@ export default function MinistryDetailPage() {
                         </svg>
                       </div>
                       <div>
-                        <p className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">Contact Email</p>
+                        <p className="text-[10px] font-extrabold text-slate-600 uppercase tracking-wider">Contact Email</p>
                         <a href={`mailto:${ministry.contact}`} className="text-blue-600 font-bold text-xs hover:underline block truncate mt-0.5">
                           {ministry.contact}
                         </a>
@@ -538,7 +529,7 @@ export default function MinistryDetailPage() {
                 </div>
 
                 <div className="pt-1 border-t border-slate-100 space-y-3">
-                  <p className="text-[11px] text-slate-500 leading-relaxed pt-3">
+                  <p className="text-[11px] text-slate-600 leading-relaxed pt-3">
                     {ministry.leader
                       ? <>Send a message and {ministry.leaderTitle ? `the ${ministry.leaderTitle.toLowerCase()}, ` : ''}<span className="font-bold text-slate-700">{ministry.leader}</span>, will get back to you.</>
                       : <>Send a message and someone from {ministry.name} will get back to you.</>}
@@ -561,7 +552,7 @@ export default function MinistryDetailPage() {
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-2xl font-black text-slate-900">{ministry.name} Posts & Updates</h2>
-                <p className="text-slate-500 text-xs mt-1">Devotionals, announcements, and news from ministry leadership</p>
+                <p className="text-slate-600 text-xs mt-1">Devotionals, announcements, and news from ministry leadership</p>
               </div>
             </div>
 
@@ -581,7 +572,7 @@ export default function MinistryDetailPage() {
                           <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wide ${postCategoryColors[post.category] || 'bg-slate-100 text-slate-700'}`}>
                             {post.category}
                           </span>
-                          <span className="text-slate-400 text-xs font-medium">{formatDate(post.date)}</span>
+                          <span className="text-slate-600 text-xs font-medium">{formatDate(post.date)}</span>
                         </div>
                         <h3 className="font-bold text-slate-900 text-lg mb-2 group-hover:text-blue-700 transition-colors leading-snug">
                           {post.title}
@@ -609,7 +600,7 @@ export default function MinistryDetailPage() {
                   </svg>
                 </div>
                 <h3 className="font-bold text-slate-800 text-base">No Updates Yet</h3>
-                <p className="text-xs text-slate-500 mt-1">Updates and devotionals for {ministry.name} will appear here soon.</p>
+                <p className="text-xs text-slate-600 mt-1">Updates and devotionals for {ministry.name} will appear here soon.</p>
               </div>
             )}
           </div>
@@ -621,7 +612,7 @@ export default function MinistryDetailPage() {
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-2xl font-black text-slate-900">{ministry.name} Gallery</h2>
-                <p className="text-slate-500 text-xs mt-1">Photo and video highlights from fellowship and events</p>
+                <p className="text-slate-600 text-xs mt-1">Photo and video highlights from fellowship and events</p>
               </div>
             </div>
 
@@ -662,7 +653,7 @@ export default function MinistryDetailPage() {
                   </svg>
                 </div>
                 <h3 className="font-bold text-slate-800 text-base">No Photos Yet</h3>
-                <p className="text-xs text-slate-500 mt-1">Photo highlights from {ministry.name} activities will be posted here.</p>
+                <p className="text-xs text-slate-600 mt-1">Photo highlights from {ministry.name} activities will be posted here.</p>
               </div>
             )}
           </div>
@@ -674,12 +665,12 @@ export default function MinistryDetailPage() {
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-2xl font-black text-slate-900">{ministry.name} Events</h2>
-                <p className="text-slate-500 text-xs mt-1">Fellowship schedules, seminars, and special services</p>
+                <p className="text-slate-600 text-xs mt-1">Fellowship schedules, seminars, and special services</p>
               </div>
             </div>
 
             {upcomingEvents.length === 0 && pastEvents.length > 0 && (
-              <p className="text-xs font-semibold text-slate-500 bg-slate-100 border border-slate-200 rounded-xl px-4 py-3">
+              <p className="text-xs font-semibold text-slate-600 bg-slate-100 border border-slate-200 rounded-xl px-4 py-3">
                 Nothing is scheduled at the moment. Below is what this ministry has held recently.
               </p>
             )}
@@ -727,7 +718,7 @@ export default function MinistryDetailPage() {
                             {event.category}
                           </span>
                           {isPast && (
-                            <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500 border border-slate-200">
+                            <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
                               Past
                             </span>
                           )}
@@ -742,7 +733,7 @@ export default function MinistryDetailPage() {
                             'TBA' and 'Cathedral Grounds' were being printed for
                             events whose venue nobody had set. */}
                         {(event.time || event.location) && (
-                          <p className="text-xs text-slate-500 mt-1 font-medium">
+                          <p className="text-xs text-slate-600 mt-1 font-medium">
                             {[event.time && `⏰ ${event.time}`, event.location && `📍 ${event.location}`]
                               .filter(Boolean).join(' · ')}
                           </p>
@@ -763,7 +754,7 @@ export default function MinistryDetailPage() {
                           disabled={event.spotsLeft === 0}
                           className={`px-5 py-2.5 text-xs font-bold rounded-xl transition-colors self-start sm:self-center shadow-xs whitespace-nowrap ${
                             event.spotsLeft === 0
-                              ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                              ? 'bg-slate-100 text-slate-500 cursor-not-allowed'
                               : 'bg-blue-600 hover:bg-blue-500 text-white cursor-pointer'
                           }`}
                         >
@@ -790,7 +781,7 @@ export default function MinistryDetailPage() {
                   </svg>
                 </div>
                 <h3 className="font-bold text-slate-800 text-base">No Scheduled Events</h3>
-                <p className="text-xs text-slate-500 mt-1">Upcoming meetings and events for {ministry.name} will be listed here.</p>
+                <p className="text-xs text-slate-600 mt-1">Upcoming meetings and events for {ministry.name} will be listed here.</p>
               </div>
             )}
           </div>
@@ -803,7 +794,7 @@ export default function MinistryDetailPage() {
           <div className="flex items-center justify-between mb-8">
             <div>
               <h2 className="text-2xl font-black text-slate-900">Explore Other Cathedral Ministries</h2>
-              <p className="text-xs text-slate-500 mt-0.5">Find other fellowship groups across ACK Mombasa Memorial Cathedral</p>
+              <p className="text-xs text-slate-600 mt-0.5">Find other fellowship groups across ACK Mombasa Memorial Cathedral</p>
             </div>
             <Link href="/ministries" className="text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1">
               <span>View All</span>

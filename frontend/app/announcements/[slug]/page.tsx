@@ -36,7 +36,7 @@ export default function PostDetailPage() {
         <Navbar />
         <div className="flex flex-col items-center justify-center min-h-[60vh] text-center px-4">
           <h1 className="text-3xl font-bold text-gray-800 mb-4">Post Not Found</h1>
-          <p className="text-gray-500 mb-6">The article you are looking for does not exist.</p>
+          <p className="text-gray-600 mb-6">The article you are looking for does not exist.</p>
           <Link href="/announcements" className="bg-blue-700 text-white px-6 py-3 rounded-xl font-medium hover:bg-blue-800 transition-colors">
             Back to News &amp; Announcements
           </Link>
@@ -107,7 +107,7 @@ export default function PostDetailPage() {
             </div>
             <div>
               <p className="font-bold text-gray-900">{post.author}</p>
-              <p className="text-sm text-gray-500">{post.authorRole}</p>
+              <p className="text-sm text-gray-600">{post.authorRole}</p>
               <p className="text-sm text-gray-600 mt-1">ACK Mombasa Memorial Cathedral</p>
             </div>
           </div>
@@ -127,7 +127,7 @@ export default function PostDetailPage() {
                     <h3 className="font-semibold text-gray-800 text-sm line-clamp-2 group-hover:text-blue-700 transition-colors">
                       {rel.title}
                     </h3>
-                    <p className="text-xs text-gray-400 mt-2">{formatDate(rel.date)}</p>
+                    <p className="text-xs text-gray-600 mt-2">{formatDate(rel.date)}</p>
                   </div>
                 </Link>
               ))}

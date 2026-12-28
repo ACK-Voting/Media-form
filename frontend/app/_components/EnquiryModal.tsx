@@ -102,10 +102,10 @@ export default function EnquiryModal({
         <div className="p-6 border-b border-gray-100 flex items-start justify-between gap-4">
           <div>
             <h2 className="font-bold text-gray-900 text-lg">{title}</h2>
-            {intro && <p className="text-sm text-gray-500 mt-0.5">{intro}</p>}
+            {intro && <p className="text-sm text-gray-600 mt-0.5">{intro}</p>}
           </div>
           <button onClick={() => { onClose(); reset(); }} aria-label="Close"
-            className="text-gray-400 hover:text-gray-600 flex-shrink-0">
+            className="text-gray-500 hover:text-gray-800 flex-shrink-0">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
@@ -120,7 +120,7 @@ export default function EnquiryModal({
               </svg>
             </div>
             <h3 className="font-bold text-gray-900 text-lg mb-2">Message Received</h3>
-            <p className="text-gray-500 text-sm mb-6">
+            <p className="text-gray-600 text-sm mb-6">
               Thank you. The Cathedral office will be in touch shortly.
             </p>
             <button onClick={() => { onClose(); reset(); }}
@@ -132,42 +132,42 @@ export default function EnquiryModal({
           <form className="p-6 space-y-4" onSubmit={handleSubmit}>
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1">Your Name *</label>
-                <input required value={form.name} className={inputCls}
+                <label htmlFor="enquiry-your-name" className="block text-sm font-semibold text-gray-700 mb-1">Your Name *</label>
+                <input id="enquiry-your-name" required value={form.name} className={inputCls}
                   onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} />
               </div>
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1">Phone</label>
-                <input value={form.phone} className={inputCls} placeholder="0700 000 000"
+                <label htmlFor="enquiry-phone" className="block text-sm font-semibold text-gray-700 mb-1">Phone</label>
+                <input id="enquiry-phone" value={form.phone} className={inputCls} placeholder="0700 000 000"
                   onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))} />
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-1">Email *</label>
-              <input required type="email" value={form.email} className={inputCls}
+              <label htmlFor="enquiry-email" className="block text-sm font-semibold text-gray-700 mb-1">Email *</label>
+              <input id="enquiry-email" required type="email" value={form.email} className={inputCls}
                 onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))} />
             </div>
 
             {extraFields.map((f) => (
               <div key={f.name}>
-                <label className="block text-sm font-semibold text-gray-700 mb-1">
+                <label htmlFor={`enquiry-extra-${f.name}`} className="block text-sm font-semibold text-gray-700 mb-1">
                   {f.label}{f.required ? ' *' : ''}
                 </label>
                 {f.fixedValue ? (
-                  <input readOnly value={f.fixedValue} className={`${inputCls} bg-gray-50 text-gray-600`} />
+                  <input id={`enquiry-extra-${f.name}`} readOnly value={f.fixedValue} className={`${inputCls} bg-gray-50 text-gray-600`} />
                 ) : f.type === 'select' ? (
-                  <select required={f.required} value={extras[f.name]} className={inputCls}
+                  <select id={`enquiry-extra-${f.name}`} required={f.required} value={extras[f.name]} className={inputCls}
                     onChange={(e) => setExtras((x) => ({ ...x, [f.name]: e.target.value }))}>
                     <option value="">Please choose…</option>
                     {(f.options ?? []).map((o) => <option key={o} value={o}>{o}</option>)}
                   </select>
                 ) : f.type === 'textarea' ? (
-                  <textarea rows={3} required={f.required} value={extras[f.name]} placeholder={f.placeholder}
+                  <textarea id={`enquiry-extra-${f.name}`} rows={3} required={f.required} value={extras[f.name]} placeholder={f.placeholder}
                     className={`${inputCls} resize-none`}
                     onChange={(e) => setExtras((x) => ({ ...x, [f.name]: e.target.value }))} />
                 ) : (
-                  <input type={f.type ?? 'text'} required={f.required} value={extras[f.name]}
+                  <input id={`enquiry-extra-${f.name}`} type={f.type ?? 'text'} required={f.required} value={extras[f.name]}
                     placeholder={f.placeholder} className={inputCls}
                     onChange={(e) => setExtras((x) => ({ ...x, [f.name]: e.target.value }))} />
                 )}
@@ -175,8 +175,8 @@ export default function EnquiryModal({
             ))}
 
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-1">Message *</label>
-              <textarea required rows={4} value={form.message} className={`${inputCls} resize-none`}
+              <label htmlFor="enquiry-message" className="block text-sm font-semibold text-gray-700 mb-1">Message *</label>
+              <textarea id="enquiry-message" required rows={4} value={form.message} className={`${inputCls} resize-none`}
                 placeholder="How can we help?"
                 onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))} />
             </div>

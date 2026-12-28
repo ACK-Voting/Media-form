@@ -48,7 +48,7 @@ export default function SermonsPage() {
               </svg>
               <input
                 type="text"
-                placeholder="Search services by title…"
+                placeholder="Search services by title…" aria-label="Search services by title"
                 value={search}
                 onChange={e => setSearch(e.target.value)}
                 className="w-full bg-white/10 border border-white/20 text-white placeholder-blue-200 rounded-xl pl-12 pr-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent"
@@ -71,7 +71,7 @@ export default function SermonsPage() {
               ))}
             </div>
 
-            <p className="text-sm text-gray-500 ml-auto">
+            <p className="text-sm text-gray-600 ml-auto">
               {loading ? 'Loading…' : `${filtered.length} video${filtered.length !== 1 ? 's' : ''}`}
             </p>
           </div>
@@ -98,7 +98,7 @@ export default function SermonsPage() {
               <svg className="w-16 h-16 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
               </svg>
-              <p className="text-gray-500 text-lg mb-4">
+              <p className="text-gray-600 text-lg mb-4">
                 {search ? 'No videos match your search.' : 'Videos are loading from our YouTube channel.'}
               </p>
               {search ? (
@@ -130,7 +130,7 @@ export default function SermonsPage() {
                     <h3 className="font-bold text-gray-900 mb-3 group-hover:text-blue-900 transition-colors line-clamp-2">
                       {video.title}
                     </h3>
-                    <div className="flex items-center justify-between text-xs text-gray-400 pt-3 border-t border-gray-100">
+                    <div className="flex items-center justify-between text-xs text-gray-600 pt-3 border-t border-gray-100">
                       <span>{formatDate(video.published)}</span>
                       <span className="flex items-center gap-1">
                         <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

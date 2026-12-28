@@ -4,6 +4,7 @@ import "./globals.css";
 import { ToastProvider } from "@/contexts/ToastContext";
 import ContentBootstrap from "@/components/ContentBootstrap";
 import { getServerContent } from "@/lib/serverContent";
+import { SITE_NAME, SITE_URL, TITLE_TEMPLATE } from "@/lib/pageMetadata";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -11,11 +12,26 @@ const inter = Inter({
 });
 
 // The church website is now what lives at the root. The media-team app
-// overrides this from app/media/layout.tsx, and the CMS from app/cms/layout.tsx.
+// overrides this from app/media/layout.tsx. Each church page sets its own title
+// and description from a layout.tsx beside it (see lib/pageMetadata.ts).
+const description =
+  "ACK Mombasa Memorial Cathedral — the mother church of the Diocese of Mombasa, serving the coastal region of Kenya since 1904.";
+
 export const metadata: Metadata = {
-  title: "ACK Mombasa Memorial Cathedral",
-  description:
-    "ACK Mombasa Memorial Cathedral — the mother church of the Diocese of Mombasa, serving the coastal region of Kenya since 1903.",
+  // Link previews need full addresses, so relative image paths resolve here.
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_NAME, template: TITLE_TEMPLATE },
+  description,
+  openGraph: {
+    title: SITE_NAME,
+    description,
+    url: "/",
+    siteName: SITE_NAME,
+    locale: "en_KE",
+    type: "website",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: SITE_NAME }],
+  },
+  twitter: { card: "summary_large_image", title: SITE_NAME, description, images: ["/og-image.jpg"] },
   icons: {
     icon: "/logo_1.jpeg",
   },

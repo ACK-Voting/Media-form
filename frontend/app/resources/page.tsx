@@ -6,6 +6,7 @@ import Footer from '../_components/Footer';
 import { useResourcesStore } from '@/stores/cms/resourcesStore';
 import type { Resource } from '@/app/_data/contentTypes';
 import EnquiryModal from '@/app/_components/EnquiryModal';
+import { formatDate } from '@/lib/formatDate';
 
 type FilterCategory = 'All' | Resource['category'];
 
@@ -29,7 +30,7 @@ const FILE_TYPE_STYLE: Record<string, { bg: string; text: string }> = {
 };
 
 function FileTypeIcon({ type }: { type: string }) {
-  const style = FILE_TYPE_STYLE[type] ?? { bg: 'bg-gray-50', text: 'text-gray-500' };
+  const style = FILE_TYPE_STYLE[type] ?? { bg: 'bg-gray-50', text: 'text-gray-600' };
   return (
     <div className={`w-12 h-12 rounded-xl ${style.bg} flex items-center justify-center flex-shrink-0`}>
       <span className={`text-[11px] font-bold ${style.text}`}>{type || 'FILE'}</span>
@@ -98,7 +99,7 @@ export default function ResourcesPage() {
                     <span className={`px-3 py-1 rounded-full text-xs font-bold ${CATEGORY_COLORS[resource.category]}`}>
                       {resource.category}
                     </span>
-                    <span className="text-xs text-gray-400">{resource.date}</span>
+                    <span className="text-xs text-gray-600">{formatDate(resource.date)}</span>
                   </div>
 
                   <div className="flex items-center gap-3 mb-4 flex-1">
@@ -106,9 +107,9 @@ export default function ResourcesPage() {
                     <div className="min-w-0">
                       <h3 className="font-bold text-gray-900 text-sm leading-snug line-clamp-2">{resource.title}</h3>
                       {resource.description && (
-                        <p className="text-xs text-gray-500 mt-0.5 line-clamp-1">{resource.description}</p>
+                        <p className="text-xs text-gray-600 mt-0.5 line-clamp-1">{resource.description}</p>
                       )}
-                      <p className="text-xs text-gray-400 mt-0.5">{resource.fileType} · {resource.fileSize}</p>
+                      <p className="text-xs text-gray-600 mt-0.5">{resource.fileType} · {resource.fileSize}</p>
                     </div>
                   </div>
 
@@ -134,7 +135,7 @@ export default function ResourcesPage() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
               </div>
-              <p className="text-gray-400 text-base font-medium">No resources in this category yet.</p>
+              <p className="text-gray-600 text-base font-medium">No resources in this category yet.</p>
               <p className="text-gray-300 text-sm mt-1">Check back soon or contact the office.</p>
             </div>
           )}

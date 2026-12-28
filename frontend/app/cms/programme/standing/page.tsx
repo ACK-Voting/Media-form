@@ -48,11 +48,11 @@ export default function StandingContentPage() {
     <div className="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto pb-24">
       <div>
         <Link href="/cms/programme" className="text-xs font-bold text-gray-500 hover:text-gray-800">
-          ← All Sundays
+          ← All programmes
         </Link>
-        <h1 className="text-2xl font-black tracking-tight text-gray-900 mt-1">Standing content</h1>
+        <h1 className="text-2xl font-black tracking-tight text-gray-900 mt-1">Details that stay the same every week</h1>
         <p className="text-sm text-gray-500 mt-1">
-          Set once. Appears on every Sunday’s leaflet. Changes save automatically.
+          Printed on every Sunday’s programme. Change them only when something is different. They save by themselves.
         </p>
       </div>
 
@@ -134,6 +134,32 @@ export default function StandingContentPage() {
           zones: [...s.zones, { id: uid(), name: '', area: '', coordinator: '', phone: '' }],
         })} className="text-sm font-bold text-blue-700 hover:text-blue-900 cursor-pointer">
           + Add zone
+        </button>
+      </Card>
+
+      <Card title="Other officers"
+        hint="Music director, verger and choir director, printed at the bottom of the front cover. These numbers are not shown on the website.">
+        {(s.officers ?? []).map((o, i) => {
+          const put = (patch: Partial<typeof o>) =>
+            patchStanding({ officers: s.officers.map((x, n) => (n === i ? { ...x, ...patch } : x)) });
+          return (
+            <div key={o.id} className="flex flex-wrap items-center gap-2">
+              <input className={`${input} flex-1 min-w-[10rem]`} value={o.role} placeholder="Verger" aria-label="Position"
+                onChange={(e) => put({ role: e.target.value })} />
+              <input className={`${input} flex-1 min-w-[10rem]`} value={o.name} placeholder="Name" aria-label="Name"
+                onChange={(e) => put({ name: e.target.value })} />
+              <input className={`${input} !w-40`} value={o.phone} placeholder="0711 578 098" aria-label="Phone"
+                onChange={(e) => put({ phone: e.target.value })} />
+              <button onClick={() => patchStanding({ officers: s.officers.filter((_, n) => n !== i) })}
+                aria-label={`Remove ${o.role || 'officer'}`}
+                className="text-xs font-bold text-gray-400 hover:text-red-600 cursor-pointer">✕</button>
+            </div>
+          );
+        })}
+        <button onClick={() => patchStanding({
+          officers: [...(s.officers ?? []), { id: uid(), role: '', name: '', phone: '' }],
+        })} className="text-sm font-bold text-blue-700 hover:text-blue-900 cursor-pointer">
+          + Add officer
         </button>
       </Card>
 

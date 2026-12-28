@@ -65,7 +65,7 @@ export default function MinistryPostDetailPage() {
             </svg>
           </div>
           <h1 className="text-3xl font-black text-slate-900 mb-2">Post Not Found</h1>
-          <p className="text-slate-500 mb-6 text-sm">The update post you are looking for is no longer available.</p>
+          <p className="text-slate-600 mb-6 text-sm">The update post you are looking for is no longer available.</p>
           <Link href={slug ? `/ministries/${slug}` : '/ministries'} className="bg-slate-900 text-white px-6 py-3 rounded-2xl font-bold text-xs hover:bg-slate-800 transition-colors shadow-md">
             Back to Ministry
           </Link>
@@ -152,7 +152,7 @@ export default function MinistryPostDetailPage() {
               </div>
               <div>
                 <p className="font-bold text-slate-900 text-sm">{post.author || ministry.name}</p>
-                <p className="text-xs text-slate-500 font-medium">
+                <p className="text-xs text-slate-600 font-medium">
                   {post.author ? `${ministry.name} · ` : ''}ACK Mombasa Memorial Cathedral
                 </p>
               </div>

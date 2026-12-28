@@ -9,10 +9,12 @@
  * portrait" would overwrite each other if both lived in the global stylesheet.
  * Only one of these routes is ever mounted, so only one @page is ever active.
  *
- * The resets also undo globals.css's existing @media print block, which was
- * written for the media-team registration form and force-borders every
- * <section>, injects a title before every <form>, and sets its own margins.
- * That block is left untouched so the registration form still prints as it does.
+ * On paper, everything except `.print-root` is removed and its ancestors lose
+ * their spacing, so no part of the CMS (sidebar offset, header, minimum
+ * heights) can shift the sheet or add a blank page.
+ *
+ * globals.css also has a print block, for the media-team registration form,
+ * that restyles every <section>. Sheets avoid it by not using <section>.
  */
 export default function PrintStyles({
   size,
@@ -25,44 +27,36 @@ export default function PrintStyles({
     @media print {
       @page { size: ${size}; margin: ${margin}; }
 
-      /* The CMS chrome must not appear on paper. */
-      aside, .no-print { display: none !important; }
-
-      html, body {
-        background: #fff !important;
+      body *:not(:has(.print-root)):not(.print-root):not(.print-root *) {
+        display: none !important;
+      }
+      html, body, body *:has(.print-root), .print-root {
+        display: block !important;
+        position: static !important;
         margin: 0 !important;
         padding: 0 !important;
+        min-height: 0 !important;
+        height: auto !important;
+        width: auto !important;
+        max-width: none !important;
+        overflow: visible !important;
+        background: #fff !important;
       }
-
-      /* Undo the registration-form rules for this sheet only. */
-      .print-root section {
-        border: 0 !important;
-        border-radius: 0 !important;
-        box-shadow: none !important;
-        margin: 0 !important;
-        page-break-inside: auto;
-      }
-
-      /* Panel rules and table grids must survive the printer's colour policy. */
-      .print-root, .print-root * {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
+      .print-root .no-print { display: none !important; }
 
       /* One sheet per side, nothing after the last. */
-      .print-root .sheet-page { page-break-after: always; }
-      .print-root .sheet-page:last-child { page-break-after: auto; }
+      .print-root .sheet-page { break-after: page; break-inside: avoid; }
+      .print-root .sheet-page:last-child { break-after: auto; }
     }
 
-    /* On screen, show the sheet at roughly its printed proportions so the
-       secretary can check it before committing paper to it. */
+    /* On screen, show the sheet at its printed size so it can be checked
+       before committing paper to it. */
     @media screen {
-      .print-root { background: #f1f5f9; padding: 16px; }
+      .print-root { background: #e2e8f0; padding: 16px; overflow-x: auto; }
       .print-root .sheet-page {
         background: #fff;
         margin: 0 auto 16px;
-        box-shadow: 0 1px 6px rgba(0,0,0,.18);
-        padding: 8mm;
+        box-shadow: 0 1px 6px rgba(0,0,0,.25);
       }
     }
   `;

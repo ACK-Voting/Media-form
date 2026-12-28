@@ -35,7 +35,7 @@ function UnsubscribeInner() {
       {state === 'working' && (
         <>
           <div className="w-12 h-12 border-4 border-blue-100 border-t-blue-600 rounded-full animate-spin mx-auto mb-6" />
-          <p className="text-gray-500">Removing you from the mailing list…</p>
+          <p className="text-gray-600">Removing you from the mailing list…</p>
         </>
       )}
 
@@ -50,7 +50,7 @@ function UnsubscribeInner() {
           <p className="text-gray-600">
             {email ? <>We will no longer send the bulletin to <strong>{email}</strong>.</> : 'We will no longer send you the bulletin.'}
           </p>
-          <p className="text-sm text-gray-500 mt-4">
+          <p className="text-sm text-gray-600 mt-4">
             You are still very welcome at the Cathedral, and you can subscribe again at any time
             from the <Link href="/events" className="text-blue-600 hover:underline">events page</Link>.
           </p>
@@ -85,7 +85,7 @@ export default function UnsubscribePage() {
       <Navbar />
       <div className="flex-1 pt-20">
         {/* useSearchParams needs a Suspense boundary to prerender. */}
-        <Suspense fallback={<div className="py-24 text-center text-gray-400">Loading…</div>}>
+        <Suspense fallback={<div className="py-24 text-center text-gray-600">Loading…</div>}>
           <UnsubscribeInner />
         </Suspense>
       </div>

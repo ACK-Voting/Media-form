@@ -5,8 +5,13 @@ import { AuthProvider } from "@/contexts/AuthContext";
 // the internal path is the same on both hosts, the title can be set here
 // statically — no host sniffing needed.
 export const metadata: Metadata = {
-  title: "ACK Media Team",
+  title: { absolute: "ACK Media Team" },
   description: "ACK Mombasa Memorial Cathedral Media Team — registration and member portal",
+  openGraph: {
+    title: "ACK Media Team",
+    description: "ACK Mombasa Memorial Cathedral Media Team — registration and member portal",
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function MediaLayout({

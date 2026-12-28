@@ -16,6 +16,8 @@ export default function ContactPage() {
   const addFromForm = useContactsStore((s) => s.addFromForm);
   const [formState, setFormState] = useState({ name: '', email: '', phone: '', subject: '', message: '', department: 'General Enquiries' });
   const [submitted, setSubmitted] = useState(false);
+  // Only desks with a published address; a name with a blank link under it helps no one.
+  const listedDepartments = departments.filter((d) => d.email?.trim()).slice(0, 4);
   const [bookingOpen, setBookingOpen] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
@@ -85,7 +87,7 @@ export default function ContactPage() {
               {
                 icon: 'M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z',
                 title: 'Call Us',
-                info: `${general?.phone ?? ''}\nMon–Fri, 8 AM–5 PM`,
+                info: [general?.phone, 'Mon–Fri, 8 AM–5 PM'].filter(Boolean).join('\n'),
                 cta: 'Call Now',
                 href: `tel:${(general?.phone ?? '').replace(/\s/g, '')}`,
                 color: 'green',
@@ -93,12 +95,12 @@ export default function ContactPage() {
               {
                 icon: 'M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z',
                 title: 'Email Us',
-                info: `${general?.email ?? ''}\nWe reply within 24–48 hours`,
+                info: [general?.email, 'We reply within 24–48 hours'].filter(Boolean).join('\n'),
                 cta: 'Send a Message',
                 href: '#contact-form',
                 color: 'purple',
               },
-            ].map(card => (
+            ].filter(card => card.href !== 'tel:').map(card => (
               <div key={card.title} className="flex items-start gap-4 p-6 bg-gray-50 rounded-2xl border border-gray-100">
                 <div className={`w-12 h-12 bg-${card.color}-100 rounded-xl flex items-center justify-center flex-shrink-0`}>
                   <svg className={`w-6 h-6 text-${card.color}-600`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -109,7 +111,7 @@ export default function ContactPage() {
                   <h3 className="font-bold text-gray-900 mb-1">{card.title}</h3>
                   <p className="text-sm text-gray-600 mb-3 whitespace-pre-line">{card.info}</p>
                   <a href={card.href} target={card.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer"
-                    className={`text-sm font-semibold text-${card.color}-600 hover:text-${card.color}-800 transition-colors inline-flex items-center gap-1`}>
+                    className="text-sm font-semibold text-blue-700 hover:text-blue-900 transition-colors inline-flex items-center gap-1">
                     {card.cta}
                     <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -150,44 +152,45 @@ export default function ContactPage() {
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div className="grid sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">Full Name *</label>
-                      <input type="text" required value={formState.name} onChange={e => setFormState(s => ({ ...s, name: e.target.value }))}
+                      <label htmlFor="contact-full-name" className="block text-sm font-medium text-gray-700 mb-1">Full Name *</label>
+                      <input id="contact-full-name" type="text" required value={formState.name} onChange={e => setFormState(s => ({ ...s, name: e.target.value }))}
                         placeholder="Your full name"
                         className="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all" />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
-                      <input type="tel" value={formState.phone} onChange={e => setFormState(s => ({ ...s, phone: e.target.value }))}
+                      <label htmlFor="contact-phone-number" className="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                      <input id="contact-phone-number" type="tel" value={formState.phone} onChange={e => setFormState(s => ({ ...s, phone: e.target.value }))}
                         placeholder="+254 700 000 000"
                         className="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all" />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Email Address *</label>
-                    <input type="email" required value={formState.email} onChange={e => setFormState(s => ({ ...s, email: e.target.value }))}
+                    <label htmlFor="contact-email-address" className="block text-sm font-medium text-gray-700 mb-1">Email Address *</label>
+                    <input id="contact-email-address" type="email" required value={formState.email} onChange={e => setFormState(s => ({ ...s, email: e.target.value }))}
                       placeholder="your@email.com"
                       className="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all" />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Department</label>
-                    <Select value={formState.department} onChange={e => setFormState(s => ({ ...s, department: e.target.value }))}
+                    <label htmlFor="contact-department" className="block text-sm font-medium text-gray-700 mb-1">Department</label>
+                    <Select id="contact-department" value={formState.department} onChange={e => setFormState(s => ({ ...s, department: e.target.value }))}
                       className="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white transition-all">
+                      {!departments.some(d => d.name === 'General Enquiries') && <option value="General Enquiries">General Enquiries</option>}
                       {departments.map(d => <option key={d.name} value={d.name}>{d.name}</option>)}
                     </Select>
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Subject *</label>
-                    <input type="text" required value={formState.subject} onChange={e => setFormState(s => ({ ...s, subject: e.target.value }))}
+                    <label htmlFor="contact-subject" className="block text-sm font-medium text-gray-700 mb-1">Subject *</label>
+                    <input id="contact-subject" type="text" required value={formState.subject} onChange={e => setFormState(s => ({ ...s, subject: e.target.value }))}
                       placeholder="What is your message about?"
                       className="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all" />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Message *</label>
-                    <textarea required rows={5} value={formState.message} onChange={e => setFormState(s => ({ ...s, message: e.target.value }))}
+                    <label htmlFor="contact-message" className="block text-sm font-medium text-gray-700 mb-1">Message *</label>
+                    <textarea id="contact-message" required rows={5} value={formState.message} onChange={e => setFormState(s => ({ ...s, message: e.target.value }))}
                       placeholder="Write your message here…"
                       className="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all resize-none" />
                   </div>
@@ -247,7 +250,7 @@ export default function ContactPage() {
                     <div key={s.name} className="flex justify-between items-center py-2 border-b border-gray-100 last:border-0">
                       <div>
                         <p className="text-sm font-semibold text-gray-900">{s.name}</p>
-                        <p className="text-xs text-gray-400">{s.lang}</p>
+                        <p className="text-xs text-gray-600">{s.lang}</p>
                       </div>
                       <span className="text-sm font-bold text-blue-900 bg-blue-50 px-3 py-1 rounded-full">{s.time}</span>
                     </div>
@@ -269,10 +272,11 @@ export default function ContactPage() {
               </div>
 
               {/* Department Directory */}
+              {listedDepartments.length > 0 && (
               <div className="bg-white border border-gray-200 rounded-2xl p-6">
                 <h3 className="font-bold text-gray-900 mb-4">Department Directory</h3>
                 <div className="space-y-3">
-                  {departments.slice(0, 4).map(d => (
+                  {listedDepartments.map(d => (
                     <div key={d.name} className="border-b border-gray-100 pb-3 last:border-0">
                       <p className="text-sm font-semibold text-gray-900">{d.name}</p>
                       <a href={`mailto:${d.email}`} className="text-xs text-blue-600 hover:underline">{d.email}</a>
@@ -280,6 +284,7 @@ export default function ContactPage() {
                   ))}
                 </div>
               </div>
+              )}
             </div>
           </div>
         </div>
@@ -343,9 +348,9 @@ export default function ContactPage() {
                 <h3 className="text-lg font-bold text-gray-900 mb-1">{space.name}</h3>
                 <div className={`text-xs font-semibold mb-3 ${
                   space.color === 'blue' ? 'text-blue-600' :
-                  space.color === 'green' ? 'text-green-600' :
+                  space.color === 'green' ? 'text-green-700' :
                   space.color === 'purple' ? 'text-purple-600' :
-                  space.color === 'amber' ? 'text-amber-600' : 'text-red-600'
+                  space.color === 'amber' ? 'text-amber-700' : 'text-red-600'
                 }`}>{space.capacity}</div>
                 <p className="text-sm text-gray-600 leading-relaxed">{space.desc}</p>
               </div>
@@ -355,15 +360,19 @@ export default function ContactPage() {
             <div>
               <h3 className="text-xl font-bold mb-1">Enquire About a Booking</h3>
               <p className="text-blue-200 text-sm">Contact our bookings office — we&apos;d love to host your event.</p>
-              <div className="flex flex-wrap gap-4 mt-4 text-sm">
-                <a href={`tel:${bookingPhone.replace(/\s/g, '')}`} className="flex items-center gap-2 text-blue-200 hover:text-white transition-colors">
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.948V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
-                  {bookingPhone}
-                </a>
-                <a href={`mailto:${bookingEmail}`} className="flex items-center gap-2 text-blue-200 hover:text-white transition-colors">
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-                  {bookingEmail}
-                </a>
+              <div className="flex flex-wrap gap-4 mt-4 text-sm empty:hidden">
+                {bookingPhone?.trim() && (
+                  <a href={`tel:${bookingPhone.replace(/\s/g, '')}`} className="flex items-center gap-2 text-blue-200 hover:text-white transition-colors">
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.948V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                    {bookingPhone}
+                  </a>
+                )}
+                {bookingEmail?.trim() && (
+                  <a href={`mailto:${bookingEmail}`} className="flex items-center gap-2 text-blue-200 hover:text-white transition-colors">
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                    {bookingEmail}
+                  </a>
+                )}
               </div>
             </div>
             <button onClick={() => setBookingOpen(true)}

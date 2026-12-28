@@ -58,7 +58,7 @@ export default function PaybillGiving({ paybill }: { paybill: string }) {
           {ACCOUNTS.map(({ label, account }) => (
             <div key={account} className="flex items-center justify-between gap-3 border-2 border-gray-200 rounded-xl p-4">
               <div>
-                <p className="text-xs text-gray-500">For {label.toLowerCase()}, enter</p>
+                <p className="text-xs text-gray-600">For {label.toLowerCase()}, enter</p>
                 <p className="text-xl font-bold text-gray-900">{account}</p>
               </div>
               <CopyButton value={account} label={`account number ${account}`} />

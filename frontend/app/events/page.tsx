@@ -144,7 +144,7 @@ export default function EventsPage() {
               <svg className="w-16 h-16 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
-              <p className="text-gray-500 text-lg mb-2">No {tab} events in this category.</p>
+              <p className="text-gray-600 text-lg mb-2">No {tab} events in this category.</p>
               <button onClick={() => setCategory('All')} className="text-blue-600 hover:text-blue-800 font-medium text-sm">Show all categories</button>
             </div>
           ) : (
@@ -159,7 +159,7 @@ export default function EventsPage() {
                       <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '24px 24px' }} />
                       {/* Date Badge */}
                       <div className="absolute top-4 right-4 bg-white rounded-xl px-4 py-2 text-center shadow-lg">
-                        <p className="text-xs font-semibold text-gray-500 uppercase">{month}</p>
+                        <p className="text-xs font-semibold text-gray-600 uppercase">{month}</p>
                         <p className="text-2xl font-bold text-gray-900 leading-none">{day}</p>
                       </div>
                       {/* Category Badge */}
@@ -198,7 +198,7 @@ export default function EventsPage() {
 
                       {event.spotsLeft !== undefined && (
                         <div className="mb-4">
-                          <div className="flex justify-between text-xs text-gray-500 mb-1">
+                          <div className="flex justify-between text-xs text-gray-600 mb-1">
                             <span>Spots remaining</span>
                             <span className={event.spotsLeft === 0 ? 'text-red-600 font-semibold' : 'text-green-600 font-semibold'}>
                               {event.spotsLeft === 0 ? 'Full' : `${event.spotsLeft} left`}
@@ -222,7 +222,7 @@ export default function EventsPage() {
                           onClick={() => setRegistrationModal(event)}
                           className={`w-full py-2.5 rounded-xl text-sm font-semibold transition-all ${
                             event.spotsLeft === 0
-                              ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
+                              ? 'bg-gray-100 text-gray-500 cursor-not-allowed'
                               : 'bg-blue-900 hover:bg-blue-800 text-white hover:shadow-md cursor-pointer'
                           }`}
                           disabled={event.spotsLeft === 0}
@@ -267,7 +267,7 @@ export default function EventsPage() {
                 setSubSending(false);
               }
             }}>
-              <input type="email" required placeholder="Your email address" value={subEmail}
+              <input type="email" required placeholder="Your email address" aria-label="Your email address" value={subEmail}
                 onChange={e => setSubEmail(e.target.value)}
                 className="flex-1 border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
               <button type="submit" disabled={subSending}

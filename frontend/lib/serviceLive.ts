@@ -75,6 +75,40 @@ export function isServiceLiveAt(service: ServiceLikeTime, now: Date): boolean {
   return minutes >= start - GRACE_BEFORE_MIN && minutes <= end + GRACE_AFTER_MIN;
 }
 
+export type NextService<T> = { service: T; status: 'now' | 'today' | 'sunday' };
+
+/**
+ * The service a visitor should be pointed at: the one in progress, else the next
+ * one today, else the first one on the coming Sunday.
+ *
+ * `now` is null during server rendering, where the only safe answer is the first
+ * service of the coming Sunday.
+ */
+export function getNextService<T extends ServiceLikeTime>(
+  services: T[],
+  now: Date | null
+): NextService<T> | null {
+  const timed = services
+    .map((service) => ({ service, start: parseTimeToMinutes(service.time) }))
+    .filter((s): s is { service: T; start: number } => s.start !== null)
+    .sort((a, b) => a.start - b.start);
+  if (!timed.length) return null;
+
+  const clock = now ? nowInChurchTime(now) : null;
+  if (clock?.weekday === 0) {
+    // Latest first, so an overrunning service gives way once the next begins.
+    const current = [...timed].reverse().find(
+      ({ service, start }) =>
+        clock.minutes >= start && clock.minutes < start + parseDurationToMinutes(service.duration)
+    );
+    if (current) return { service: current.service, status: 'now' };
+
+    const next = timed.find(({ start }) => start > clock.minutes);
+    if (next) return { service: next.service, status: 'today' };
+  }
+  return { service: timed[0].service, status: 'sunday' };
+}
+
 /**
  * Re-evaluates every 30 seconds so a card goes live without a page reload.
  *

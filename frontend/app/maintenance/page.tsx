@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 // Deliberately self-contained: no CMS stores, no API calls, no client JavaScript.
 // A holding page has to render even when the thing being worked on is broken.
 export const metadata: Metadata = {
-  title: 'ACK Mombasa Memorial Cathedral — Coming Soon',
+  title: { absolute: 'ACK Mombasa Memorial Cathedral — Coming Soon' },
   description:
     'The new website for ACK Mombasa Memorial Cathedral is on its way. Service times and contact details below.',
   // Keep the holding page out of search results, so the real site indexes

@@ -120,7 +120,7 @@ export default function MinistriesPage() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search by ministry name, leader, or keyword..."
+                placeholder="Search by ministry name, leader, or keyword..." aria-label="Search by ministry name, leader, or keyword"
                 className="w-full px-4 py-3 bg-transparent text-white placeholder-slate-400 text-sm font-medium focus:outline-none"
               />
               {searchQuery && (
@@ -167,7 +167,7 @@ export default function MinistriesPage() {
         <section className="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-[72px] z-30 shadow-xs">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2 overflow-x-auto w-full sm:w-auto scrollbar-hide py-1">
-              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1 flex-shrink-0">Category:</span>
+              <span className="text-xs font-bold text-slate-600 uppercase tracking-wider mr-1 flex-shrink-0">Category:</span>
               {categories.map((f) => {
                 const count = f === 'All' ? ministries.length : ministries.filter((m) => m.category === f).length;
                 const isActive = effectiveFilter === f;
@@ -194,7 +194,7 @@ export default function MinistriesPage() {
               })}
             </div>
 
-            <div className="text-xs font-semibold text-slate-500 flex-shrink-0" aria-live="polite">
+            <div className="text-xs font-semibold text-slate-600 flex-shrink-0" aria-live="polite">
               Showing <span className="text-slate-900 font-bold">{filtered.length}</span> of {ministries.length}
             </div>
           </div>
@@ -226,13 +226,13 @@ export default function MinistriesPage() {
             /* Loaded, and there is genuinely nothing published. Says so
                plainly rather than blaming a search the visitor never ran. */
             <div className="text-center py-24 bg-white rounded-3xl border border-slate-200 shadow-sm max-w-2xl mx-auto px-6">
-              <div className="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 rounded-2xl bg-slate-100 text-slate-600 flex items-center justify-center mx-auto mb-4">
                 <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
               </div>
               <h3 className="text-xl font-bold text-slate-900 mb-2">Ministry Groups Are Being Prepared</h3>
-              <p className="text-sm text-slate-500 max-w-md mx-auto mb-6">
+              <p className="text-sm text-slate-600 max-w-md mx-auto mb-6">
                 Our ministry listings are not published yet. Please get in touch and we will point you to the right group.
               </p>
               <button
@@ -303,7 +303,7 @@ export default function MinistriesPage() {
                           {ministry.description}
                         </p>
                       ) : (
-                        <p className="text-sm text-slate-400 italic mb-6 leading-relaxed">
+                        <p className="text-sm text-slate-600 italic mb-6 leading-relaxed">
                           Details coming soon.
                         </p>
                       )}
@@ -312,7 +312,7 @@ export default function MinistriesPage() {
                       <div className="space-y-2.5 text-xs text-slate-600 pt-4 border-t border-slate-100">
                         {ministry.schedule && (
                           <div className="flex items-center gap-2.5">
-                            <div className="w-6 h-6 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center flex-shrink-0">
+                            <div className="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center flex-shrink-0">
                               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                               </svg>
@@ -322,7 +322,7 @@ export default function MinistriesPage() {
                         )}
                         {ministry.location && (
                           <div className="flex items-center gap-2.5">
-                            <div className="w-6 h-6 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center flex-shrink-0">
+                            <div className="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center flex-shrink-0">
                               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                               </svg>
@@ -332,7 +332,7 @@ export default function MinistriesPage() {
                         )}
                         {ministry.members && (
                           <div className="flex items-center gap-2.5">
-                            <div className="w-6 h-6 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center flex-shrink-0">
+                            <div className="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center flex-shrink-0">
                               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
                               </svg>
@@ -377,7 +377,7 @@ export default function MinistriesPage() {
               <h3 className="text-xl font-bold text-slate-900 mb-2">No Ministries Found</h3>
               {/* Only names the search term when there actually was one —
                   otherwise this read: matching "" under all categories. */}
-              <p className="text-sm text-slate-500 max-w-md mx-auto mb-6">
+              <p className="text-sm text-slate-600 max-w-md mx-auto mb-6">
                 {searchQuery.trim() ? (
                   <>
                     Nothing matches &quot;<span className="text-slate-900 font-semibold">{searchQuery.trim()}</span>&quot;
@@ -471,7 +471,7 @@ export default function MinistriesPage() {
                         ))}
                       </ul>
                     ) : (
-                      <p className="text-[10px] text-slate-500 italic">No regular meetings</p>
+                      <p className="text-[10px] text-slate-400 italic">No regular meetings</p>
                     )}
                   </div>
                 );
@@ -487,7 +487,7 @@ export default function MinistriesPage() {
                     <Link href={`/ministries/${e.ministry.slug}`} className="hover:text-white underline decoration-slate-600 underline-offset-2">
                       {e.ministry.name}
                     </Link>
-                    <span className="text-slate-500"> ({e.text.toLowerCase()})</span>
+                    <span className="text-slate-400"> ({e.text.toLowerCase()})</span>
                   </span>
                 ))}
               </p>
@@ -539,7 +539,7 @@ export default function MinistriesPage() {
                     <p className="text-xs font-bold text-slate-800 leading-snug group-hover:text-blue-700 transition-colors">
                       {m.name}
                     </p>
-                    <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-0.5">
+                    <p className="text-[10px] font-semibold text-slate-600 uppercase tracking-wider mt-0.5">
                       {m.category}
                     </p>
                   </div>

@@ -79,7 +79,7 @@ export default function AboutPage() {
               Who We Are &amp;<br />What We Believe
             </h1>
             <p className="text-lg text-blue-200 leading-relaxed max-w-2xl mx-auto">
-              ACK Mombasa Memorial Cathedral is the mother church of the Diocese of Mombasa, serving the coastal region of Kenya since 1903.
+              ACK Mombasa Memorial Cathedral is the mother church of the Diocese of Mombasa, serving the coastal region of Kenya since 1904.
               We are an Anglican church in the tradition of the Church of England, committed to Word, sacrament, and service.
             </p>
           </div>
@@ -109,7 +109,7 @@ export default function AboutPage() {
                   <h3 className="text-xl font-bold text-gray-900 mb-3">Our Vision</h3>
                   <p className="text-gray-600 leading-relaxed">
                     To be a Church overflowing with God&apos;s love.{' '}
-                    <span className="italic text-gray-500">— 1 Thessalonians 3:12</span>
+                    <span className="italic text-gray-600">— 1 Thessalonians 3:12</span>
                   </p>
                 </div>
 
@@ -118,7 +118,7 @@ export default function AboutPage() {
                   <p className="text-gray-600 leading-relaxed text-lg italic font-medium">
                     &quot;Christ-Centered Families, Renewed Churches, Transformed Neighbourhoods&quot;
                   </p>
-                  <p className="text-sm text-gray-500 mt-1">Colossians 1:17–18</p>
+                  <p className="text-sm text-gray-600 mt-1">Colossians 1:17–18</p>
                 </div>
               </div>
             </div>
@@ -136,7 +136,7 @@ export default function AboutPage() {
                 <div key={stat.label} className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-6 text-center border border-blue-100">
                   <p className="text-4xl font-bold text-blue-900 mb-1">{stat.value}</p>
                   <p className="font-semibold text-gray-900 text-sm">{stat.label}</p>
-                  <p className="text-xs text-gray-500 mt-1">{stat.sub}</p>
+                  <p className="text-xs text-gray-600 mt-1">{stat.sub}</p>
                 </div>
               ))}
             </div>
@@ -233,7 +233,7 @@ export default function AboutPage() {
                   <p className="text-xs font-semibold text-blue-600 uppercase tracking-wider mb-1">{leader.role}</p>
                   <h4 className="font-bold text-gray-900 mb-1">{displayName(leader.title, leader.name)}</h4>
                   {leader.ordained && (
-                    <p className="text-xs text-gray-400 mb-2">{leader.ordained}</p>
+                    <p className="text-xs text-gray-600 mb-2">{leader.ordained}</p>
                   )}
                   <p className="text-sm text-gray-600 leading-relaxed flex-1">{leader.bio}</p>
                   {leader.email && (

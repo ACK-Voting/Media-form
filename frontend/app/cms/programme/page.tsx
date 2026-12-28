@@ -1,137 +1,169 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useProgrammeStore } from '@/stores/cms/programmeStore';
-import { blankProgramme, cloneProgramme, printedDate } from '@/lib/programme';
-
-/** Next Sunday, as an ISO date — the default for a new sheet. */
-function nextSunday(): string {
-  const d = new Date();
-  d.setDate(d.getDate() + ((7 - d.getDay()) % 7 || 7));
-  return d.toISOString().split('T')[0];
-}
+import { blankProgramme, cloneProgramme, nextFreeSunday, printedDate, toIso } from '@/lib/programme';
 
 export default function ProgrammeListPage() {
-  const { programmes, loaded, loading, error, load, add, remove } = useProgrammeStore();
+  const { programmes, loaded, loading, error, load, create, remove } = useProgrammeStore();
   const router = useRouter();
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState<'copy' | 'blank' | null>(null);
+  // A ref as well as state: two quick clicks both land before React re-renders.
+  const starting = useRef(false);
+  const [failed, setFailed] = useState('');
   const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
 
   useEffect(() => { if (!loaded) load(); }, [loaded, load]);
 
+  const today = toIso(new Date());
   const latest = programmes[0];
+  // The one being worked on: the nearest Sunday that has not passed.
+  const current = [...programmes].reverse().find((p) => p.date >= today);
+  const newDate = nextFreeSunday(programmes.map((p) => p.date));
 
-  async function create(fromLast: boolean) {
-    setBusy(true);
+  async function start(how: 'copy' | 'blank') {
+    if (starting.current) return;
+    starting.current = true;
+    setBusy(how);
+    setFailed('');
     try {
-      const date = nextSunday();
-      await add(fromLast && latest ? cloneProgramme(latest, date) : blankProgramme(date));
-      await load();
-    } finally {
-      setBusy(false);
+      const id = await create(how === 'copy' && latest ? cloneProgramme(latest, newDate) : blankProgramme(newDate));
+      // Stays busy until the form replaces this page, so it can't be pressed twice.
+      router.push(`/cms/programme/${id}`);
+    } catch (err) {
+      setFailed(err instanceof Error ? err.message : 'Please try again.');
+      setBusy(null);
+      starting.current = false;
     }
   }
 
+  const name = (p: { sundayName: string; date: string }) => p.sundayName || printedDate(p.date) || 'Sunday with no name yet';
+
   return (
-    <div className="p-4 sm:p-8 space-y-6 max-w-7xl mx-auto">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-black tracking-tight text-gray-900">Sunday Programme</h1>
-          <p className="text-sm text-gray-500 mt-1">
-            {programmes.length} {programmes.length === 1 ? 'Sunday' : 'Sundays'} · the service leaflet and the notices sheet
-          </p>
-        </div>
-        <div className="flex gap-2">
-          <Link href="/cms/programme/standing"
-            className="px-4 py-2.5 rounded-xl text-sm font-bold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors">
-            Standing content
-          </Link>
-          <button onClick={() => create(false)} disabled={busy}
-            className="px-4 py-2.5 rounded-xl text-sm font-bold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors disabled:opacity-60 cursor-pointer">
-            Blank Sunday
-          </button>
-          {/* The primary action: almost nothing changes week to week, so
-              starting from the last one is what makes this quicker than Word. */}
-          <button onClick={() => create(true)} disabled={busy || !latest}
-            className="px-4 py-2.5 rounded-xl text-sm font-bold bg-blue-900 text-white hover:bg-blue-800 transition-colors disabled:opacity-60 cursor-pointer">
-            {busy ? 'Creating…' : 'Start from last Sunday'}
-          </button>
-        </div>
+    <div className="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto">
+      <div>
+        <h1 className="text-2xl font-black tracking-tight text-gray-900">Sunday Programme</h1>
+        <p className="text-base text-gray-600 mt-1">Prepare the programme and the notices, then print them.</p>
       </div>
 
       {error && (
-        <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-xl px-4 py-3">{error}</p>
+        <p role="alert" className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-3">{error}</p>
+      )}
+      {failed && (
+        <p role="alert" className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-3">
+          The new Sunday was not created. {failed}
+        </p>
       )}
 
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
-        {!loaded && loading ? (
-          <p className="text-center text-sm text-gray-400 py-16">Loading…</p>
-        ) : programmes.length === 0 ? (
-          <div className="text-center py-16 px-6">
-            <p className="text-sm text-gray-500">No Sundays yet.</p>
-            <p className="text-xs text-gray-400 mt-1">
-              Create a blank Sunday to begin. After the first one, use “Start from last Sunday”.
-            </p>
-          </div>
-        ) : (
-          <div className="divide-y divide-gray-100">
-            {programmes.map((p) => (
-              <div key={p.id} className="flex flex-wrap items-center gap-3 px-5 py-4">
-                <div className="min-w-0 flex-1">
-                  <p className="font-bold text-gray-900 truncate">
-                    {p.sundayName || 'Untitled Sunday'}
-                  </p>
-                  <p className="text-xs text-gray-400">
-                    {printedDate(p.date) || 'No date set'}
-                    {p.notices?.length ? ` · ${p.notices.length} notice${p.notices.length === 1 ? '' : 's'}` : ' · no notices'}
-                  </p>
-                </div>
-                <Link href={`/cms/programme/${p.id}`}
-                  className="px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-50 text-blue-700 hover:bg-blue-100 transition-colors">
-                  Edit
-                </Link>
-                <Link href={`/cms/programme/${p.id}/print`}
-                  className="px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors">
-                  Print leaflet
-                </Link>
-                <Link href={`/cms/programme/${p.id}/notices`}
-                  className="px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors">
-                  Print notices
-                </Link>
-                <button onClick={() => setConfirmDelete(p.id)}
-                  className="px-2 py-1.5 text-xs font-bold text-gray-400 hover:text-red-600 cursor-pointer">
-                  Delete
-                </button>
+      {!loaded ? (
+        <p className="text-center text-base text-gray-500 py-16">{loading ? 'Loading…' : ''}</p>
+      ) : (
+        <>
+          {current && (
+            <div className="bg-white rounded-2xl border-2 border-blue-900 p-6 flex flex-wrap items-center gap-4">
+              <div className="flex-1 min-w-[14rem]">
+                <p className="text-sm font-bold text-blue-900">Already started</p>
+                <p className="text-xl font-black text-gray-900">{name(current)}</p>
+                <p className="text-base text-gray-600">{printedDate(current.date)}</p>
               </div>
-            ))}
+              <Link href={`/cms/programme/${current.id}`}
+                className="px-6 py-3.5 rounded-xl text-base font-bold bg-blue-900 text-white hover:bg-blue-800">
+                Continue this programme
+              </Link>
+            </div>
+          )}
+
+          <div className="bg-white rounded-2xl border border-gray-200 p-6">
+            <h2 className="text-lg font-black text-gray-900">Prepare a new Sunday</h2>
+            <p className="text-base text-gray-600 mt-0.5">
+              It will be for <strong>{printedDate(newDate)}</strong>. You can change the date afterwards.
+            </p>
+            <div className="grid sm:grid-cols-2 gap-3 mt-4">
+              {latest && (
+                <button onClick={() => start('copy')} disabled={!!busy}
+                  className={`text-left p-5 rounded-xl disabled:opacity-60 cursor-pointer ${
+                    current ? 'bg-gray-100 text-gray-900 hover:bg-gray-200' : 'bg-blue-900 text-white hover:bg-blue-800'}`}>
+                  <span className="block text-base font-bold">
+                    {busy === 'copy' ? 'Opening…' : 'Start from last Sunday'}
+                  </span>
+                  <span className="block text-sm mt-1 opacity-90">
+                    Same services in the same order. Hymns, names and money are empty for you to fill in.
+                  </span>
+                </button>
+              )}
+              <button onClick={() => start('blank')} disabled={!!busy}
+                className="text-left p-5 rounded-xl bg-gray-100 text-gray-900 hover:bg-gray-200 disabled:opacity-60 cursor-pointer">
+                <span className="block text-base font-bold">{busy === 'blank' ? 'Opening…' : 'Blank Sunday'}</span>
+                <span className="block text-sm mt-1 text-gray-600">
+                  The Cathedral’s usual services, with nothing copied from before.
+                </span>
+              </button>
+            </div>
           </div>
-        )}
-      </div>
+
+          {programmes.length > 0 && (
+            <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+              <h2 className="text-lg font-black text-gray-900 px-6 pt-5 pb-3">All programmes</h2>
+              <div className="divide-y divide-gray-100 border-t border-gray-100">
+                {programmes.map((p) => (
+                  <div key={p.id} className="flex flex-wrap items-center gap-2 px-6 py-4">
+                    <div className="min-w-[12rem] flex-1">
+                      <p className="font-bold text-gray-900">{name(p)}</p>
+                      <p className="text-sm text-gray-600">{printedDate(p.date) || 'No date yet'}</p>
+                    </div>
+                    <Link href={`/cms/programme/${p.id}`}
+                      className="px-4 py-2.5 rounded-lg text-sm font-bold bg-blue-50 text-blue-800 hover:bg-blue-100">
+                      Open
+                    </Link>
+                    <Link href={`/cms/programme/${p.id}/print`}
+                      className="px-4 py-2.5 rounded-lg text-sm font-bold bg-gray-100 text-gray-800 hover:bg-gray-200">
+                      Print programme
+                    </Link>
+                    <Link href={`/cms/programme/${p.id}/notices`}
+                      className="px-4 py-2.5 rounded-lg text-sm font-bold bg-gray-100 text-gray-800 hover:bg-gray-200">
+                      Print notices
+                    </Link>
+                    <button onClick={() => setConfirmDelete(p.id)}
+                      className="px-3 py-2.5 text-sm font-bold text-gray-500 hover:text-red-600 cursor-pointer">
+                      Delete
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <p className="text-sm text-gray-600">
+            Has a cell group coordinator, a phone number or the weekly activities changed?{' '}
+            <Link href="/cms/programme/standing" className="font-bold text-blue-800 underline">
+              Change the details that stay the same every week
+            </Link>
+          </p>
+        </>
+      )}
 
       {confirmDelete && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-2xl w-full max-w-md p-6">
-            <h3 className="font-bold text-gray-900 mb-2">Delete this Sunday?</h3>
-            <p className="text-sm text-gray-500 mb-6">
-              The service order, figures and notices for it are removed. This cannot be undone.
-            </p>
+          <div role="dialog" aria-modal="true" aria-label="Delete this Sunday?" className="bg-white rounded-2xl w-full max-w-md p-6">
+            <h3 className="font-bold text-lg text-gray-900 mb-2">
+              Delete {name(programmes.find((p) => p.id === confirmDelete) ?? { sundayName: 'this Sunday', date: '' })}?
+            </h3>
+            <p className="text-base text-gray-600 mb-6">Everything typed for it will be lost. This cannot be undone.</p>
             <div className="flex gap-2">
               <button onClick={() => setConfirmDelete(null)}
-                className="flex-1 py-2.5 rounded-xl text-sm font-bold bg-gray-100 text-gray-700 hover:bg-gray-200 cursor-pointer">
+                className="flex-1 py-3 rounded-xl text-base font-bold bg-gray-100 text-gray-800 hover:bg-gray-200 cursor-pointer">
                 Keep it
               </button>
               <button onClick={async () => { await remove(confirmDelete); setConfirmDelete(null); }}
-                className="flex-1 py-2.5 rounded-xl text-sm font-bold bg-red-600 text-white hover:bg-red-700 cursor-pointer">
+                className="flex-1 py-3 rounded-xl text-base font-bold bg-red-600 text-white hover:bg-red-700 cursor-pointer">
                 Delete
               </button>
             </div>
           </div>
         </div>
       )}
-
-      <button onClick={() => router.refresh()} className="hidden" aria-hidden />
     </div>
   );
 }

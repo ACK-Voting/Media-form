@@ -135,7 +135,7 @@ export default function CathedralHistory() {
                         {/* Timeline Events */}
                         {filteredEvents.length === 0 && (
                             <div className="bg-white rounded-2xl border border-gray-200 p-12 text-center">
-                                <p className="text-gray-500">
+                                <p className="text-gray-600">
                                     {historicalEvents.length === 0
                                         ? 'The Cathedral timeline is being prepared and will appear here soon.'
                                         : 'No milestones recorded for this era yet.'}
@@ -202,7 +202,7 @@ export default function CathedralHistory() {
                                                     className="max-h-80 w-auto max-w-full mx-auto rounded-2xl shadow-lg border border-blue-100 bg-white"
                                                 />
                                                 {event.photoCaption && (
-                                                    <figcaption className="mt-2 text-xs text-gray-500 italic text-center max-w-md mx-auto">
+                                                    <figcaption className="mt-2 text-xs text-gray-600 italic text-center max-w-md mx-auto">
                                                         {event.photoCaption}
                                                     </figcaption>
                                                 )}
@@ -230,7 +230,7 @@ export default function CathedralHistory() {
                     </div>
 
                     {keyFigures.length === 0 && (
-                        <p className="text-center text-gray-500 py-8">
+                        <p className="text-center text-gray-600 py-8">
                             Profiles of the leaders who shaped the Cathedral are being prepared.
                         </p>
                     )}
@@ -252,7 +252,7 @@ export default function CathedralHistory() {
                                 )}
                                 <h3 className="text-lg font-bold text-gray-900 mb-1 text-center">{figure.name}</h3>
                                 <p className="text-sm text-blue-600 font-medium mb-2 text-center">{figure.role}</p>
-                                <p className="text-xs text-gray-500 mb-3 text-center">{figure.years}</p>
+                                <p className="text-xs text-gray-600 mb-3 text-center">{figure.years}</p>
                                 <p className="text-sm text-gray-600 text-center">{figure.contribution}</p>
                             </div>
                         ))}
@@ -274,7 +274,7 @@ export default function CathedralHistory() {
                     </div>
 
                     {architecturalFeatures.length === 0 && (
-                        <p className="text-center text-gray-500 py-8">
+                        <p className="text-center text-gray-600 py-8">
                             Details of the Cathedral&apos;s architecture are being prepared.
                         </p>
                     )}

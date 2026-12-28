@@ -562,8 +562,8 @@
           "id": "st3",
           "name": "Main Service",
           "time": "11:00 AM",
-          "lang": "English + Swahili",
-          "description": "Our main bilingual family service",
+          "lang": "English",
+          "description": "Our main family service",
           "duration": "2 hours",
           "liveStreamed": true,
           "color": "purple"

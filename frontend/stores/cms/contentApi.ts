@@ -127,6 +127,26 @@ export async function deleteContentItem(section: string, id: string) {
   await request(`/content/${section}/${encodeURIComponent(id)}`, { method: 'DELETE' });
 }
 
+/**
+ * Creates one item and waits for the server, for when the next thing on screen
+ * is that item's own page.
+ */
+export async function createContentItem<T>(section: string, data: object): Promise<T> {
+  const { item } = await request<{ item: T }>(`/content/${section}`, {
+    method: 'POST',
+    body: JSON.stringify({ data }),
+  });
+  return item;
+}
+
+/** Merges a patch into one item and waits for the server. */
+export async function patchContentItem(section: string, id: string, data: object) {
+  await request(`/content/${section}/${encodeURIComponent(id)}`, {
+    method: 'PATCH',
+    body: JSON.stringify({ data }),
+  });
+}
+
 interface ListDeps<T> {
   get: () => T[];
   setList: (items: T[]) => void;

@@ -52,7 +52,6 @@ export default function AnnouncementsPage() {
 
       {/* Hero */}
       <section className="relative bg-gradient-to-br from-blue-900 via-indigo-900 to-blue-800 pt-24 pb-16">
-        <div className="absolute inset-0 opacity-10 bg-[url('/cross-pattern.svg')] bg-repeat" />
         <div className="relative max-w-4xl mx-auto px-4 text-center text-white">
           <span className="inline-block mb-4 px-4 py-1 rounded-full bg-white/20 text-sm font-semibold tracking-widest uppercase">
             Cathedral News
@@ -68,7 +67,7 @@ export default function AnnouncementsPage() {
             </svg>
             <input
               type="text"
-              placeholder="Search news and announcements..."
+              placeholder="Search news and announcements..." aria-label="Search news and announcements"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="w-full pl-12 pr-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-blue-200 focus:outline-none focus:ring-2 focus:ring-white/40 backdrop-blur-sm"
@@ -122,7 +121,7 @@ export default function AnnouncementsPage() {
                     {featured.title}
                   </h2>
                   <p className="text-gray-600 mb-4 line-clamp-3">{featured.excerpt}</p>
-                  <div className="flex items-center gap-3 text-sm text-gray-500 mt-auto">
+                  <div className="flex items-center gap-3 text-sm text-gray-600 mt-auto">
                     <span className="font-medium text-gray-700">{featured.author}</span>
                     <span>·</span>
                     <span>{formatDate(featured.date)}</span>
@@ -159,8 +158,8 @@ export default function AnnouncementsPage() {
                     <h3 className="font-bold text-gray-900 mb-2 line-clamp-2 group-hover:text-blue-700 transition-colors">
                       {post.title}
                     </h3>
-                    <p className="text-gray-500 text-sm line-clamp-2 mb-3 flex-1">{post.excerpt}</p>
-                    <div className="flex items-center justify-between text-xs text-gray-400 mt-auto pt-3 border-t border-gray-50">
+                    <p className="text-gray-600 text-sm line-clamp-2 mb-3 flex-1">{post.excerpt}</p>
+                    <div className="flex items-center justify-between text-xs text-gray-600 mt-auto pt-3 border-t border-gray-50">
                       <span className="font-medium text-gray-600 truncate max-w-[60%]">{post.author}</span>
                       <span>{formatDate(post.date)}</span>
                     </div>
@@ -174,7 +173,7 @@ export default function AnnouncementsPage() {
             <svg className="w-12 h-12 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
             </svg>
-            <p className="text-gray-500 text-lg mb-2">No posts found</p>
+            <p className="text-gray-600 text-lg mb-2">No posts found</p>
             <button onClick={() => { setSearch(''); setActiveCategory('All'); }} className="text-blue-600 text-sm hover:underline">
               Clear filters
             </button>

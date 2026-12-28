@@ -135,25 +135,25 @@ export default function GetInvolvedPage() {
             <form onSubmit={handleSubmit} className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 space-y-6">
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1">First Name *</label>
-                  <input required value={form.firstName} onChange={e => setForm(f => ({ ...f, firstName: e.target.value }))}
+                  <label htmlFor="join-first-name" className="block text-sm font-semibold text-gray-700 mb-1">First Name *</label>
+                  <input id="join-first-name" required value={form.firstName} onChange={e => setForm(f => ({ ...f, firstName: e.target.value }))}
                     className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Jane" />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1">Last Name *</label>
-                  <input required value={form.lastName} onChange={e => setForm(f => ({ ...f, lastName: e.target.value }))}
+                  <label htmlFor="join-last-name" className="block text-sm font-semibold text-gray-700 mb-1">Last Name *</label>
+                  <input id="join-last-name" required value={form.lastName} onChange={e => setForm(f => ({ ...f, lastName: e.target.value }))}
                     className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Mwangi" />
                 </div>
               </div>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1">Email *</label>
-                  <input required type="email" value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
+                  <label htmlFor="join-email" className="block text-sm font-semibold text-gray-700 mb-1">Email *</label>
+                  <input id="join-email" required type="email" value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
                     className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="jane@example.com" />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1">Phone</label>
-                  <input value={form.phone} onChange={e => setForm(f => ({ ...f, phone: e.target.value }))}
+                  <label htmlFor="join-phone" className="block text-sm font-semibold text-gray-700 mb-1">Phone</label>
+                  <input id="join-phone" value={form.phone} onChange={e => setForm(f => ({ ...f, phone: e.target.value }))}
                     className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="07XX XXX XXX" />
                 </div>
               </div>
@@ -161,14 +161,14 @@ export default function GetInvolvedPage() {
               {tab === 'membership' && (
                 <>
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1">Residential Address</label>
-                    <input value={form.address} onChange={e => setForm(f => ({ ...f, address: e.target.value }))}
+                    <label htmlFor="join-residential-address" className="block text-sm font-semibold text-gray-700 mb-1">Residential Address</label>
+                    <input id="join-residential-address" value={form.address} onChange={e => setForm(f => ({ ...f, address: e.target.value }))}
                       className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g. Tudor, Mombasa" />
                   </div>
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-1">Baptized?</label>
-                      <Select value={form.baptized} onChange={e => setForm(f => ({ ...f, baptized: e.target.value }))}
+                      <label htmlFor="join-baptized" className="block text-sm font-semibold text-gray-700 mb-1">Baptized?</label>
+                      <Select id="join-baptized" value={form.baptized} onChange={e => setForm(f => ({ ...f, baptized: e.target.value }))}
                         className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                         <option value="">Select...</option>
                         <option value="yes">Yes</option>
@@ -176,8 +176,8 @@ export default function GetInvolvedPage() {
                       </Select>
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-1">Confirmed?</label>
-                      <Select value={form.confirmed} onChange={e => setForm(f => ({ ...f, confirmed: e.target.value }))}
+                      <label htmlFor="join-confirmed" className="block text-sm font-semibold text-gray-700 mb-1">Confirmed?</label>
+                      <Select id="join-confirmed" value={form.confirmed} onChange={e => setForm(f => ({ ...f, confirmed: e.target.value }))}
                         className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                         <option value="">Select...</option>
                         <option value="yes">Yes</option>
@@ -186,8 +186,8 @@ export default function GetInvolvedPage() {
                     </div>
                   </div>
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1">Previous Church (if any)</label>
-                    <input value={form.previousChurch} onChange={e => setForm(f => ({ ...f, previousChurch: e.target.value }))}
+                    <label htmlFor="join-previous-church-if-any" className="block text-sm font-semibold text-gray-700 mb-1">Previous Church (if any)</label>
+                    <input id="join-previous-church-if-any" value={form.previousChurch} onChange={e => setForm(f => ({ ...f, previousChurch: e.target.value }))}
                       className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g. ACK St. Andrew's Nairobi" />
                   </div>
                 </>
@@ -210,8 +210,8 @@ export default function GetInvolvedPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1">Anything else you&apos;d like us to know?</label>
-                <textarea rows={4} value={form.message} onChange={e => setForm(f => ({ ...f, message: e.target.value }))}
+                <label htmlFor="join-anything-else-you-d-like-us-to-k" className="block text-sm font-semibold text-gray-700 mb-1">Anything else you&apos;d like us to know?</label>
+                <textarea id="join-anything-else-you-d-like-us-to-k" rows={4} value={form.message} onChange={e => setForm(f => ({ ...f, message: e.target.value }))}
                   className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
                   placeholder="Tell us about yourself or any questions you have..." />
               </div>
@@ -254,7 +254,7 @@ export default function GetInvolvedPage() {
                   <span className={`text-xs font-bold px-2 py-1 rounded-full ${job.type === 'Full-Time' ? 'bg-green-100 text-green-700' : job.type === 'Part-Time' ? 'bg-blue-100 text-blue-700' : 'bg-amber-100 text-amber-700'}`}>
                     {job.type}
                   </span>
-                  <span className="text-xs text-gray-400">{job.dept}</span>
+                  <span className="text-xs text-gray-600">{job.dept}</span>
                 </div>
                 <h3 className="font-bold text-gray-900 mb-2">{job.role}</h3>
                 <p className="text-sm text-gray-600 mb-4 leading-relaxed">{job.desc}</p>
@@ -276,9 +276,9 @@ export default function GetInvolvedPage() {
             <div className="p-6 border-b border-gray-100 flex items-start justify-between">
               <div>
                 <h2 className="font-bold text-gray-900 text-lg">{applyModal.role}</h2>
-                <p className="text-sm text-gray-500 mt-0.5">{applyModal.dept}</p>
+                <p className="text-sm text-gray-600 mt-0.5">{applyModal.dept}</p>
               </div>
-              <button onClick={() => setApplyModal(null)} className="text-gray-400 hover:text-gray-600 ml-4 flex-shrink-0">
+              <button onClick={() => setApplyModal(null)} aria-label="Close" className="text-gray-500 hover:text-gray-800 ml-4 flex-shrink-0">
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
@@ -293,7 +293,7 @@ export default function GetInvolvedPage() {
                   </svg>
                 </div>
                 <h3 className="font-bold text-gray-900 text-lg mb-2">Application Submitted!</h3>
-                <p className="text-gray-500 text-sm mb-6">Thank you for applying for <strong>{applyModal.role}</strong>. We will be in touch within 5–7 business days.</p>
+                <p className="text-gray-600 text-sm mb-6">Thank you for applying for <strong>{applyModal.role}</strong>. We will be in touch within 5–7 business days.</p>
                 <button onClick={() => setApplyModal(null)} className="bg-blue-900 text-white px-6 py-2.5 rounded-xl text-sm font-semibold hover:bg-blue-800">
                   Close
                 </button>
@@ -326,35 +326,35 @@ export default function GetInvolvedPage() {
               }}>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1">First Name *</label>
-                    <input required value={applyForm.firstName} onChange={e => setApplyForm(f => ({ ...f, firstName: e.target.value }))}
+                    <label htmlFor="join-first-name-2" className="block text-sm font-semibold text-gray-700 mb-1">First Name *</label>
+                    <input id="join-first-name-2" required value={applyForm.firstName} onChange={e => setApplyForm(f => ({ ...f, firstName: e.target.value }))}
                       className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
                   </div>
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1">Last Name *</label>
-                    <input required value={applyForm.lastName} onChange={e => setApplyForm(f => ({ ...f, lastName: e.target.value }))}
+                    <label htmlFor="join-last-name-2" className="block text-sm font-semibold text-gray-700 mb-1">Last Name *</label>
+                    <input id="join-last-name-2" required value={applyForm.lastName} onChange={e => setApplyForm(f => ({ ...f, lastName: e.target.value }))}
                       className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1">Email Address *</label>
-                  <input required type="email" value={applyForm.email} onChange={e => setApplyForm(f => ({ ...f, email: e.target.value }))}
+                  <label htmlFor="join-email-address" className="block text-sm font-semibold text-gray-700 mb-1">Email Address *</label>
+                  <input id="join-email-address" required type="email" value={applyForm.email} onChange={e => setApplyForm(f => ({ ...f, email: e.target.value }))}
                     className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1">Phone Number *</label>
-                  <input required value={applyForm.phone} onChange={e => setApplyForm(f => ({ ...f, phone: e.target.value }))}
+                  <label htmlFor="join-phone-number" className="block text-sm font-semibold text-gray-700 mb-1">Phone Number *</label>
+                  <input id="join-phone-number" required value={applyForm.phone} onChange={e => setApplyForm(f => ({ ...f, phone: e.target.value }))}
                     className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g. 0712 345 678" />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1">Why are you interested in this role?</label>
-                  <textarea rows={4} value={applyForm.coverLetter} onChange={e => setApplyForm(f => ({ ...f, coverLetter: e.target.value }))}
+                  <label htmlFor="join-why-are-you-interested-in-this-r" className="block text-sm font-semibold text-gray-700 mb-1">Why are you interested in this role?</label>
+                  <textarea id="join-why-are-you-interested-in-this-r" rows={4} value={applyForm.coverLetter} onChange={e => setApplyForm(f => ({ ...f, coverLetter: e.target.value }))}
                     className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
                     placeholder="Tell us about your relevant experience and why this role interests you..." />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1">
-                    Your CV <span className="font-normal text-gray-400">(optional)</span>
+                  <label htmlFor="join-your-cv" className="block text-sm font-semibold text-gray-700 mb-1">
+                    Your CV <span className="font-normal text-gray-600">(optional)</span>
                   </label>
                   {cv.fileId ? (
                     <div className="flex items-center gap-3 border border-green-200 bg-green-50 rounded-lg px-3 py-2.5">
@@ -364,12 +364,12 @@ export default function GetInvolvedPage() {
                       <span className="text-sm text-gray-700 truncate flex-1">{cv.name}</span>
                       <button type="button"
                         onClick={() => setCv({ file: null, uploading: false, fileId: '', name: '', type: '' })}
-                        className="text-xs font-semibold text-gray-500 hover:text-red-600 flex-shrink-0">
+                        className="text-xs font-semibold text-gray-600 hover:text-red-600 flex-shrink-0">
                         Remove
                       </button>
                     </div>
                   ) : (
-                    <input
+                    <input id="join-your-cv"
                       type="file"
                       accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
                       disabled={cv.uploading}
@@ -394,7 +394,7 @@ export default function GetInvolvedPage() {
                       className="w-full text-sm text-gray-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 file:cursor-pointer disabled:opacity-60"
                     />
                   )}
-                  <p className="text-xs text-gray-400 mt-1">
+                  <p className="text-xs text-gray-600 mt-1">
                     {cv.uploading ? 'Uploading…' : 'PDF or Word document, up to 5 MB.'}
                   </p>
                 </div>
